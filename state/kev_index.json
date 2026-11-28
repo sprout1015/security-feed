@@ -1,8 +1,29 @@
 {
-  "catalogVersion": "2026.11.25",
-  "dateReleased": "2026-11-25T19:48:12.4344Z",
-  "count": 1805,
+  "catalogVersion": "2026.11.27",
+  "dateReleased": "2026-11-27T18:03:12.5733Z",
+  "count": 1808,
   "cves": {
+    "CVE-2026-120705": {
+      "dateAdded": "2026-11-27",
+      "dueDate": "2026-11-30",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-129243": {
+      "dateAdded": "2026-11-27",
+      "dueDate": "2026-11-30",
+      "vendor": "OSGeo",
+      "product": "GeoServer",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-136716": {
+      "dateAdded": "2026-11-27",
+      "dueDate": "2026-11-30",
+      "vendor": "Drupal",
+      "product": "Core",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-103406": {
       "dateAdded": "2026-11-25",
       "dueDate": "2026-11-28",

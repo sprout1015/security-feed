@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-11-29
+@@ -2528,830 +2528,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0584: Vulnerability in tokio-rate-limit</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0584.html</id>
+-<updated>2026-11-20T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0584.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0584: Vulnerability in tokio-rate-limit"/>
+-<published>2026-11-20T12:00:00+00:00</published>
+-<summary xml:lang="en">gRPC `IpKeyExtractor` keys on client-supplied forwarding headers</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/tokio-rate-limit/RUSTSEC-2026-0584.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/tokio-rate-limit/RUSTSEC-2026-0584.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0584">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0584
+-</h1>
+-<span class="subtitle">
+-<p>gRPC <code>IpKeyExtractor</code> keys on client-supplied forwarding headers</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-11-19">
+-November 19, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-20">
+-November 20, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/tokio-rate-limit.html">tokio-rate-limit</a>
+-(<a href="https://crates.io/crates/tokio-rate-limit">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-Vulnerability
+-</dd>
+-<dt id="categories">Categories</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="/categories/denial-of-service.html">denial-of-service</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="keywords">Keywords</dt>
+-<dd>
+-<a href="/keywords/rate-limit.html">#rate-limit</a>
+-<a href="/keywords/grpc.html">#grpc</a>
+-<a href="/keywords/tonic.html">#tonic</a>
+-<a href="/keywords/x-forwarded-for.html">#x-forwarded-for</a>
+-</dd>
+-<dt id="aliases">Aliases</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/advisories/GHSA-r5c9-r265-ccg3">GHSA-r5c9-r265-ccg3</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/sadco-io/tokio-rate-limit/releases/tag/v0.11.1">
+-https://github.com/sadco-io/tokio-rate-limit/releases/tag/v0.11.1
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="cvss_score">CVSS Score</dt>
+-<dd>5.3 <span class="tag medium">
+-MEDIUM
+-</span>
+-</dd>
+-<dt id="cvss_details">CVSS Details</dt>
+-<dd>
+-<dl>
+-<dt>Attack Vector</dt>
+-<dd>Network</dd>
+-<dt>Attack Complexity</dt>
+-<dd>Low</dd>
+-<dt>Privileges Required</dt>
+-<dd>None</dd>
+-<dt>User Interaction</dt>
+-<dd>None</dd>
+-<dt>Scope</dt>
+-<dd>Unchanged</dd>
+-<dt>Confidentiality Impact</dt>
+-<dd>None</dd>
+-<dt>Integrity Impact</dt>
+-<dd>None</dd>
+-<dt>Availability Impact</dt>
+-<dd>Low</dd>
+-</dl>
+-</dd>
+-<dt id="cvss">CVSS Vector</dt>
+-<dd>
+-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=0.11.1</code>
+-</li>
+-</ul>
+-</dd>
+-<dt id="unaffected">Unaffected</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#60;0.5.0</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<dl>
+-<dt>Affected Functions</dt>
+-<dd>Version</dd>
+-<dt>
+-<code>tokio_rate_limit::tonic_middleware::IpKeyExtractor::extract</code>
+-</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=0.5.0, &#60;0.11.1</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>
+-<code>tonic_middleware::IpKeyExtractor</code> is documented as rate limiting gRPC requests by client IP address,
+-but on a standard tonic server it keys on client-supplied <code>x-forwarded-for</code> and <code>x-real-ip</code>
+-headers. In 0.5.0–0.9.1, the extractor reads those headers directly; in 0.10.0–0.11.0, it first
+-checks for a bare <code>std::net::SocketAddr</code> request extension—which <code>tonic::transport::Server</code> never
+-supplies, as it provides <code>TcpConnectInfo</code> instead—and falls back to the same headers. Direct
+-clients can therefore choose their rate-limit key to bypass per-IP rate limits and increase the
+-number of tracked keys; without forwarding headers, 0.5.0–0.9.1 allow requests without limiting
+-them and 0.10.0–0.11.0 reject them by default unless <code>.fail_open()</code> is enabled.</p>
+-<p>Applications are affected if they use <code>GrpcRateLimitLayer</code> with <code>IpKeyExtractor</code> (the
+-<code>tonic-support</code> feature). The HTTP middleware's <code>IpKeyExtractor</code> reads <code>ConnectInfo&lt;SocketAddr&gt;</code> and
+-is not affected.</p>
+-<p>Version 0.11.1 fixes <code>IpKeyExtractor</code> to honor a server-supplied <code>SocketAddr</code> override first and then
+-read the TCP peer address from tonic's <code>TcpConnectInfo</code> (which <code>tonic::transport::Server</code> attaches
+-to plaintext connections and connections using its built-in TLS), without ever reading forwarding
+-headers. Deployments behind a trusted proxy can use the new opt-in <code>ForwardedIpKeyExtractor</code>, which
+-reads a single configured header (<code>x-forwarded-for</code> or <code>x-real-ip</code>) and is only correct when that
+-proxy sets the header as documented.</p>
+-<p>If you cannot upgrade to 0.11.1, use a custom key extractor that reads the peer IP from tonic's
+-connection information for the transport in use (including TLS) and rejects requests without a
+-verified peer address before invoking the limiter, or restrict backend access to a trusted proxy
+-that strips all incoming <code>x-forwarded-for</code> and <code>x-real-ip</code> fields and sets one <code>x-forwarded-for</code>
+-value to the verified client IP on every request.</p>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+-<entry>
+-<title>RUSTSEC-2026-0587: Vulnerability in wasmtime-wasi</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0587.html</id>
+-<updated>2026-11-20T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0587.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0587: Vulnerability in wasmtime-wasi"/>
+-<published>2026-11-20T12:00:00+00:00</published>
+-<summary xml:lang="en">WASI filesystem sandbox escape on Windows through a drive-prefixed path component</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi/RUSTSEC-2026-0587.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi/RUSTSEC-2026-0587.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0587">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0587
+-</h1>
+-<span class="subtitle">
+-<p>WASI filesystem sandbox escape on Windows through a drive-prefixed path component</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-11-19">
+-November 19, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-20">
+-November 20, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/wasmtime-wasi.html">wasmtime-wasi</a>
+-(<a href="https://crates.io/crates/wasmtime-wasi">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-Vulnerability
+-</dd>
+-<dt id="aliases">Aliases</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/advisories/GHSA-f2pq-268w-886c">GHSA-f2pq-268w-886c</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/bytecodealliance/wasmtime/pull/15371">
+-https://github.com/bytecodealliance/wasmtime/pull/15371
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="cvss_score">CVSS Score</dt>
+-<dd>7.5 <span class="tag high">
+-HIGH
+-</span>
+-</dd>
+-<dt id="cvss_details">CVSS Details</dt>
+-<dd>
+-<dl>
+-<dt>Attack Complexity</dt>
+-<dd>Low</dd>
+-<dt>Attack Requirements</dt>
+-<dd>Present</dd>
+-<dt>Attack Vector</dt>
+-<dd>Network</dd>
+-<dt>Privileges Required</dt>
+-<dd>Low</dd>
+-<dt>Availability Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>Confidentiality Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>Integrity Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>User Interaction</dt>
+-<dd>Passive</dd>
+-<dt>Availability Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-<dt>Confidentiality Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-<dt>Integrity Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-</dl>
+-</dd>
+-<dt id="cvss">CVSS Vector</dt>
+-<dd>
+-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=36.0.22, &#60;37.0.0</code>
+-</li>
+-<li>
+-<code>&#62;=48.0.10, &#60;49.0.0</code>
+-</li>
+-<li>
+-<code>&#62;=49.0.7, &#60;50.0.0</code>
+-</li>
+-<li>
+-<code>&#62;=50.0.3</code>
+-</li>
+-</ul>
+-</dd>
+-<dt>Affected OSes</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>windows</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>This is an entry in the RustSec database for the Wasmtime security advisory
+-located at
+-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f2pq-268w-886c
+-For more information see the GitHub-hosted security advisory.</p>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+-<entry>
+-<title>RUSTSEC-2026-0583: Vulnerability in sad-rsa</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0583.html</id>
+-<updated>2026-11-20T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0583.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0583: Vulnerability in sad-rsa"/>
+-<published>2026-11-20T12:00:00+00:00</published>
+-<summary xml:lang="en">Panics during RSA private-key construction, validation, or re-encoding</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sad-rsa/RUSTSEC-2026-0583.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sad-rsa/RUSTSEC-2026-0583.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0583">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0583
+-</h1>
+-<span class="subtitle">
+-<p>Panics during RSA private-key construction, validation, or re-encoding</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-11-19">
+-November 19, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-20">
+-November 20, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/sad-rsa.html">sad-rsa</a>
+-(<a href="https://crates.io/crates/sad-rsa">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-Vulnerability
+-</dd>
+-<dt id="categories">Categories</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="/categories/denial-of-service.html">denial-of-service</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="keywords">Keywords</dt>
+-<dd>
+-<a href="/keywords/rsa.html">#rsa</a>
+-<a href="/keywords/panic.html">#panic</a>
+-<a href="/keywords/private-key.html">#private-key</a>
+-<a href="/keywords/pkcs1.html">#pkcs1</a>
+-<a href="/keywords/pkcs8.html">#pkcs8</a>
+-</dd>
+-<dt id="aliases">Aliases</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/advisories/GHSA-3hj7-mch7-c7cc">GHSA-3hj7-mch7-c7cc</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/sadco-io/sad-rsa/releases/tag/v0.10.4">
+-https://github.com/sadco-io/sad-rsa/releases/tag/v0.10.4
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="cvss_score">CVSS Score</dt>
+-<dd>5.3 <span class="tag medium">
+-MEDIUM
+-</span>
+-</dd>
+-<dt id="cvss_details">CVSS Details</dt>
+-<dd>
+-<dl>
+-<dt>Attack Vector</dt>
+-<dd>Network</dd>
+-<dt>Attack Complexity</dt>
+-<dd>Low</dd>
+... (433줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
