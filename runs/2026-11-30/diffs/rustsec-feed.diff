@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-11-30
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-11-27T12:00:00+00:00</updated>
++<updated>2026-11-29T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,1880 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0605: Vulnerability in sequoia-net</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0605.html</id>
++<updated>2026-11-29T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0605.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0605: Vulnerability in sequoia-net"/>
++<published>2026-11-29T12:00:00+00:00</published>
++<summary xml:lang="en">Unbounded download buffering enables denial of service via malicious HKP or WKD server</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-net/RUSTSEC-2026-0605.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-net/RUSTSEC-2026-0605.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0605">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0605
++</h1>
++<span class="subtitle">
++<p>Unbounded download buffering enables denial of service via malicious HKP or WKD server</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-27">
++November 27, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-29">
++November 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/sequoia-net.html">sequoia-net</a>
++(<a href="https://crates.io/crates/sequoia-net">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-121473">CVE-2026-121473</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS">
++https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.32.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>A malicious HKP or WKD server could return a very large response that when
++buffered by <code>sequoia-net</code> triggers an out-of-memory error. By default, the
++client now aborts the download after fetching more than 8 MB of data. This
++limit can be customized.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0604: Vulnerability in sequoia-net</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0604.html</id>
++<updated>2026-11-29T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0604.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0604: Vulnerability in sequoia-net"/>
++<published>2026-11-29T12:00:00+00:00</published>
++<summary xml:lang="en">Following symbolic links when writing to a WKD enables arbitrary file truncation</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-net/RUSTSEC-2026-0604.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-net/RUSTSEC-2026-0604.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0604">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0604
++</h1>
++<span class="subtitle">
++<p>Following symbolic links when writing to a WKD enables arbitrary file truncation</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-27">
++November 27, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-29">
++November 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/sequoia-net.html">sequoia-net</a>
++(<a href="https://crates.io/crates/sequoia-net">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-121474">CVE-2026-121474</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS">
++https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.32.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>When inserting a certificate into a WKD or creating the policy file, we open and
++write to the file. If the file happened to be a symbolic link, then we would
++open the target of the symbolic link and overwrite that. This has been fixed by
++not following a symbolic link.</p>
++<p>Most users will not be affected by this as certificate directories are not
++normally shared between users.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0619: Unsoundness in hipstr</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0619.html</id>
++<updated>2026-11-29T12:00:00+00:00</updated>
++<category term="thread-safety"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0619.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0619: Unsoundness in hipstr"/>
++<published>2026-11-29T12:00:00+00:00</published>
++<summary xml:lang="en">`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/hipstr/RUSTSEC-2026-0619.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/hipstr/RUSTSEC-2026-0619.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0619">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0619
++</h1>
++<span class="subtitle">
++<p>
++<code>Local</code> (<code>Rc</code>) backed strings and byte strings are <code>Send</code>, allowing data races</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-10-14">
++October 14, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-29">
++November 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/hipstr.html">hipstr</a>
++(<a href="https://crates.io/crates/hipstr">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/thread-safety.html">thread-safety</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/send.html">#send</a>
++<a href="/keywords/sync.html">#sync</a>
++<a href="/keywords/data-race.html">#data-race</a>
++<a href="/keywords/reference-counting.html">#reference-counting</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/polazarus/hipstr/pull/54">
++https://github.com/polazarus/hipstr/pull/54
++</a>
++</li>
++<li>
++<a href="https://github.com/polazarus/hipstr/releases/tag/0.8.1">
++https://github.com/polazarus/hipstr/releases/tag/0.8.1
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.8.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.5.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Affected versions of this crate implemented <code>Send</code> for <code>HipByt&lt;B&gt;</code> (and so for
++<code>HipStr&lt;B&gt;</code>, <code>HipOsStr&lt;B&gt;</code> and <code>HipPath&lt;B&gt;</code>), and for the internal shared
++pointer, whenever the backend <code>B</code> is <code>Send</code>. The thread-local backend <code>Local</code>
++(the <code>Local*</code> type aliases) keeps its reference count in a <code>Cell&lt;usize&gt;</code>, which
++is <code>Send</code> but not <code>Sync</code>: such a value could be sent to another thread while a
++clone stayed behind, and cloning, dropping or checking uniqueness on both
++threads then updates or reads the count without synchronization.</p>
++<p>This is a data race (undefined behavior) reachable from safe code, for example:</p>
++<pre>
++<code class="language-rust">let mut a = hipstr::LocalHipByt::with_capacity(62);
++let b = a.clone();
++std::thread::scope(|s| {
++s.spawn(move || {
++a.as_mut_ptr();
++});
++drop(b);
++});
++</code>
++</pre>
++<p>The default, thread-safe types (<code>HipStr</code>, <code>HipByt</code>, … with the <code>ThreadSafe</code>
++backend) are not affected. Versions before 0.5.0 are not affected either: their
++<code>Local</code> backend was std's <code>Rc</code>, which is not <code>Send</code>.</p>
++<p>The flaw was corrected in 0.8.1 by requiring the backend to be <code>Sync</code> in these
++<code>Send</code> implementations, so that <code>Local</code> values are no longer <code>Send</code>. The
++affected versions (0.5.0 to 0.8.0) have been yanked; 0.5, 0.6 and 0.7 users
++should upgrade to 0.8.1.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0606.html</id>
++<updated>2026-11-29T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0606.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d"/>
++<published>2026-11-29T12:00:00+00:00</published>
++<summary xml:lang="en">Following symbolic links when updating certificates enables arbitrary file modification</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/openpgp-cert-d/RUSTSEC-2026-0606.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/openpgp-cert-d/RUSTSEC-2026-0606.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0606">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0606
++</h1>
++<span class="subtitle">
++<p>Following symbolic links when updating certificates enables arbitrary file modification</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-27">
++November 27, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-29">
++November 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/openpgp-cert-d.html">openpgp-cert-d</a>
++(<a href="https://crates.io/crates/openpgp-cert-d">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-121476">CVE-2026-121476</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS">
++https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.3.5</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>When updating a certificate, we open and write to the certificate's file. If
++the file happened to be a symbolic link, then we open the target of the symbolic
++link and write to that.</p>
++<p>Most users will not be affected by this as certificate directories are not
++shared between users.</p>
++<p>This issue has been fixed by checking that files and directories in the
++certificate directory are not symbolic links.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
+... (1490줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

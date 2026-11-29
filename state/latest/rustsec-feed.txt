@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-11-27T12:00:00+00:00</updated>
+<updated>2026-11-29T12:00:00+00:00</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,1882 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/>
 <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2026-0605: Vulnerability in sequoia-net</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0605.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0605.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0605: Vulnerability in sequoia-net"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Unbounded download buffering enables denial of service via malicious HKP or WKD server</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-net/RUSTSEC-2026-0605.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-net/RUSTSEC-2026-0605.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0605">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0605
+</h1>
+<span class="subtitle">
+<p>Unbounded download buffering enables denial of service via malicious HKP or WKD server</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-net.html">sequoia-net</a>
+(<a href="https://crates.io/crates/sequoia-net">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121473">CVE-2026-121473</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.32.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>A malicious HKP or WKD server could return a very large response that when
+buffered by <code>sequoia-net</code> triggers an out-of-memory error. By default, the
+client now aborts the download after fetching more than 8 MB of data. This
+limit can be customized.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0604: Vulnerability in sequoia-net</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0604.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0604.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0604: Vulnerability in sequoia-net"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Following symbolic links when writing to a WKD enables arbitrary file truncation</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-net/RUSTSEC-2026-0604.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-net/RUSTSEC-2026-0604.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0604">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0604
+</h1>
+<span class="subtitle">
+<p>Following symbolic links when writing to a WKD enables arbitrary file truncation</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-net.html">sequoia-net</a>
+(<a href="https://crates.io/crates/sequoia-net">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121474">CVE-2026-121474</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.32.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When inserting a certificate into a WKD or creating the policy file, we open and
+write to the file. If the file happened to be a symbolic link, then we would
+open the target of the symbolic link and overwrite that. This has been fixed by
+not following a symbolic link.</p>
+<p>Most users will not be affected by this as certificate directories are not
+normally shared between users.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0619: Unsoundness in hipstr</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0619.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="thread-safety"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0619.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0619: Unsoundness in hipstr"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">`Local` (`Rc`) backed strings and byte strings are `Send`, allowing data races</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/hipstr/RUSTSEC-2026-0619.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/hipstr/RUSTSEC-2026-0619.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0619">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0619
+</h1>
+<span class="subtitle">
+<p>
+<code>Local</code> (<code>Rc</code>) backed strings and byte strings are <code>Send</code>, allowing data races</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-10-14">
+October 14, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/hipstr.html">hipstr</a>
+(<a href="https://crates.io/crates/hipstr">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/thread-safety.html">thread-safety</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/send.html">#send</a>
+<a href="/keywords/sync.html">#sync</a>
+<a href="/keywords/data-race.html">#data-race</a>
+<a href="/keywords/reference-counting.html">#reference-counting</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/polazarus/hipstr/pull/54">
+https://github.com/polazarus/hipstr/pull/54
+</a>
+</li>
+<li>
+<a href="https://github.com/polazarus/hipstr/releases/tag/0.8.1">
+https://github.com/polazarus/hipstr/releases/tag/0.8.1
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.8.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions of this crate implemented <code>Send</code> for <code>HipByt&lt;B&gt;</code> (and so for
+<code>HipStr&lt;B&gt;</code>, <code>HipOsStr&lt;B&gt;</code> and <code>HipPath&lt;B&gt;</code>), and for the internal shared
+pointer, whenever the backend <code>B</code> is <code>Send</code>. The thread-local backend <code>Local</code>
+(the <code>Local*</code> type aliases) keeps its reference count in a <code>Cell&lt;usize&gt;</code>, which
+is <code>Send</code> but not <code>Sync</code>: such a value could be sent to another thread while a
+clone stayed behind, and cloning, dropping or checking uniqueness on both
+threads then updates or reads the count without synchronization.</p>
+<p>This is a data race (undefined behavior) reachable from safe code, for example:</p>
+<pre>
+<code class="language-rust">let mut a = hipstr::LocalHipByt::with_capacity(62);
+let b = a.clone();
+std::thread::scope(|s| {
+s.spawn(move || {
+a.as_mut_ptr();
+});
+drop(b);
+});
+</code>
+</pre>
+<p>The default, thread-safe types (<code>HipStr</code>, <code>HipByt</code>, … with the <code>ThreadSafe</code>
+backend) are not affected. Versions before 0.5.0 are not affected either: their
+<code>Local</code> backend was std's <code>Rc</code>, which is not <code>Send</code>.</p>
+<p>The flaw was corrected in 0.8.1 by requiring the backend to be <code>Sync</code> in these
+<code>Send</code> implementations, so that <code>Local</code> values are no longer <code>Send</code>. The
+affected versions (0.5.0 to 0.8.0) have been yanked; 0.5, 0.6 and 0.7 users
+should upgrade to 0.8.1.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0606.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0606.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0606: Vulnerability in openpgp-cert-d"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Following symbolic links when updating certificates enables arbitrary file modification</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/openpgp-cert-d/RUSTSEC-2026-0606.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/openpgp-cert-d/RUSTSEC-2026-0606.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0606">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0606
+</h1>
+<span class="subtitle">
+<p>Following symbolic links when updating certificates enables arbitrary file modification</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/openpgp-cert-d.html">openpgp-cert-d</a>
+(<a href="https://crates.io/crates/openpgp-cert-d">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121476">CVE-2026-121476</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS">
+https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.5</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When updating a certificate, we open and write to the certificate's file. If
+the file happened to be a symbolic link, then we open the target of the symbolic
+link and write to that.</p>
+<p>Most users will not be affected by this as certificate directories are not
+shared between users.</p>
+<p>This issue has been fixed by checking that files and directories in the
+certificate directory are not symbolic links.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0607: Vulnerability in openpgp-cert-d</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0607.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0607.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0607: Vulnerability in openpgp-cert-d"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Following a symbolic-linked write lock file enables arbitrary file truncation</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/openpgp-cert-d/RUSTSEC-2026-0607.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/openpgp-cert-d/RUSTSEC-2026-0607.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0607">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0607
+</h1>
+<span class="subtitle">
+<p>Following a symbolic-linked write lock file enables arbitrary file truncation</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/openpgp-cert-d.html">openpgp-cert-d</a>
+(<a href="https://crates.io/crates/openpgp-cert-d">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121475">CVE-2026-121475</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS">
+https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.5</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When getting the write lock, we open and truncate the write lock file. If the
+write lock file happened to be a symbolic link, then we open the target of the
+symbolic link and truncate that.</p>
+<p>Most users will not be affected by this as certificate directories are not
+shared between users.</p>
+<p>This issue has been fixed by checking that the write lock is not a symbolic
+link.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0608: Vulnerability in openpgp-cert-d</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0608.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0608.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0608: Vulnerability in openpgp-cert-d"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Following symbolic links when reading certificates enables information disclosure</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/openpgp-cert-d/RUSTSEC-2026-0608.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/openpgp-cert-d/RUSTSEC-2026-0608.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0608">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0608
+</h1>
+<span class="subtitle">
+<p>Following symbolic links when reading certificates enables information disclosure</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/openpgp-cert-d.html">openpgp-cert-d</a>
+(<a href="https://crates.io/crates/openpgp-cert-d">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121477">CVE-2026-121477</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS">
+https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.5</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When reading a certificate, we open and read the certificate's file. If the
+file happened to be a symbolic link, then we open the target of the symbolic
+link and read that.</p>
+<p>Most users will not be affected by this as certificate directories are not
+shared between users.</p>
+<p>This issue has been fixed by checking that files and directories in the
+certificate directory are not symbolic links.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0620: Vulnerability in curve25519-dalek</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0620.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0620.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0620: Vulnerability in curve25519-dalek"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Scalar Multiplication Arithmetic Bug in AVX-512 Backend</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/curve25519-dalek/RUSTSEC-2026-0620.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/curve25519-dalek/RUSTSEC-2026-0620.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0620">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0620
+</h1>
+<span class="subtitle">
+<p>Scalar Multiplication Arithmetic Bug in AVX-512 Backend</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/curve25519-dalek.html">curve25519-dalek</a>
+(<a href="https://crates.io/crates/curve25519-dalek">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/dalek-cryptography/curve25519-dalek/issues/934">
+https://github.com/dalek-cryptography/curve25519-dalek/issues/934
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=5.1.0</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;1.1.0</code>
+</li>
+</ul>
+</dd>
+<dt>Affected Architectures</dt>
+<dd>
+<ul>
+<li>
+<code>x86_64</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<h2>Summary</h2>
+<p>Any user using the AVX-512 backend of <code>curve25519-dalek</code> could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of <code>curve25519-dalek</code> in the range <code>1.1.0–5.0.0</code>, inclusive. No other backends are affected: <code>serial</code>, <code>fiat</code>, and <code>simd</code> (AVX2) are all fine.</p>
+<h2>Who Is Affected</h2>
+<p>Anyone who used <code>curve25519-dalek</code> with the AVX-512 backend. Here is how that would happen, based on crate version:</p>
+<p>|Version|How AVX-512 backend is enabled|
+|-------|----------------------|
+|<code>5.0.0</code> | The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> or built with <code>target_feature=+avx512ifma,+avx512vl</code> (or <code>-C target-cpu=native</code> on an AVX-512 target) on <code>rustc</code> ≥ 1.89 or nightly. In addition, the CPU it's being run on must have those features (runtime selection) |
+|<code>4.2.0–5.0.0-rc.1</code> | The crate must be compiled with <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code> on nightly. |
+|<code>4.0.0–4.1.3</code> | The crate must be compiled with nightly and the CPU it's being run on must have <code>avx512ifma</code> and <code>avx512vl</code> (i.e., runtime backend selection). |
+|<code>1.1.0–3.2.1</code> | The nightly-only <code>simd_backend</code> feature must be set and the build must have <code>target_feature=+avx512ifma</code> |</p>
+<h2>Impact</h2>
+<p>On the AVX-512 backend, Edwards or Ristretto computations including scalar multiplication with an attacker-chosen point could be made to be incorrect. No other backends are affected. x-only multiplication used in <code>x25519-dalek</code> is unaffected. <code>ed25519-dalek</code>
+<em>may</em> be affected, though, in the worst case, a valid signature under an attacker-chosen public key would appear as invalid.</p>
+<h2>Workaround</h2>
+<p>The workaround depends on the version you're using:</p>
+<p>|Version|Workaround|
+|-------|----------|
+|<code>5.0.0</code> | Do not compile with <code>--cfg curve25519_dalek_backend=&quot;avx512&quot;</code> and do not build with <code>target_feature=+avx512ifma,+avx512vl</code> or <code>-C target-cpu=native</code> on an AVX-512 target. You can set <code>--cfg curve25519_dalek_backend=&quot;simd&quot;</code> instead. |
+|<code>4.2.0–5.0.0-rc.1</code> | Do not set <code>--cfg curve25519_dalek_backend=&quot;unstable_avx512&quot;</code>. Or compile on stable. |
+|<code>4.0.0–4.1.3</code> | Override the backend to <code>--cfg curve25519_dalek_backend=&quot;serial&quot;</code>, or compile on stable. |
+|<code>1.1.0–3.2.1</code> | Do not set the <code>simd_backend</code> feature. Or do not set <code>target_feature=+avx512ifma</code> or <code>-C target-cpu=native</code> on an AVX-512 target in the build. |</p>
+<h2>More Details</h2>
+<p>A more complete writeup can be found at https://github.com/dalek-cryptography/curve25519-dalek/issues/934</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0621: Vulnerability in sad-rsa</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0621.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0621.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0621: Vulnerability in sad-rsa"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Panic in RSASSA-PSS verification with automatic salt length on small public keys</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sad-rsa/RUSTSEC-2026-0621.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sad-rsa/RUSTSEC-2026-0621.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0621">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0621
+</h1>
+<span class="subtitle">
+<p>Panic in RSASSA-PSS verification with automatic salt length on small public keys</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-28">
+November 28, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sad-rsa.html">sad-rsa</a>
+(<a href="https://crates.io/crates/sad-rsa">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/rsa.html">#rsa</a>
+<a href="/keywords/panic.html">#panic</a>
+<a href="/keywords/pss.html">#pss</a>
+<a href="/keywords/signature-verification.html">#signature-verification</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-pm66-mrhh-2gmp">GHSA-pm66-mrhh-2gmp</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp">
+https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.3 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>Low</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.10.6</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>sad_rsa::pss::VerifyingKey::new_with_auto_salt_len</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.10.6</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>RSASSA-PSS signature verification can panic when the salt length is detected from the signature
+and the public key is too small for the hash function.</p>
+<p>This affects verification through <code>pss::VerifyingKey::new_with_auto_salt_len</code>, and through
+<code>RsaPublicKey::verify</code> with a <code>Pss</code> whose <code>salt_len</code> is <code>None</code>. Verification with a fixed salt
+length is not affected. PKCS#1 v1.5 signatures, encryption and decryption are not affected.</p>
+<p>The panic happens when the modulus is at most <code>8 * hLen + 9</code> bits, where <code>hLen</code> is the output
+size of the hash in bytes: 521 bits with SHA-512, 393 bits with SHA-384, 265 bits with SHA-256.
+The attacker needs to supply the public key and a signature whose encoded message ends in the
+byte <code>0xBC</code>. No private key is needed.</p>
+<p>An application that verifies PSS signatures with automatic salt length against public keys it
+does not control, and that does not enforce a minimum key size, can lose a worker, or the whole
+process when built with <code>panic = &quot;abort&quot;</code>.</p>
+<p>Fixed in 0.10.6, where verification returns an error when the encoded message is too short to
+hold the hash.</p>
+<p>If you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or
+verify with a fixed salt length, or wrap verification in <code>catch_unwind</code> when panics unwind.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0613: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0613.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0613.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0613: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Argon2 string-to-key parameters are not limited by StandardPolicy</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0613.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0613.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0613">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0613
+</h1>
+<span class="subtitle">
+<p>Argon2 string-to-key parameters are not limited by StandardPolicy</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115837">CVE-2026-115837</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>An attacker can trigger a denial of service using Argon2. Protect against this
+by extending the Policy trait to check S2K objects. Change the StandardPolicy
+to reject unreasonable Argon parameter sets by default.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0614: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0614.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0614.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0614: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">User IDs and notation data are displayed without escaping control characters</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0614.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0614.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0614">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0614
+</h1>
+<span class="subtitle">
+<p>User IDs and notation data are displayed without escaping control characters</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115834">CVE-2026-115834</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>3.1 <span class="tag low">
+LOW
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>Low</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Users of the library often display attacker-controlled user IDs and notation
+data. If these contain control characters, this can cause problems. For
+instance, if a user ID contains an embedded NUL character, libraries that use C
+strings may display a truncated version. If the data is displayed in a
+terminal, an attacker can inject newlines to perform a sigspoof-style attack, or
+they can control the user's terminal by injecting ANSI escape sequences.</p>
+<p>Unfortunately, it is easy to forgot to sanitize these values. To mitigate this
+risk, the display and debug implementations of UserID and NotationData now
+escape control characters. The display of these values does not change for
+legitimate users, who do use control characters for user IDs or notations.</p>
+<p>Going forward, users who used <code>String::from_utf8_lossy(userid.value())</code> to
+display a user ID should just display <code>userid</code> directly.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0612: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0612.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0612.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0612: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">RSA public keys with exponent 1 are accepted on the Nettle and OpenSSL backends</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0612.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0612.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0612">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0612
+</h1>
+<span class="subtitle">
+<p>RSA public keys with exponent 1 are accepted on the Nettle and OpenSSL backends</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115839">CVE-2026-115839</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>These are now detected and rejected.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0609: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0609.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0609.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0609: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Degenerate DSA keys are accepted on the Nettle and OpenSSL backends</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0609.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0609.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0609">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0609
+</h1>
+<span class="subtitle">
+<p>Degenerate DSA keys are accepted on the Nettle and OpenSSL backends</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115841">CVE-2026-115841</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.3 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>DSA signature verification did not reject a public key with generator 1 and
+public value 1 before calling the cryptographic backend. The Nettle and OpenSSL
+backends, including the default Nettle build, accepted this key. Under that
+key, a signature can verify for every message. Ordinary DSA keys are not
+affected. An application is exposed when that degenerate certificate is
+accepted as authoritative.</p>
+<p>These keys are now detected and rejected.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0610: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0610.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0610.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0610: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">ASCII armor parsing buffers a line without a length limit</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0610.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0610.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0610">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0610
+</h1>
+<span class="subtitle">
+<p>ASCII armor parsing buffers a line without a length limit</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115835">CVE-2026-115835</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>6.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>The ASCII-armor reader did not limit the length of a line, parsing an armored
+message with a very long line could exhaust memory in the process. Memory use
+follows the input size, with a small constant factor, and is not a classic
+amplification.</p>
+<p>A 4096 byte line length of ASCII-armor input is now enforced to prevent a
+potentially unbounded memory allocation.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0615: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0615.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0615.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0615: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Ed25519 identity and other low-order public keys are accepted for signature verification</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0615.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0615.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0615">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0615
+</h1>
+<span class="subtitle">
+<p>Ed25519 identity and other low-order public keys are accepted for signature verification</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115838">CVE-2026-115838</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>These are now detected and rejected.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0611: Vulnerability in sequoia-openpgp</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0611.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0611.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0611: Vulnerability in sequoia-openpgp"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Tolerant ASCII armor parsing can select a different block than a strict parser</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sequoia-openpgp/RUSTSEC-2026-0611.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sequoia-openpgp/RUSTSEC-2026-0611.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0611">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0611
+</h1>
+<span class="subtitle">
+<p>Tolerant ASCII armor parsing can select a different block than a strict parser</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sequoia-openpgp.html">sequoia-openpgp</a>
+(<a href="https://crates.io/crates/sequoia-openpgp">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115836">CVE-2026-115836</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>3.7 <span class="tag low">
+LOW
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>Low</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.5.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>The ASCII armor parser has a new mode, <code>ReaderMode::Strict</code>, which only
+considers compliant ASCII-armor blocks. This should be used when it is
+essential that a message be understood in the same way by different
+implementations. For instance, an attacker could leverage the current tolerant
+mode to create a message that is interpreted one way by Sequoia and another way
+by a different implementation. Imagine a file that contains an out-of-spec
+ASCII-armor block that only Sequoia understands followed by a fully valid
+ASCII-armor block. Sequoia will parse the first block and the other
+implementation will parse the second one. This can lead to two people who have
+the message assuming that the same thing has been parsed, when in fact they got
+different things.</p>
+<p>To prevent this attack, users must explicitly select <code>ReaderMode::Strict</code>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0617: Vulnerability in sqz</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0617.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0617.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0617: Vulnerability in sqz"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Improper quoting of command arguments in hints enables command injection</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sqz/RUSTSEC-2026-0617.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sqz/RUSTSEC-2026-0617.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0617">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0617
+</h1>
+<span class="subtitle">
+<p>Improper quoting of command arguments in hints enables command injection</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sqz.html">sqz</a>
+(<a href="https://crates.io/crates/sqz">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121479">CVE-2026-121479</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.2.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<code>sq</code> emits hints, which can include a suggested command that the user can run.
+Some hints are derived from the input and thus can partially be influenced by an
+attacker. Because the quoting was not careful enough, it was possible to craft
+a user ID that would be used in the command and when the hint is copy and pasted
+would execute arbitrary commands. Consider the user ID <code>$(touch /tmp/pwned)</code>.
+If the corresponding certificate is not considered authenticated and the user
+runs <code>sq verify</code> on a message signed by that certificate, <code>sq</code> would show:</p>
+<pre>
+<code>Hint: After checking that FINGERPRINT belongs to $(touch /tmp/pwned),
+you can mark it as authenticated using:
+$ sq pki link add --cert=FINGERPRINT --userid=&quot;$(touch /tmp/pwned)&quot;
+</code>
+</pre>
+<p>If the user copy and pasted the command, then most shells would create the file
+<code>/tmp/pwned</code>.</p>
+<p>This was fixed by improving the argument quoting.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0618: Vulnerability in sqz</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0618.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0618.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0618: Vulnerability in sqz"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Argon2 string-to-key parameters are not limited by StandardPolicy</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sqz/RUSTSEC-2026-0618.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sqz/RUSTSEC-2026-0618.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0618">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0618
+</h1>
+<span class="subtitle">
+<p>Argon2 string-to-key parameters are not limited by StandardPolicy</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sqz.html">sqz</a>
+(<a href="https://crates.io/crates/sqz">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-115837">CVE-2026-115837</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.2.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>An attacker can trigger a denial of service using Argon2. This is fixed in
+sequoia-openpgp, but requires users to switch to use
+<code>SKESK::decrypt_with_policy</code>instead of SKESK::decrypt.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0616: Vulnerability in sqz</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0616.html</id>
+<updated>2026-11-29T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0616.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0616: Vulnerability in sqz"/>
+<published>2026-11-29T12:00:00+00:00</published>
+<summary xml:lang="en">Unescaped control characters in user IDs enable terminal output spoofing</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sqz/RUSTSEC-2026-0616.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sqz/RUSTSEC-2026-0616.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0616">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0616
+</h1>
+<span class="subtitle">
+<p>Unescaped control characters in user IDs enable terminal output spoofing</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-27">
+November 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-11-29">
+November 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/sqz.html">sqz</a>
+(<a href="https://crates.io/crates/sqz">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-121478">CVE-2026-121478</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS">
+https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.2.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>We were not always careful to ensure that control characters in e.g. user IDs,
+were escaped. For instance, <code>sq verify</code> did not correctly sanitize the signer's
+user ID. An attacker could use this to embed ANSI cursor movement sequences in
+a user ID to overwrite a verification warning with fake &quot;Fully authenticated&quot;
+text thereby spoofing the signature verification result.</p>
+<p>Note: this attack can be used to modify the human readable output; it cannot be
+used to influence the control plane, like in the sigspoof attacks.</p>
+<p>
+<a href="https://en.wikipedia.org/wiki/SigSpoof">https://en.wikipedia.org/wiki/SigSpoof</a>
+</p>
+<p>This has been fixed by upgrading to the latest version of <code>sequoia-openpgp</code>,
+whose implementations of <code>Display</code> and <code>Debug</code> for <code>UserID</code> (as well as other
+data structures) escape any control characters.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0602: Vulnerability in dryoc</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0602.html</id>

@@ -1,7 +1,7 @@
 Skip to content
 Black Friday 2026 deals
-30% off SymfonyInsight yearly Business plans
-(ends in 2 days)
+40% off SymfonyCasts subscriptions and renewals
+(ends tomorrow)
 « Security Advisories » blog posts
 Have found a security issue in Symfony or in one of its projects? Send the details to
 security [at] symfony.com and don't
@@ -77,7 +77,7 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Measure & Improve Symfony Code Performance
+Code consumes server resources. Blackfire tells you how
 Black Friday: 30% off Symfony and Twig certifications with the CERTIF_30_BF26 code
 Black Friday: 30% off SymfonyInsight yearly Business plans with the SFI-BLACKFRIDAY-26 code
 CLOSE

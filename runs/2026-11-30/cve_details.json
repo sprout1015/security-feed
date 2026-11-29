@@ -1,0 +1,107 @@
+{
+  "count": 14,
+  "cves": {
+    "CVE-2026-115834": {
+      "state": "PUBLISHED",
+      "title": "Sequoia-openpgp: sequoia-openpgp: user ids and notation data are displayed without escaping control characters",
+      "cvss": {
+        "score": 3.1,
+        "version": "cvssV3_1",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)"
+      ],
+      "description": "A flaw was found in sequoia-openpgp. Display and Debug formatting of User IDs and notation data does not escape control characters. When an application prints those values, a crafted User ID or notation can misrender the identity or alter terminal output."
+    },
+    "CVE-2026-115835": {
+      "state": "PUBLISHED",
+      "title": "Sequoia-openpgp: sequoia-openpgp: ascii armor parsing buffers a line without a length limit",
+      "cvss": {
+        "score": 6.5,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)"
+      ],
+      "description": "A flaw was found in sequoia-openpgp. The ASCII-armor reader does not limit the length of a line. Parsing an armored message with a very long line can exhaust memory in the process. Memory use follows the input size, with a small constant factor, and is not a classic amplification."
+    },
+    "CVE-2026-115836": {
+      "state": "PUBLISHED",
+      "title": "Sequoia-openpgp: sequoia-openpgp: tolerant ascii armor parsing can select a different block than a strict parser",
+      "cvss": {
+        "score": 3.7,
+        "version": "cvssV3_1",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)"
+      ],
+      "description": "A flaw was found in sequoia-openpgp. The default ASCII-armor parser accepts Unicode dash characters in armor framing and ignores leading quote characters. A crafted byte stream can be parsed as one message by this tolerant parser and as a different message by a strict ASCII-armor parser. The strict "
+    },
+    "CVE-2026-115837": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-115838": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-115839": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-115841": {
+      "state": "PUBLISHED",
+      "title": "Sequoia-openpgp: sequoia-openpgp: degenerate dsa keys are accepted on the nettle and openssl backendsa",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Ansible Automation Platform 2: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)",
+        "Red Hat/Red Hat Enterprise Linux 10: 전 버전(기본값 affected)"
+      ],
+      "description": "A flaw was found in sequoia-openpgp. DSA signature verification does not reject a public key with generator 1 and public value 1 before calling the cryptographic backend. Upstream reports that the Nettle and OpenSSL backends, including the default Nettle build, accept this key. Under that key, a sig"
+    },
+    "CVE-2026-121473": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121474": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121475": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121476": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121477": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121478": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121479": {
+      "error": "HTTP 404"
+    }
+  }
+}

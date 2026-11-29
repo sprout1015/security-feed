@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "since_utc": "2026-11-28T20:30:39.756Z",
+  "until_utc": "2026-11-29T20:31:29.233Z",
+  "new_cves": 120,
+  "fetch_errors": 0,
+  "watch_matched": 0,
+  "below_threshold": 0,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "skipped",
+  "hits": [],
+  "matched_below_threshold": []
+}
