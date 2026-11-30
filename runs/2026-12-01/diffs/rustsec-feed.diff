@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-01
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-11-29T12:00:00+00:00</updated>
++<updated>2026-11-30T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,79 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0623: wavers is unmaintained</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0623.html</id>
++<updated>2026-11-30T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0623.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0623: wavers is unmaintained"/>
++<published>2026-11-30T12:00:00+00:00</published>
++<summary xml:lang="en">`wavers` is unmaintained</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wavers/RUSTSEC-2026-0623.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wavers/RUSTSEC-2026-0623.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0623">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0623
++</h1>
++<span class="subtitle">
++<p>
++<code>wavers</code> is unmaintained</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-01-10">
++January 10, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-30">
++November 30, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wavers.html">wavers</a>
++(<a href="https://crates.io/crates/wavers">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unmaintained
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/jmg049/wavers/commit/1244b391db0be978f618a3a72fce65e5c1f84235">
++https://github.com/jmg049/wavers/commit/1244b391db0be978f618a3a72fce65e5c1f84235
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The author archived the repository on January 10, 2026, with a notice that the crate has been replaced by the <code>audio_samples</code> set of crates. Version 1.5.1, released on December 29, 2024, is the last release.</p>
++<h2>Possible alternatives</h2>
++<ul>
++<li>
++<a href="https://crates.io/crates/audio_samples_io">audio_samples_io</a>, named by the author as the successor of <code>wavers</code>
++</li>
++</ul>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0605: Vulnerability in sequoia-net</title>
+@@ -758,6 +833,6 @@
+ <ul>
+ <li>
+-<a href="https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp">
+-https://github.com/sadco-io/sad-rsa/security/advisories/GHSA-pm66-mrhh-2gmp
++<a href="https://github.com/sadco-io/sad-rsa/pull/77">
++https://github.com/sadco-io/sad-rsa/pull/77
+ </a>
+ </li>
+@@ -834,4 +909,172 @@
+ <p>If you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or
+ verify with a fixed salt length, or wrap verification in <code>catch_unwind</code> when panics unwind.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0622: Vulnerability in sad-rsa</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0622.html</id>
++<updated>2026-11-29T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0622.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0622: Vulnerability in sad-rsa"/>
++<published>2026-11-29T12:00:00+00:00</published>
++<summary xml:lang="en">Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sad-rsa/RUSTSEC-2026-0622.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sad-rsa/RUSTSEC-2026-0622.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0622">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0622
++</h1>
++<span class="subtitle">
++<p>Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-28">
++November 28, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-11-29">
++November 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/sad-rsa.html">sad-rsa</a>
++(<a href="https://crates.io/crates/sad-rsa">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/rsa.html">#rsa</a>
++<a href="/keywords/timing.html">#timing</a>
++<a href="/keywords/side-channel.html">#side-channel</a>
++<a href="/keywords/decryption.html">#decryption</a>
++<a href="/keywords/oaep.html">#oaep</a>
++<a href="/keywords/pkcs1.html">#pkcs1</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-7p29-gw5p-v3h6">GHSA-7p29-gw5p-v3h6</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/sadco-io/sad-rsa/pull/77">
++https://github.com/sadco-io/sad-rsa/pull/77
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.9 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>High</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.10.6</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>sad_rsa::RsaPrivateKey::decrypt</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.10.6</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>sad_rsa::RsaPrivateKey::decrypt_blinded</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.10.6</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>After the RSA private-key operation, decryption converted the result to bytes by skipping its
++leading zero bytes and copying the rest into a buffer of the modulus size. The number of bytes
++copied, and the offset they were copied to, depended on how many leading zero bytes the decrypted
++value had. That value is secret.</p>
++<p>This affects OAEP and PKCS#1 v1.5 decryption, with and without blinding. Blinding does not help,
++because the conversion happens after the result is unblinded. Signing and signature verification
++are not affected.</p>
++<p>Whether the decrypted value starts with zero bytes is the information that Manger's attack on
++OAEP and Bleichenbacher-style attacks on PKCS#1 v1.5, including the Marvin attack, are built on.</p>
++<p>The difference is measurable. With the Marvin toolkit at 200 million repetitions per class
++(RSA-2048, measured inside the decrypting process), 0.10.5 takes about 11 ns longer, on a 1.09 ms
++operation, to decrypt a ciphertext whose decrypted value starts with 208 zero bytes than any
++other class tested. No exploit is known, and the difference has not been demonstrated over a
++network. Classes with one leading zero byte and with none did not differ from each other in the
++same run.</p>
++<p>Fixed in 0.10.6, where the conversion always copies the same number of bytes from the same
++offset. There is no workaround in the library; limiting how many decryptions a peer can request
++with one key reduces the number of measurements an attacker can take.</p>
+ <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+ license.
+@@ -3742,665 +3985,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0588: Vulnerability in ruma-identifiers-validation</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0588.html</id>
+-<updated>2026-11-22T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0588.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0588: Vulnerability in ruma-identifiers-validation"/>
+-<published>2026-11-22T12:00:00+00:00</published>
+-<summary xml:lang="en">Validating Matrix Content URIs may panic</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ruma-identifiers-validation/RUSTSEC-2026-0588.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ruma-identifiers-validation/RUSTSEC-2026-0588.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0588">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0588
+-</h1>
+-<span class="subtitle">
+-<p>Validating Matrix Content URIs may panic</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-11-19">
+-November 19, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-22">
+-November 22, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/ruma-identifiers-validation.html">ruma-identifiers-validation</a>
+-(<a href="https://crates.io/crates/ruma-identifiers-validation">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-Vulnerability
+-</dd>
+-<dt id="categories">Categories</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="/categories/denial-of-service.html">denial-of-service</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/ruma/ruma/commit/caf1ac05a9fd347158b60505ef8546a2ff18ae7c">
+-https://github.com/ruma/ruma/commit/caf1ac05a9fd347158b60505ef8546a2ff18ae7c
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=0.13.0</code>
+-</li>
+-</ul>
+-</dd>
+-<dt id="unaffected">Unaffected</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#60;0.2.3</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<dl>
+-<dt>Affected Functions</dt>
+-<dd>Version</dd>
+-<dt>
+-<code>ruma_identifiers_validation::mxc_uri::validate</code>
+-</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#60;0.13.0, &#62;=0.2.3</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>Using <code>mxc_uri::validate</code> may panic if the server name part of the URI is larger
+-than 249 bytes. The affected versions assumed that the length of the first part
+-of the URI (<code>mxc://{server_name}</code>) would fit into a <code>NonZeroU8</code>, but the length
+-of the server name wasn't validated and the Matrix specification actually allows
+-the server name to have a maximum length of 261 bytes.</p>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+-<entry>
+-<title>RUSTSEC-2026-0589: Vulnerability in ruma-identifiers-validation</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0589.html</id>
+-<updated>2026-11-22T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0589.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0589: Vulnerability in ruma-identifiers-validation"/>
+-<published>2026-11-22T12:00:00+00:00</published>
+-<summary xml:lang="en">Validating Matrix key IDs may panic</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ruma-identifiers-validation/RUSTSEC-2026-0589.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ruma-identifiers-validation/RUSTSEC-2026-0589.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0589">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0589
+-</h1>
+-<span class="subtitle">
+... (537줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
