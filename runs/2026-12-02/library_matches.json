@@ -1,0 +1,76 @@
+{
+  "status": "ok",
+  "scanned_lockfiles": 4,
+  "total_findings": 1,
+  "services": [
+    {
+      "service": "alpha-match",
+      "lockfiles": [
+        "alpha-match/Backend/Api-Server/gradle.lockfile",
+        "alpha-match/Backend/Batch-Server/gradle.lockfile",
+        "alpha-match/Demo-Python/requirements.txt",
+        "alpha-match/Frontend/Front-Server/package-lock.json"
+      ],
+      "packages": 1014,
+      "findings": [
+        {
+          "package": "cross-spawn",
+          "ecosystem": "npm",
+          "installed": "7.0.6",
+          "id": "GHSA-ghv9-86vm-4v8m",
+          "aliases": [
+            "CVE-2026-137199"
+          ],
+          "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+          "severity": "9.2",
+          "fixed": [
+            "6.0.7",
+            "7.1.0"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-ghv9-86vm-4v8m"
+        }
+      ],
+      "count": 1,
+      "by_package": [
+        {
+          "package": "cross-spawn",
+          "ecosystem": "npm",
+          "installed": "7.0.6",
+          "advisories": [
+            "GHSA-ghv9-86vm-4v8m"
+          ],
+          "cves": [
+            "CVE-2026-137199"
+          ],
+          "max_cvss": 9.2,
+          "fix_to": "7.1.0",
+          "count": 1
+        }
+      ],
+      "high_or_above_packages": 1,
+      "delta": {
+        "since": "2026-12-01",
+        "first_seen": false,
+        "new": [
+          {
+            "package": "cross-spawn",
+            "ecosystem": "npm",
+            "installed": "7.0.6",
+            "advisories": [
+              "GHSA-ghv9-86vm-4v8m"
+            ],
+            "cves": [
+              "CVE-2026-137199"
+            ],
+            "max_cvss": 9.2,
+            "fix_to": "7.1.0",
+            "count": 1
+          }
+        ],
+        "new_advisories": {},
+        "resolved": [],
+        "unchanged": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "count": 5,
+  "cves": {
+    "CVE-2026-120665": {
+      "state": "PUBLISHED",
+      "title": "ECH Server Name Verification Bypass after HelloRetryRequest",
+      "cvss": {},
+      "affected_versions": [
+        "OpenSSL/OpenSSL: 4.1.0 ~ <4.1.1, 4.0.0 ~ <4.0.4"
+      ],
+      "description": "Issue summary: A TLS client using Encrypted Client Hello (ECH) can be made to\naccept a certificate for a domain chosen by an attacker as valid for the\nserver name the application requested.\n\nImpact summary: An attacker who can forge DNS responses to a client can\nimpersonate any server the client con"
+    },
+    "CVE-2026-120666": {
+      "state": "PUBLISHED",
+      "title": "AES-SIV Silently Ignores Additional Authenticated Data Supplied After Plaintext",
+      "cvss": {},
+      "affected_versions": [
+        "OpenSSL/OpenSSL: 4.1.0 ~ <4.1.1, 4.0.0 ~ <4.0.4, 3.5.0 ~ <3.5.10, 3.0.0 ~ <3.0.24"
+      ],
+      "description": "Issue summary: An application that passes additional authenticated data to\nEVP_EncryptUpdate() or EVP_DecryptUpdate() after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authent"
+    },
+    "CVE-2026-120667": {
+      "state": "PUBLISHED",
+      "title": "Heap Buffer Overflow When Re-Encoding Cached ASN.1 Items Above INT_MAX",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "OpenSSL/OpenSSL: 4.1.0 ~ <4.1.1, 4.0.0 ~ <4.0.4"
+      ],
+      "description": "Issue summary: An application that parses a maliciously crafted DER CRL,\ncertificate or CSR from a buffer larger than 4 GiB may trigger a heap buffer\noverflow when OpenSSL re-encodes the item's cached encoding.\n\nImpact summary: An attacker who supplies a crafted CRL, certificate or CSR to\nan applica"
+    },
+    "CVE-2026-123780": {
+      "state": "PUBLISHED",
+      "title": "Unbounded Memory Growth in ECH Transcript Buffer From Repeated ClientHellos",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "OpenSSL/OpenSSL: 4.1.0 ~ <4.1.1, 4.0.0 ~ <4.0.4"
+      ],
+      "description": "Issue summary: A peer that can make an OpenSSL TLS or DTLS server process\nrepeated ClientHellos on the same connection, causes the server to append\nevery message to a per-connection buffer without any limit. This happens even\nif the server does not use ECH (Encrypted Client Hello) support.\n\nImpact s"
+    },
+    "CVE-2026-61725": {
+      "state": "PUBLISHED",
+      "title": "sevenz-rust2: unchecked 7z entry paths permit traversal and absolute-path file overwrites",
+      "cvss": {
+        "score": 6.1,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "hasenbanck/sevenz-rust2: < 0.21.1"
+      ],
+      "description": "sevenz-rust2 is a Rust-native 7z compressor and `decompress`or. Prior to 0.21.1, extracting an attacker-supplied 7z archive can write or overwrite files outside the destination directory. In `src/util/decompress.rs`, `decompress_impl` computes each destination with `dest.join(entry.name())` without "
+    }
+  }
+}

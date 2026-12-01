@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-02
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-11-30T12:00:00+00:00</updated>
++<updated>2026-12-01T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,485 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0625: Vulnerability in libcrux-ecdsa</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0625.html</id>
++<updated>2026-12-01T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0625.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0625: Vulnerability in libcrux-ecdsa"/>
++<published>2026-12-01T12:00:00+00:00</published>
++<summary xml:lang="en">Timing side channel in P-256 scalar validation leaks leading zero bytes of nonces and signing keys</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/libcrux-ecdsa/RUSTSEC-2026-0625.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/libcrux-ecdsa/RUSTSEC-2026-0625.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0625">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0625
++</h1>
++<span class="subtitle">
++<p>Timing side channel in P-256 scalar validation leaks leading zero bytes of nonces and signing keys</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-17">
++November 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-01">
++December 1, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/libcrux-ecdsa.html">libcrux-ecdsa</a>
++(<a href="https://crates.io/crates/libcrux-ecdsa">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/ecdsa.html">#ecdsa</a>
++<a href="/keywords/p256.html">#p256</a>
++<a href="/keywords/timing.html">#timing</a>
++<a href="/keywords/side-channel.html">#side-channel</a>
++<a href="/keywords/nonce.html">#nonce</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/celabshq/libcrux/pull/1653">
++https://github.com/celabshq/libcrux/pull/1653
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>8.2 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Attack Requirements</dt>
++<dd>None</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.0.10</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>libcrux_ecdsa::p256::Nonce::random</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::PrivateKey::random</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::PrivateKey::try_from</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::rand::generate_key_pair</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::rand::random_scalar</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::rand::sign</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>libcrux_ecdsa::p256::validate_scalar</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.0.10</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>As part of P-256 scalar validation, <code>libcrux-ecdsa</code> prior to version
++<code>0.0.10</code> checked whether a scalar is zero by looping over its bytes
++with a short-circuiting comparison. Since the loop stops at the first
++non-zero byte, its running time reveals how many leading bytes of the
++scalar are zero.</p>
++<h2>Impact</h2>
++<p>Scalars are validated when ECDSA nonces and signing keys are generated
++(<code>Nonce::random</code>, <code>PrivateKey::random</code>, <code>rand::generate_key_pair</code> and
++<code>rand::sign</code>, which draw candidates with <code>rand::random_scalar</code>) and
++when private keys are imported (<code>PrivateKey::try_from</code>,
++<code>validate_scalar</code>).</p>
++<p>For signing keys, the leak is limited to the number of leading zero
++bytes of the key, which alone does not enable key recovery. For
++nonces, each leaked leading zero byte reveals eight leading zero
++bits. Knowledge of the leading zero bits of ECDSA nonces is known to
++allow recovering the signing key with lattice attacks (see, e.g., the
++Minerva and TPM-Fail attacks). Since only about one in 256 nonces has
++a leading zero byte, an attacker needs to time a large number of
++signing operations under the same signing key.</p>
++<p>Signature verification and public-key operations are not affected.</p>
++<h2>Mitigation</h2>
++<p>
++<code>libcrux-ecdsa</code> version <code>0.0.10</code> removes the short-circuiting
++zero-check. We recommend users upgrade to <code>libcrux-ecdsa</code> version
++<code>0.0.10</code>. Libcrux aims for secret-independence on the source code
++level but does not guarantee that compiled binaries are free of side
++channels; mitigations are best effort.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0624: Vulnerability in sevenz-rust2</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0624.html</id>
++<updated>2026-12-01T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0624.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0624: Vulnerability in sevenz-rust2"/>
++<published>2026-12-01T12:00:00+00:00</published>
++<summary xml:lang="en">Extraction could write files outside the destination directory</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/sevenz-rust2/RUSTSEC-2026-0624.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/sevenz-rust2/RUSTSEC-2026-0624.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0624">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0624
++</h1>
++<span class="subtitle">
++<p>Extraction could write files outside the destination directory</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-06-30">
++June 30, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-01">
++December 1, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/sevenz-rust2.html">sevenz-rust2</a>
++(<a href="https://crates.io/crates/sevenz-rust2">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-61725">CVE-2026-61725</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-qh76-45cr-8xrc">GHSA-qh76-45cr-8xrc</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/hasenbanck/sevenz-rust2/commit/ef760b61f3535ac8b93006212aef41bfebc237eb">
++https://github.com/hasenbanck/sevenz-rust2/commit/ef760b61f3535ac8b93006212aef41bfebc237eb
++</a>
++</li>
++<li>
++<a href="https://github.com/hasenbanck/sevenz-rust2/security/advisories/GHSA-qh76-45cr-8xrc">
++https://github.com/hasenbanck/sevenz-rust2/security/advisories/GHSA-qh76-45cr-8xrc
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6.1 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>Required</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L">CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.21.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Applications that extracted untrusted 7z archives with the built-in extraction functions
++could create or overwrite files outside the directory selected by the caller. Version
++0.21.1 adds validation of archive entry paths during extraction.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC-BY-4.0.html">CC-BY-4.0</a>
++license.
++Source: <a href="https://github.com/hasenbanck/sevenz-rust2/commit/ef760b61f3535ac8b93006212aef41bfebc237eb">https://github.com/hasenbanck/sevenz-rust2/commit/ef760b61f3535ac8b93006212aef41bfebc237eb</a>
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0626: Vulnerability in snow</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0626.html</id>
++<updated>2026-12-01T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0626.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0626: Vulnerability in snow"/>
++<published>2026-12-01T12:00:00+00:00</published>
++<summary xml:lang="en">`HandshakeState` error rollback does not restore the `CipherState`, leading to unauthenticated DoS and potential encrypted public key leak</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/snow/RUSTSEC-2026-0626.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/snow/RUSTSEC-2026-0626.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0626">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0626
++</h1>
++<span class="subtitle">
++<p>
++<code>HandshakeState</code> error rollback does not restore the <code>CipherState</code>, leading to unauthenticated DoS and potential encrypted public key leak</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-30">
++November 30, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-01">
++December 1, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/snow.html">snow</a>
++(<a href="https://crates.io/crates/snow">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
+... (539줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

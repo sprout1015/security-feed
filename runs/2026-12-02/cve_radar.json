@@ -1,0 +1,59 @@
+{
+  "status": "ok",
+  "since_utc": "2026-11-30T20:46:37.547Z",
+  "until_utc": "2026-12-01T20:36:59.337Z",
+  "new_cves": 635,
+  "fetch_errors": 0,
+  "watch_matched": 5,
+  "below_threshold": 5,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-120665",
+      "watch": [
+        "OpenSSL"
+      ],
+      "cvss": null,
+      "title": "ECH Server Name Verification Bypass after HelloRetryRequest"
+    },
+    {
+      "cve": "CVE-2026-120666",
+      "watch": [
+        "OpenSSL"
+      ],
+      "cvss": null,
+      "title": "AES-SIV Silently Ignores Additional Authenticated Data Supplied After Plaintext"
+    },
+    {
+      "cve": "CVE-2026-120667",
+      "watch": [
+        "OpenSSL"
+      ],
+      "cvss": 7.5,
+      "title": "Heap Buffer Overflow When Re-Encoding Cached ASN.1 Items Above INT_MAX"
+    },
+    {
+      "cve": "CVE-2026-123780",
+      "watch": [
+        "OpenSSL"
+      ],
+      "cvss": 7.5,
+      "title": "Unbounded Memory Growth in ECH Transcript Buffer From Repeated ClientHellos"
+    },
+    {
+      "cve": "CVE-2026-141336",
+      "watch": [
+        "PHP"
+      ],
+      "cvss": 6.1,
+      "title": "PHP Censor through 2.1.8 Stored XSS via Git Webhook Committer Parameter"
+    }
+  ]
+}
