@@ -197,8 +197,11 @@ def build(step_errors: dict) -> str:
     changed_src = int(src.get("changed") or 0)
     cve_hits = len(cve.get("hits", []))
     quiet = (changed_src == 0 and cve_hits == 0 and not new_kev and lib_new == 0 and not step_errors and not src.get("error"))
-    from escalate import decide
-    esc = decide(out, src, kev, cve, lib_new, new_kev, step_errors)
+    try:
+        from escalate import decide
+        esc = decide(out, src, kev, cve, lib_new, new_kev, step_errors)
+    except Exception as e:  # 판정 실패 시 안전하게 Opus
+        esc = {"escalate": True, "model": "opus", "reasons": [f"담당 판정 오류: {type(e).__name__}: {e}"[:200]], "not_escalated": []}
     head = ["## 0. 오늘의 변화", "",
             f"- 바뀐 공식 소스 {changed_src}개 · 새 KEV {len(new_kev)}건{(' (' + ', '.join(new_kev[:5]) + ')') if new_kev else ''} · 레이더 대상 CVE {cve_hits}건 · 라이브러리 새 항목 {lib_new}건 · 해결 {lib_resolved}건",
             f"- 조용한 날: {'예 — 새로 판단할 것이 없다. 짧은 보고서로 끝낸다.' if quiet else '아니오'}",
