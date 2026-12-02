@@ -37,6 +37,66 @@ def _module_used(prefixes: list[str], arts: set[str]) -> list[str]:
     return sorted(set(hit))
 
 
+def _ver(v: str):
+    parts = re.findall(r"\d+", v)
+    return tuple(int(x) for x in parts[:4]) if parts else None
+
+
+def _in_range(installed: str, rng: str):
+    """'4.0.0 ~ <4.0.10' 또는 '<2.4.7' 한 구간. 판단 못 하면 None."""
+    iv = _ver(installed)
+    m = re.fullmatch(r"\s*(?:([\w.\-]+)\s*~\s*)?<\s*([\w.\-]+)\s*", rng)
+    if not iv or not m:
+        return None
+    lo, hi = (_ver(m.group(1)) if m.group(1) else (0,)), _ver(m.group(2))
+    if hi is None or lo is None:
+        return None
+    return lo <= iv < hi
+
+
+def _dep_versions(dep: dict, prefixes: list[str]) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    for pkgs in dep.values():
+        for k, vs in pkgs.items():
+            a = k.split(":")[-1].lower()
+            for p in prefixes:
+                p = p.lower()
+                if a == p or (p.endswith("-") and a.startswith(p)) or a.startswith(p + "-"):
+                    out.setdefault(a, set()).update(vs if isinstance(vs, list) else [vs])
+    return out
+
+
+def _radar_hit_needs_opus(h: dict, projects: dict, dep: dict):
+    """(필요 여부, 근거). 하위 모듈 대응 표가 있는 제품만 걸러낸다. 모르면 True."""
+    aff = h.get("affected") or []
+    ranges = h.get("affected_versions") or []
+    if not aff or not dep:
+        return True, "영향 제품·의존성 정보 없음"
+    for a in aff:
+        proj = a.split("/", 1)[-1].strip()
+        pre = projects.get(proj)
+        if pre is None:
+            return True, f"{proj} 대응 규칙 없음"
+        used = _dep_versions(dep, pre)
+        if not used:
+            continue  # 이 모듈은 쓰지 않음
+        # 쓰는 모듈이면 설치 버전이 영향 범위에 드는지
+        rs = []
+        for r in ranges:
+            if r.split(":", 1)[0].strip().endswith(proj):
+                rs += [x for x in r.split(":", 1)[1].split(",")]
+        if not rs:
+            return True, f"{proj} 사용 중, 영향 범위 미기재"
+        main = sorted(used)[0] if proj != "Spring Framework" else ("spring-core" if "spring-core" in used else sorted(used)[0])
+        for v in used[main]:
+            res = [_in_range(v, r) for r in rs]
+            if any(x is None for x in res):
+                return True, f"{proj} 버전 범위 해석 실패"
+            if any(res):
+                return True, f"{proj} {main} {v} 영향 범위 안"
+    return False, "미사용 모듈이거나 설치 버전이 영향 범위 밖"
+
+
 def decide(out: Path, src: dict, kev: dict, cve: dict, lib_new: int, new_kev: list[str], step_errors: dict) -> dict:
     cfg = load_json(CONFIG / "escalation.json", {}) or {}
     root = out.parent.parent
@@ -53,8 +113,18 @@ def decide(out: Path, src: dict, kev: dict, cve: dict, lib_new: int, new_kev: li
     if lib_new:
         reasons.append(f"라이브러리 새 항목·새 권고 {lib_new}건")
     hits = cve.get("hits") or []
-    if hits:
-        reasons.append("레이더 기준 통과 CVE: " + ", ".join(h["cve"] for h in hits[:5]))
+    radar_projects = ((mod_cfg.get("spring-security") or {}).get("projects") or {})
+    need, quiet_hits = [], []
+    for h in hits:
+        if "inventory" in (h.get("watch_group") or []) and "Spring" in (h.get("watch") or []):
+            ok, why = _radar_hit_needs_opus(h, radar_projects, dep)
+        else:
+            ok, why = True, ""
+        (need if ok else quiet_hits).append(f"{h['cve']}{(' (' + why + ')') if why else ''}")
+    if need:
+        reasons.append("레이더 기준 통과 CVE: " + ", ".join(need[:5]) + (f" 외 {len(need) - 5}" if len(need) > 5 else ""))
+    if quiet_hits:
+        skipped.append(f"레이더 {len(quiet_hits)}건은 미사용 모듈이거나 설치 버전이 영향 범위 밖")
 
     # 감시 목록 inventory 제품에 해당하는 새 KEV
     wl = load_json(CONFIG / "watchlist.json", {}) or {}
