@@ -1,0 +1,96 @@
+{
+  "count": 7,
+  "cves": {
+    "CVE-2026-115868": {
+      "state": "PUBLISHED",
+      "title": "Potential cross-site scripting vulnerability in truncatechars_html",
+      "cvss": {
+        "score": 6.1,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe `truncatechars_html` template filter and the `django.utils.text.Truncator.chars()` method (with `html=True`) are subject to a potential cross-site scripting (XSS) attack when certain inputs whose text l"
+    },
+    "CVE-2026-119642": {
+      "state": "PUBLISHED",
+      "title": "Information leakage in admin changelist via \"pk\" alias for OneToOneField",
+      "cvss": {
+        "score": 5.1,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model with a custom `OneToOneField` primary key to enumerate related model data via repeated lookup searches using the \"pk\" alias"
+    },
+    "CVE-2026-124827": {
+      "state": "PUBLISHED",
+      "title": "Server-side file-write via RasterField assignment",
+      "cvss": {
+        "score": 8.8,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.contrib.gis.db.models.RasterField` allows the creation of files at attacker-controlled locations via the `name` parameter of a data definition. Depending on the raster driver, this could enable remo"
+    },
+    "CVE-2026-125673": {
+      "state": "PUBLISHED",
+      "title": "Potential cache poisoning via dot segments in request paths",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.middleware.cache.UpdateCacheMiddleware` and `django.views.decorators.cache.cache_page()` are affected by a bug in `django.http.HttpRequest.build_absolute_uri()`, which incorrectly\r\nnormalizes reques"
+    },
+    "CVE-2026-127929": {
+      "state": "PUBLISHED",
+      "title": "Information leakage in admin changelist via reverse relations",
+      "cvss": {
+        "score": 5.1,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe admin changelist allows staff users with view permission on a registered model to enumerate model values via repeated lookup searches using crafted query strings that reference reverse relations. Exploi"
+    },
+    "CVE-2026-132092": {
+      "state": "PUBLISHED",
+      "title": "Potential SQL injection in range and in lookups",
+      "cvss": {
+        "score": 9.8,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\nThe `range` and `in` lookups are subject to SQL injection in a query involving aliases or key transforms containing percent signs.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were n"
+    },
+    "CVE-2026-132809": {
+      "state": "PUBLISHED",
+      "title": "Heap buffer overflow in OGRGeometry.wkb",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "djangoproject/Django: 6.1 ~ <6.1.4, 6.0 ~ <6.0.11, 5.2 ~ <5.2.20"
+      ],
+      "description": "An issue was discovered in Django 6.1 before 6.1.4, 6.0 before 6.0.11, and 5.2 before 5.2.20.\n`django.contrib.gis.gdal.OGRGeometry.wkb` allocates an undersized buffer for geometries larger than 4GB on 64-bit platforms, which can cause service degradation when GDAL subsequently writes  to it.\nEarlier"
+    }
+  }
+}

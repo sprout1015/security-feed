@@ -1,0 +1,1324 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-01T20:36:59.337Z",
+  "until_utc": "2026-12-02T15:24:17.623Z",
+  "new_cves": 431,
+  "fetch_errors": 0,
+  "watch_matched": 85,
+  "below_threshold": 61,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [
+    {
+      "cve": "CVE-2026-59367",
+      "published": "2026-12-02T07:10:07.485Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring LDAP"
+      ],
+      "affected_versions": [
+        "Spring/Spring LDAP: 4.1.0 ~ <4.1.2.1, 4.0.0 ~ <4.0.6.1, 3.3.0 ~ <3.3.10, 3.2.0 ~ <3.2.20, <2.4.7, 4.1.0 ~ <4.1.3, 4.0.0 ~ <4.0.7"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 9.4,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "Embedded Test LDAP Server Binds to All Network Interfaces with a Hardcoded Administrative Credential in Spring LDAP",
+      "description": "The embedded LDAP server provided by the spring-ldap-test artifact listens on every network interface of the host and accepts a fixed, publicly known administrative credential.\n\n EmbeddedLdapServer is intended as a test fixture for the machine that runs it. However, its listener is not restricted to the loopback interface, and its administrative bind credential is built into the library rather than supplied by the application. Anyone who can reach the listening port can therefore authenticate as",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59367",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59367.json",
+      "epss": {
+        "epss": 0.0053,
+        "percentile": 0.46272
+      },
+      "reasons": [
+        "CVSS 9.4"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59411",
+      "published": "2026-12-02T07:11:57.743Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Boot"
+      ],
+      "affected_versions": [
+        "Spring/Spring Boot: 4.1.0 ~ <4.1.2.1, 4.0.0 ~ <4.0.9.1, 3.5.0 ~ <3.5.18, 4.1.0 ~ <4.1.3, 4.0.0 ~ <4.0.10"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "Spring Boot Cloud Foundry auto-config disables default servlet security",
+      "description": "When a Servlet-based web application that uses Actuator is deployed to Cloud Foundry, Spring Boot's default web security is disabled.\nReactive web applications or Servlet-based applications with custom security configuration are not affected.",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59411",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59411.json",
+      "epss": {
+        "epss": 0.00448,
+        "percentile": 0.40659
+      },
+      "reasons": [
+        "CVSS 9.1"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59414",
+      "published": "2026-12-02T07:12:07.672Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Boot"
+      ],
+      "affected_versions": [
+        "Spring/Spring Boot: 4.1.0 ~ <4.1.2.1, 4.0.0 ~ <4.0.9.1, 3.5.0 ~ <3.5.18, 3.0.0 ~ <3.4.19, <2.7.36, 4.1.0 ~ <4.1.3, 4.0.0 ~ <4.0.10"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "Possible authorization bypass due to mismatched path normalization",
+      "description": "Request matchers created by EndpointRequest and PathRequest may not correctly handle paths with trailing slashes.\nThis may prevent security matching rules from having the intended effect and leave a path unintentionally unsecured.",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59414",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59414.json",
+      "epss": {
+        "epss": 0.00448,
+        "percentile": 0.40659
+      },
+      "reasons": [
+        "CVSS 9.1"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59417",
+      "published": "2026-12-02T07:12:13.815Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "Cross-User Information Disclosure and Cache Poisoning in Spring AI Redis Semantic Cache",
+      "description": "Applications using spring-ai-redis-semantic-cache with a SemanticCacheAdvisor shared by more than one end user are vulnerable to cross-user information disclosure and cache poisoning. Cached responses were isolated only by the hash of the system prompt, with no user, session, or tenant dimension, so all users shared a single cache pool.\n\n A cached response that contains one user's data can be served to any other user who asks a similar question. An attacker can also prime a cache entry with atta",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59417",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59417.json",
+      "epss": {
+        "epss": 0.00576,
+        "percentile": 0.48903
+      },
+      "reasons": [
+        "CVSS 9.1"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59378",
+      "published": "2026-12-02T07:10:39.407Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Boot"
+      ],
+      "affected_versions": [
+        "Spring/Spring Boot: 4.1.0 ~ <4.1.2.1, 4.0.0 ~ <4.0.9.1, 3.5.0 ~ <3.5.18, 3.0.0 ~ <3.4.19, 4.1.0 ~ <4.1.3, 4.0.0 ~ <4.0.10"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 8.2,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Authentication Bypass under Actuator Health Endpoints on Jersey",
+      "description": "Spring Boot applications with Actuator can be vulnerable to an \"Authentication Bypass\" vulnerability when an application\nresource that requires authentication is mapped under the same path used by the health endpoint.\n\n More precisely, an application can be vulnerable when all the following are true:\n\n \n the application is a Jersey-based web application ( spring-boot-starter-jersey ), rather than Spring MVC or WebFlux \n the application has the Actuator dependency on the classpath \n the applicati",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59378",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59378.json",
+      "epss": {
+        "epss": 0.0028,
+        "percentile": 0.21927
+      },
+      "reasons": [
+        "CVSS 8.2 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59383",
+      "published": "2026-12-02T07:10:54.257Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Integration"
+      ],
+      "affected_versions": [
+        "Spring/Spring Integration: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.7.1, 6.5.0 ~ <6.5.12, 6.4.0 ~ <6.4.14, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.8"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 8.0,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Integration JdbcMessageStore Allow-List Bypass Leading to Unsafe Deserialization",
+      "description": "The fix for CVE-2026-59307 introduced a regression in JdbcMessageStore . When the store is configured as a <bean> or via @Bean , the Spring container populates properties (including addAllowedPatterns() ) before invoking the BeanClassLoaderAware callback. setBeanClassLoader() then replaces the deserializer with a new, empty AllowListDeserializingConverter and rebinds the message row mapper to it, discarding the previously registered allowed patterns. Since an empty allow-list permits all types, ",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59383",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59383.json",
+      "epss": {
+        "epss": 0.00366,
+        "percentile": 0.3245
+      },
+      "reasons": [
+        "CVSS 8.0 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59331",
+      "published": "2026-12-02T07:09:05.240Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Security"
+      ],
+      "affected_versions": [
+        "Spring/Spring Security: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.8.1, 6.5.0 ~ <6.5.13, 6.0.0 ~ <6.4.20, 5.8.0 ~ <5.8.29, 5.7.0 ~ <5.7.27, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.9"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Security RSocket Basic Authentication Decoder Enables Denial of Service via Unbounded Allocation",
+      "description": "Spring Security's RSocket support includes BasicAuthenticationPayloadExchangeConverter , which decodes username and password metadata from a non-standard RSocket Basic Authentication frame.\n\n The decoder read a length field from the incoming metadata and used it directly to size a memory allocation, without validating that the value was a reasonable, non-negative size relative to the data actually available. A single crafted authentication frame could therefore cause the server to attempt an ext",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59331",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59331.json",
+      "epss": {
+        "epss": 0.00542,
+        "percentile": 0.46984
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59338",
+      "published": "2026-12-02T07:09:17.514Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Unbounded Tika text extraction can exhaust JVM memory",
+      "description": "TikaDocumentReader in Spring AI uses Apache Tika to extract text from documents. Its default configuration disables\nTika's built-in content-size limit, so the extracted text of a parsed document is buffered in memory with no absolute bound.\nApache Tika still aborts a parse when the extracted text is disproportionate to the size of the input, which rejects\nhighly compressed inputs such as archive bombs, but that guard is relative to the input and places no ceiling on the\ntotal amount of text extr",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59338",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59338.json",
+      "epss": {
+        "epss": 0.00377,
+        "percentile": 0.33757
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59339",
+      "published": "2026-12-02T07:09:20.578Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Denial of Service via uncontrolled recursion in FilterExpressionTextParser",
+      "description": "FilterExpressionTextParser, the vector store filter expression parser, is vulnerable to a denial of service when parsing untrusted filter expressions.\n\n The parser is a recursive-descent ANTLR4 parser with no limit on nesting depth, and parse() only catches ParseCancellationException .\nA filter expression containing deeply nested parentheses drives the parser into unbounded recursion, exhausting the calling thread's stack and terminating it with an uncaught StackOverflowError .\n\n Applications th",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59339",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59339.json",
+      "epss": {
+        "epss": 0.00377,
+        "percentile": 0.33757
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59344",
+      "published": "2026-12-02T07:09:26.547Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "User-controlled filter keys can bypass Coherence metadata filtering",
+      "description": "CoherenceVectorStore is vulnerable to a metadata filter bypass when evaluating filter expressions against an Oracle Coherence backend.\n\n CoherenceFilterExpressionConverter builds its underlying Coherence extractor directly from a quoted key in the Spring AI filter DSL, without validating that the key text represents a literal metadata field name. Certain key strings are interpreted by Coherence as operations on the metadata object itself rather than as a lookup of that field, which can cause a f",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59344",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59344.json",
+      "epss": {
+        "epss": 0.00373,
+        "percentile": 0.33259
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59345",
+      "published": "2026-12-02T07:09:29.559Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Denial of Service via regex-recursion",
+      "description": "ExtractedTextFormatter is vulnerable to a denial of service when processing untrusted text extracted from documents.\n\n trimAdjacentBlankLines() and alignToLeft() collapse runs of blank lines using regular expressions with a quantified group, and Java's backtracking regex engine recurses one stack frame per repetition of that group.\nA specially crafted document can exploit this to exhaust the calling thread's stack, resulting in an uncaught StackOverflowError.\nThis crashes the thread processing t",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59345",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59345.json",
+      "epss": {
+        "epss": 0.00366,
+        "percentile": 0.32491
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59361",
+      "published": "2026-12-02T07:09:52.280Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "RediSearch Query Injection and Tenant Isolation Bypass in RedisFilterExpressionConverter",
+      "description": "RedisVectorStore is vulnerable to RediSearch query injection when metadata filter expressions are built from untrusted values.\n\n RedisFilterExpressionConverter translates Spring AI filter expressions into RediSearch query clauses, but escapes only a subset of the characters that RediSearch treats as query syntax.\nA value that reaches a filter expression from an untrusted source can therefore change the structure of the executed query instead of being matched as literal text.\nCompound filter expr",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59361",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59361.json",
+      "epss": {
+        "epss": 0.00336,
+        "percentile": 0.28832
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59369",
+      "published": "2026-12-02T07:10:13.707Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring AI"
+      ],
+      "affected_versions": [
+        "Spring/Spring AI: 2.0.0 ~ <2.0.2.1, 1.1.0 ~ <1.1.10, 1.0.0 ~ <1.0.11, 2.0.0 ~ <2.0.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Typesense Vector Store filter expression injection bypasses tenant isolation",
+      "description": "TypesenseVectorStore is vulnerable to a filter expression injection that can bypass application-enforced metadata filters.\n\n TypesenseFilterExpressionConverter escapes user-controlled filter values only as JSON string literals before embedding them in the filter_by string sent to Typesense. Typesense's own filter-query tokenizer does not treat those escapes as delimiting a literal value and instead splits on characters that can appear inside an unescaped value, so a crafted value can terminate t",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59369",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59369.json",
+      "epss": {
+        "epss": 0.00362,
+        "percentile": 0.32062
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59374",
+      "published": "2026-12-02T07:10:30.193Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Framework"
+      ],
+      "affected_versions": [
+        "Spring/Spring Framework: 7.0.0 ~ <7.0.10.1, 6.2.0 ~ <6.2.21, 6.1.0 ~ <6.1.30, 6.0.0 ~ <6.0.33, 5.3.0 ~ <5.3.51, <5.2.27.RELEASE, 7.0.0 ~ <7.0.11"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Framework Data Binding vulnerability on indexed data types",
+      "description": "Spring Framework applications that use DataBinder 's allowedFields / disallowedFields \nmechanism to restrict which properties may be set through data binding may be vulnerable to\na data binding rules bypass when targeting indexed data types.\n\n Specifically, an application is vulnerable when all the following conditions are met:\n\n \n The application uses Spring's data binding infrastructure to bind user-supplied request parameters onto a target object. \n The application configures an exact disallo",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59374",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59374.json",
+      "epss": {
+        "epss": 0.00321,
+        "percentile": 0.27094
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59425",
+      "published": "2026-12-02T07:12:22.531Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Cloud Gateway"
+      ],
+      "affected_versions": [
+        "Spring/Spring Cloud Gateway: 5.0.0 ~ <5.0.4.1, 4.3.0 ~ <4.3.7, 4.2.0 ~ <4.2.11, 3.1.4 ~ <3.1.15, 5.0.0 ~ <5.0.5"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Cloud Gateway JsonToGrpc Filter Leaks gRPC ManagedChannel Resources",
+      "description": "Spring Cloud Gateway's JsonToGrpc filter creates a new Netty-backed gRPC ManagedChannel for every HTTP request that matches a route using the filter. The channel is never shut down or reused, so its socket and channel resources remain open after the request completes.\n\n An unauthenticated attacker who can reach a route that uses the JsonToGrpc filter can send repeated requests and cause the gateway to retain open sockets and channel resources, resulting in a denial of service. Applications are a",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59425",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59425.json",
+      "epss": {
+        "epss": 0.00359,
+        "percentile": 0.31615
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59426",
+      "published": "2026-12-02T07:12:25.462Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Cloud Gateway"
+      ],
+      "affected_versions": [
+        "Spring/Spring Cloud Gateway: 5.0.0 ~ <5.0.4.1, 4.3.0 ~ <4.3.7, 4.0.0 ~ <4.2.11, 5.0.0 ~ <5.0.5"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Cloud Gateway Global LocalResponseCache Leaks Responses Across Routes",
+      "description": "Spring Cloud Gateway's global LocalResponseCache filter uses a single cache shared by every route that does not configure the route-level LocalResponseCache filter. The cache key is built from the request URI, the Authorization header, the request cookies, and any request headers named in the response's Vary header. The route that handled the request is not part of the key.\n\n When routes match the same request URI but are selected by different predicates (for example RemoteAddr , Host , Header ,",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59426",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59426.json",
+      "epss": {
+        "epss": 0.00328,
+        "percentile": 0.27977
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59427",
+      "published": "2026-12-02T07:12:28.356Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Cloud Gateway"
+      ],
+      "affected_versions": [
+        "Spring/Spring Cloud Gateway: 5.0.0 ~ <5.0.4.1, 4.3.0 ~ <4.3.7, 4.0.0 ~ <4.2.11, 5.0.0 ~ <5.0.5"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Cloud Gateway LocalResponseCache Stores private and no-store Responses, Leaking Authenticated Content",
+      "description": "Spring Cloud Gateway's LocalResponseCache decides whether an upstream response may be stored by comparing each complete Cache-Control header value with the strings private and no-store , instead of parsing the comma-separated directives. A protected upstream response with a combined value, such as private, no-store or the Spring Security default no-cache, no-store, max-age=0, must-revalidate , is therefore stored in the route cache even though the upstream prohibited it. A later request can then",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59427",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59427.json",
+      "epss": {
+        "epss": 0.00328,
+        "percentile": 0.27977
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59433",
+      "published": "2026-12-02T07:12:48.671Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Cloud Netflix"
+      ],
+      "affected_versions": [
+        "Spring/Spring Cloud Netflix: 5.0.0 ~ <5.0.3.1, 4.3.0 ~ <4.3.5, 4.0.0 ~ <4.2.6, 3.1.0 ~ <3.1.10, 5.0.0 ~ <5.0.4"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Cloud Netflix Eureka Server Credential Leakage via Dashboard",
+      "description": "The Eureka Server dashboard in Spring Cloud Netflix renders the URLs of peer replicas in its HTML.\nCredentials embedded in peer service URLs can be exposed in the dashboard to anyone who can view it.\n\n Applications are affected when they run Eureka Server with the dashboard enabled (the default), have peer Eureka nodes configured with credentials embedded in their service URLs, and the dashboard is accessible without authentication.",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59433",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59433.json",
+      "epss": {
+        "epss": 0.00353,
+        "percentile": 0.31018
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59435",
+      "published": "2026-12-02T07:12:54.535Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Cloud Config"
+      ],
+      "affected_versions": [
+        "Spring/Spring Cloud Config: 5.0.0 ~ <5.0.6.1, 4.3.0 ~ <4.3.6, 4.0.0 ~ <4.2.10, 3.1.0 ~ <3.1.16, 5.0.0 ~ <5.0.7"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Cloud Config Server Leaks Backend Git and SVN Credentials via Property Source Names",
+      "description": "Spring Cloud Config Server includes the full URI of its backend repository in the name of every property source it returns. When the Git or SVN repository URI contains credentials in its userinfo section, those credentials are returned in clear text in the response body of every successful configuration request.",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59435",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59435.json",
+      "epss": {
+        "epss": 0.00314,
+        "percentile": 0.26253
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59444",
+      "published": "2026-12-02T07:13:19.759Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Integration"
+      ],
+      "affected_versions": [
+        "Spring/Spring Integration: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.7.1, 6.5.0 ~ <6.5.12, 6.4.0 ~ <6.4.14, <5.5.23, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.8"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Integration Redis Queue Unsafe Java Deserialization",
+      "description": "Spring Integration Redis queue endpoints use unrestricted Java deserialization by default. RedisQueueMessageDrivenEndpoint and RedisQueueInboundGateway deserialize data read from Redis lists, while RedisQueueOutboundGateway deserializes replies, using JdkSerializationRedisSerializer unless an application configures another serializer.\n\n An attacker who can write crafted serialized data to a Redis list consumed by one of these endpoints can trigger deserialization of arbitrary classes. If a suita",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59444",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59444.json",
+      "epss": {
+        "epss": 0.00516,
+        "percentile": 0.45429
+      },
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59330",
+      "published": "2026-12-02T07:09:02.173Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Security"
+      ],
+      "affected_versions": [
+        "Spring/Spring Security: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.8.1, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.9"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "WebAuthn Signature Counter Check Fails to Detect Cloned Authenticators",
+      "description": "Spring Security's WebAuthn relying-party support, Webauthn4JRelyingPartyOperations , does not effectively enforce its authenticator signature-counter check.\n\n WebAuthn authenticators are expected to increment a per-credential signature counter on every use, and a relying party is expected to reject an assertion whose counter fails to increase, since a counter that repeats or regresses is a strong signal that the authenticator has been cloned.\nAn internal defect in how Webauthn4JRelyingPartyOpera",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59330",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59330.json",
+      "epss": {
+        "epss": 0.00304,
+        "percentile": 0.24907
+      },
+      "reasons": [
+        "CVSS 7.4 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59333",
+      "published": "2026-12-02T07:09:08.133Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Security"
+      ],
+      "affected_versions": [
+        "Spring/Spring Security: 7.1.0 ~ <7.1.2.1, 7.1.0 ~ <7.1.3"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Security IP Address CIDR Matching Ignores Address Family",
+      "description": "Spring Security's IP address matching support, including IpAddressMatcher , IpAddressServerWebExchangeMatcher , and the InetAddressMatchers factory introduced in 7.1, matches a remote address against a configured IP address or CIDR range.\n\n When comparing addresses, the matcher compared only the leading bytes of the remote and configured addresses without first confirming that the two addresses belong to the same address family.\nBecause IPv4 and IPv6 addresses have different byte lengths, a remo",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59333",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59333.json",
+      "epss": {
+        "epss": 0.00322,
+        "percentile": 0.27247
+      },
+      "reasons": [
+        "CVSS 7.4 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59381",
+      "published": "2026-12-02T07:10:47.904Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Integration"
+      ],
+      "affected_versions": [
+        "Spring/Spring Integration: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.7.1, 6.5.0 ~ <6.5.12, 6.4.0 ~ <6.4.14, 5.5.0 ~ <5.5.23, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.8"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.1,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Integration Remote File MGET Local Directory Path Traversal via Server-Controlled Remote Directory",
+      "description": "The fix for CVE-2026-40987 validates only the file name against the local directory. For the remote file outbound gateway MGET command, the local directory itself can be derived from the server-controlled listing entry via the documented #remoteDirectory SpEL variable in a local-directory-expression . Since the directory is canonicalized before the containment check, the check passes even though the directory has already escaped the intended root, and the framework then creates the escaped direc",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59381",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59381.json",
+      "epss": {
+        "epss": 0.00198,
+        "percentile": 0.1008
+      },
+      "reasons": [
+        "CVSS 7.1 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-59416",
+      "published": "2026-12-02T07:12:10.661Z",
+      "assigner": "vmware",
+      "affected": [
+        "Spring / Spring Integration"
+      ],
+      "affected_versions": [
+        "Spring/Spring Integration: 7.1.0 ~ <7.1.2.1, 7.0.0 ~ <7.0.7.1, 6.5.0 ~ <6.5.12, 6.4.0 ~ <6.4.14, <5.5.23, 7.1.0 ~ <7.1.3, 7.0.0 ~ <7.0.8"
+      ],
+      "watch": [
+        "Spring"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.0,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Spring Integration FTP SITE chmod Command Injection via Message-Controlled Remote Path",
+      "description": "Spring Integration FTP/FTPS outbound components ( FtpMessageHandler and FtpOutboundGateway ) build a textual FTP SITE chmod command by concatenating the remote file path into the command argument. If chmod is enabled and the remote filename or directory is derived from untrusted message data (for example, the FileHeaders.FILENAME header used by the default DefaultFileNameGenerator ), a crafted value containing CRLF characters can inject additional FTP commands on the same control connection.\n\n A",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-59416",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/59xxx/CVE-2026-59416.json",
+      "epss": {
+        "epss": 0.00306,
+        "percentile": 0.25189
+      },
+      "reasons": [
+        "CVSS 7.0 (인벤토리 제품)"
+      ]
+    }
+  ],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-59329",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.7,
+      "title": "Spring Security Reactive Authentication Timing Attack Enables Username Enumeration"
+    },
+    {
+      "cve": "CVE-2026-59336",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.5,
+      "title": "Incomplete SSRF blocklist in spring-ai-bedrock-converse URLValidator"
+    },
+    {
+      "cve": "CVE-2026-59337",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.3,
+      "title": "Full prompt logged at WARN"
+    },
+    {
+      "cve": "CVE-2026-59342",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring Data MongoDB String query logic injection via function operator bind parameter"
+    },
+    {
+      "cve": "CVE-2026-59348",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.8,
+      "title": "Incomplete Escaping in RedisChatMemoryRepository Query Methods"
+    },
+    {
+      "cve": "CVE-2026-59350",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "WS-Addressing out-of-band replies are sent without response-side WS-Security protection"
+    },
+    {
+      "cve": "CVE-2026-59351",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Predictable Message-ID allows forged responses over the mail transport"
+    },
+    {
+      "cve": "CVE-2026-59352",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Certificate revocation check can be bypassed when a message carries multiple XML signatures"
+    },
+    {
+      "cve": "CVE-2026-59353",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Forged responses accepted over the XMPP client transport due to missing sender verification"
+    },
+    {
+      "cve": "CVE-2026-59356",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "Spring for GraphQL Federation Controller Exception Message Disclosure"
+    },
+    {
+      "cve": "CVE-2026-59362",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.7,
+      "title": "Spring Integration SFTP Revoked known_hosts Entry Does Not Veto Server Key Acceptance"
+    },
+    {
+      "cve": "CVE-2026-59363",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.4,
+      "title": "Spring Integration MQTT v5 Header Mapper Maps All User Properties Including Framework-Significant Headers"
+    },
+    {
+      "cve": "CVE-2026-59364",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.6,
+      "title": "Spring Integration DefaultFtpsSessionFactory Does Not Verify FTPS Server Certificate and Hostname by Default"
+    },
+    {
+      "cve": "CVE-2026-59365",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.3,
+      "title": "Spring Integration AMQP Default Inbound Header Mapper Maps replyChannel and errorChannel Headers"
+    },
+    {
+      "cve": "CVE-2026-59368",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "LdapQueryBuilder Silently Discards Existing Filter When Built From Another Query in Spring LDAP"
+    },
+    {
+      "cve": "CVE-2026-59370",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "WS-Security faults disclose why validation of a request failed"
+    },
+    {
+      "cve": "CVE-2026-59371",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Client-side schema validation of a response can bypass its WS-Security validation"
+    },
+    {
+      "cve": "CVE-2026-59372",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 2.7,
+      "title": "Actuator sanitization bypass when running in a Turkish or Azerbaijani locale"
+    },
+    {
+      "cve": "CVE-2026-59373",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.0,
+      "title": "Jedis SSL auto-configuration does not enable TLS hostname verification"
+    },
+    {
+      "cve": "CVE-2026-59376",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring HATEOAS allows mutation of read-only properties via Collection+JSON and UBER payloads"
+    },
+    {
+      "cve": "CVE-2026-59377",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring Data REST allows POST requests on association resources although save(…) is not exported"
+    },
+    {
+      "cve": "CVE-2026-59379",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring WS SSRF via insufficient WS-Addressing destination checks"
+    },
+    {
+      "cve": "CVE-2026-59382",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.8,
+      "title": "Spring Integration Zip Transformer Default Work Directory Can Be Redirected via Symlink"
+    },
+    {
+      "cve": "CVE-2026-59389",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring Framework multipart part smuggling vulnerability"
+    },
+    {
+      "cve": "CVE-2026-59390",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Spring Framework No Origin Validation If WebSocket Handling Configured Directly"
+    },
+    {
+      "cve": "CVE-2026-59391",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Spring Framework Message Smuggling with External STOMP Broker"
+    },
+    {
+      "cve": "CVE-2026-59392",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.7,
+      "title": "Spring Framework STOMP Message Disclosure with SockJS Transport"
+    },
+    {
+      "cve": "CVE-2026-59393",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.3,
+      "title": "Spring Framework maxInMemorySize Bypassed in Jaxb2Decoder"
+    },
+    {
+      "cve": "CVE-2026-59394",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.4,
+      "title": "Spring Framework Open Redirect in UrlHandlerFilter"
+    },
+    {
+      "cve": "CVE-2026-59395",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.2,
+      "title": "Spring AMQP Publisher-Controlled Headers Overwrite Framework-Derived amqp_* Headers"
+    },
+    {
+      "cve": "CVE-2026-59398",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring Framework Denial of Service with Parameter-based Content Negotiation"
+    },
+    {
+      "cve": "CVE-2026-59399",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.8,
+      "title": "In Spring for Apache Kafka, DelegatingDeserializer allows header-driven arbitrary class loading and deserializer selection"
+    },
+    {
+      "cve": "CVE-2026-59400",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring Security ClientRegistration discloses OAuth2 Client Secret"
+    },
+    {
+      "cve": "CVE-2026-59401",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "In Spring for Apache Kafka, trusted-package allowlist bypass via java.lang.Class header type allows arbitrary class initialization"
+    },
+    {
+      "cve": "CVE-2026-59403",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring AMQP Per-Reply AMQP Sender Link Leak Enables Handle Exhaustion"
+    },
+    {
+      "cve": "CVE-2026-59404",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring AMQP Unbounded Recursion over Nested AMQP Header Field-Arrays/Field-Tables"
+    },
+    {
+      "cve": "CVE-2026-59405",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 2.2,
+      "title": "Spring Integration XMPP Connection Factory Allows STARTTLS Stripping Due to Insecure Default Security Mode"
+    },
+    {
+      "cve": "CVE-2026-59406",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "In Spring for Apache Kafka, denial of service via memory-allocating types in header mapper default trusted packages"
+    },
+    {
+      "cve": "CVE-2026-59407",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.5,
+      "title": "World-readable temp file leaks layer content when building a container image"
+    },
+    {
+      "cve": "CVE-2026-59408",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.0,
+      "title": "Unauthenticated JMX bound to all interfaces in start goal"
+    },
+    {
+      "cve": "CVE-2026-59409",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.5,
+      "title": "Spring Boot Actuator writes heap dump to world-readable shared temp directory"
+    },
+    {
+      "cve": "CVE-2026-59410",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.8,
+      "title": "InetAddressFilter is not applied to redirect targets when the JDK HttpClient is used"
+    },
+    {
+      "cve": "CVE-2026-59412",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring Boot InetAddressFilter with a '0 bits' mask matches both IPv4 and IPv6 addresses"
+    },
+    {
+      "cve": "CVE-2026-59413",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring Boot health selector can be overridden by a query parameter"
+    },
+    {
+      "cve": "CVE-2026-59418",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Spring Framework Denial of Service with streaming text decoding in WebFlux"
+    },
+    {
+      "cve": "CVE-2026-59419",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Spring Framework Denial of Service with HTTP client observations"
+    },
+    {
+      "cve": "CVE-2026-59428",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.9,
+      "title": "Spring Cloud Gateway WebSocket Routing Filter Does Not Enforce Same-Origin by Default"
+    },
+    {
+      "cve": "CVE-2026-59429",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.7,
+      "title": "Spring Framework Denial of Service via PathPattern"
+    },
+    {
+      "cve": "CVE-2026-59430",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.6,
+      "title": "Spring Framework Unintended Constructor and Method Invocation via Type Conversion in SpEL"
+    },
+    {
+      "cve": "CVE-2026-59431",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 5.3,
+      "title": "Spring Framework Denial of Service via SpEL Collection Selection"
+    },
+    {
+      "cve": "CVE-2026-59432",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "In Spring for Apache Kafka, listener container denial of service via deeply nested or thread-creating array type headers"
+    },
+    {
+      "cve": "CVE-2026-59434",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.4,
+      "title": "Remote Code Execution In Spring Cloud Kubernetes via ConfigMap/Secret YAML"
+    },
+    {
+      "cve": "CVE-2026-59436",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.4,
+      "title": "Git Repos Do Not Validate SSH Host Key When Using SSH In Spring Cloud Config Server"
+    },
+    {
+      "cve": "CVE-2026-59437",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 4.4,
+      "title": "Man In The Middle Attack Possible When Using Git and SSH With Spring Cloud Config Server"
+    },
+    {
+      "cve": "CVE-2026-59438",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.6,
+      "title": "Spring Integration MongoDbMessageStore allow-list API silently loses effect after startup"
+    },
+    {
+      "cve": "CVE-2026-59439",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "Spring Cloud Function allows unbounded JSON Collection"
+    },
+    {
+      "cve": "CVE-2026-59440",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "Potential for arbitrary Class Loading in Spring Cloud Function"
+    },
+    {
+      "cve": "CVE-2026-59441",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "Subpackage Deserialization in Spring Cloud Stream"
+    },
+    {
+      "cve": "CVE-2026-59443",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.5,
+      "title": "Spring Integration FluxAggregatorMessageHandler unbounded memory consumption via the sequenceSize message header"
+    },
+    {
+      "cve": "CVE-2026-59273",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 6.6,
+      "title": "Spring Security ELRequestMatcher allows Remote Code Execution via unrestricted SpEL evaluation"
+    },
+    {
+      "cve": "CVE-2026-41698",
+      "watch": [
+        "Spring"
+      ],
+      "cvss": 3.1,
+      "title": "Spring Vault Path Traversal via unsanitized secret path parameter"
+    }
+  ]
+}

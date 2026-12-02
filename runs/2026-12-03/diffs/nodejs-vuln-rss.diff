@@ -1,0 +1,22 @@
+--- yesterday
++++ 2026-12-03
+@@ -6,5 +6,5 @@
+ <description>
+ </description>
+-<lastBuildDate>Tue, 01 Dec 2026 20:45:54 GMT</lastBuildDate>
++<lastBuildDate>Wed, 02 Dec 2026 15:36:41 GMT</lastBuildDate>
+ <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+ <generator>https://github.com/jpmonette/feed</generator>
+@@ -12,4 +12,12 @@
+ <item>
+ <title>
++<![CDATA[Wednesday, December 9, 2026 Security Releases]]>
++</title>
++<link>https://nodejs.org/en/blog/vulnerability/december-2026-security-releases</link>
++<guid isPermaLink="false">/blog/vulnerability/december-2026-security-releases?1796212800000</guid>
++<pubDate>Wed, 02 Dec 2026 12:00:00 GMT</pubDate>
++</item>
++<item>
++<title>
+ <![CDATA[Wednesday, November 11, 2026 Security Releases]]>
+ </title>

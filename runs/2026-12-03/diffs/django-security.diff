@@ -1,0 +1,66 @@
+--- yesterday
++++ 2026-12-03
+@@ -59,4 +59,46 @@
+ All security issues have been handled under versions of Django’s security
+ process. These are listed below.
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-124827> CVE 2026-124827¶
++Server-side file-write via RasterField assignment.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-115868> CVE 2026-115868¶
++Potential cross-site scripting vulnerability in truncatechars_html.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-125673> CVE 2026-125673¶
++Potential cache poisoning via dot segments in request paths.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-119642> CVE 2026-119642¶
++Information leakage in admin changelist via “pk” alias for OneToOneField.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-127929> CVE 2026-127929¶
++Information leakage in admin changelist via reverse relations.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-132809> CVE 2026-132809¶
++Heap buffer overflow in OGRGeometry.wkb.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
++December 2, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-132092> CVE 2026-132092¶
++Potential SQL injection in range and in lookups.
++<https://www.djangoproject.com/weblog/2026/dec/02/security-releases/> Full description
++Django 6.1 (patch)
++Django 6.0 (patch)
++Django 5.2 (patch)
+ November 3, 2026 - <https://www.cve.org/CVERecord?id=CVE-2026-108147> CVE 2026-108147¶
+ Potential memory exhaustion in MultiPartParser via base64-encoded file
+@@ -1134,8 +1176,15 @@
+ Additional Information
+ Support Django!
+-Marek Belski donated to the Django Software Foundation to support Django development. Donate today!
++Rohit Shriwas donated to the Django Software Foundation to support Django development. Donate today!
+ Contents
+ Archive of security issues
+ <#issues-under-django-s-security-process> Issues under Django’s security process
++December 2, 2026 - CVE 2026-124827
++December 2, 2026 - CVE 2026-115868
++December 2, 2026 - CVE 2026-125673
++December 2, 2026 - CVE 2026-119642
++December 2, 2026 - CVE 2026-127929
++December 2, 2026 - CVE 2026-132809
++December 2, 2026 - CVE 2026-132092
+ November 3, 2026 - CVE 2026-108147
+ November 3, 2026 - CVE 2026-111211

@@ -2,6 +2,179 @@
 {
 "cve_id": null,
 "cvss": {
+"score": 2.6,
+"vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:N"
+},
+"cwe_ids": [
+"CWE-79"
+],
+"description": "### Summary\r\n\r\nWhen Markdown::withSecuredEncoding() is enabled, values echoed with {{ }} in Markdown mail templates are not escaped for double quotes, single quotes or ampersands. A value rendered inside an HTML attribute can break out of it and inject additional attributes into the email. Applications that do not enable withSecuredEncoding() are not affected.\r\n\r\n### Impact\r\n\r\nApplications that enable Markdown::withSecuredEncoding() and render user-controlled data inside an HTML attribute in a Markdown mail template, including via the mail::button URL, allow attribute injection into the generated email. This can alter link targets or styling for phishing, and leads to XSS where the mailable is rendered in a context that executes script.\r\n\r\nFixed in https://github.com/laravel/framework/pull/62597",
+"ghsa_id": "GHSA-58jq-583v-r2jw",
+"html_url": "https://github.com/laravel/framework/security/advisories/GHSA-58jq-583v-r2jw",
+"published_at": "2026-12-02T09:56:00Z",
+"severity": "low",
+"summary": "HTML attribute injection in Markdown mail when Markdown::withSecuredEncoding() is enabled",
+"updated_at": "2026-12-02T09:56:00Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=13.44.1",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 13.0.0, <13.44.1"
+},
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=12.74.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 12.14.1, <12.74.0"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": 5.3,
+"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"cwe_ids": [],
+"description": "### Impact\r\n\r\nThe `distinct` validation rule could be bypassed when applied to a wildcard attribute with two or more `*` segments (for example `items.*.tags.*`). If a JSON request body used an empty string as an object key, the affected entries were still validated but were left out of the set of values compared for duplicates. Duplicate values the application intended to reject could therefore pass validation. The impact is limited to data integrity in applications that rely on `distinct` for such attributes.\r\n\r\n### Patches\r\n\r\nThe issue is fixed by making the `distinct` rule match array keys with the same wildcard pattern used by rule expansion, in the 12.x and 13.x branches: https://github.com/laravel/framework/pull/62667 and https://github.com/laravel/framework/pull/62666",
+"ghsa_id": "GHSA-w89r-9vfr-qfrm",
+"html_url": "https://github.com/laravel/framework/security/advisories/GHSA-w89r-9vfr-qfrm",
+"published_at": "2026-12-02T09:48:00Z",
+"severity": "medium",
+"summary": "Input validation bypass using `distinct` empty keys ",
+"updated_at": "2026-12-02T09:48:00Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=12.75.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<12.75.0"
+},
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=13.45.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<13.45.0"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": 5.3,
+"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"cwe_ids": [],
+"description": "### Summary\r\n\r\nClient IP spoofing via left-most X-Forwarded-For when trusted proxies are set to * in Laravel framework request IP handling.\r\n\r\n### Release\r\n- https://github.com/laravel/framework/pull/62702 (13.x): merged; stable releases: v13.45.0",
+"ghsa_id": "GHSA-hr84-34m6-4g4j",
+"html_url": "https://github.com/laravel/framework/security/advisories/GHSA-hr84-34m6-4g4j",
+"published_at": "2026-12-02T09:36:22Z",
+"severity": "medium",
+"summary": "IP spoofing",
+"updated_at": "2026-12-02T09:36:22Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=13.45.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">13.19.0, 13.45.0< "
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": 5.3,
+"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+},
+"cwe_ids": [],
+"description": "### Impact\r\n\r\nThe `distinct` validation rule could take quadratic time when validating large wildcard arrays. An unauthenticated attacker who can submit a large array to an endpoint that validates it with `distinct` (for example `items.*`) could consume excessive CPU time and exhaust application workers. Affected values include booleans, null, empty arrays and, with `ignore_case`, non-string values. A request of roughly 220 KB could exceed the default PHP execution time limit.\r\n\r\n### Patches\r\n\r\nThe distinct rule now groups values by how PHP compares them, so each item is compared with only a small number of values. The fix was merged to the 12.x and 13.x branches in laravel/framework \r\n- https://github.com/laravel/framework/pull/62668 (12.x): merged; stable releases: v13.45.0\r\n- https://github.com/laravel/framework/pull/62667 (12.x): merged; stable releases: v13.45.0\r\n- https://github.com/laravel/framework/pull/62666 (13.x): merged; stable releases: v13.45.0",
+"ghsa_id": "GHSA-jrc9-gpx2-4p3r",
+"html_url": "https://github.com/laravel/framework/security/advisories/GHSA-jrc9-gpx2-4p3r",
+"published_at": "2026-12-02T09:23:58Z",
+"severity": "medium",
+"summary": "Denial of Service using the `distinct` validation rule ",
+"updated_at": "2026-12-02T09:23:58Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=12.75.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<12.75.0"
+},
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=13.45.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<13.45.0"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": 5.3,
+"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+},
+"cwe_ids": [],
+"description": "### Impact\r\n\r\nThe `distinct` validation rule could be bypassed when duplicate values were submitted under array keys containing invalid UTF-8. Key matching in `extractDistinctValues()` used a Unicode-aware pattern, and a failed match was treated as no match, so those items were left out of the comparison. Applications that validate array input from form-urlencoded or multipart bodies or query strings, and rely on `distinct` to reject repeated values, could accept duplicates. JSON request bodies are not affected because invalid UTF-8 is rejected during decoding.\r\n\r\n### Patches\r\n\r\nThe fix has been merged for the 12.x and 13.x branches: https://github.com/laravel/framework/pull/62667 and https://github.com/laravel/framework/pull/62666.",
+"ghsa_id": "GHSA-c7rh-m4h3-jw44",
+"html_url": "https://github.com/laravel/framework/security/advisories/GHSA-c7rh-m4h3-jw44",
+"published_at": "2026-12-02T09:18:13Z",
+"severity": "medium",
+"summary": "Distinct validation rule bypass with invalid UTF-8 array keys",
+"updated_at": "2026-12-02T09:18:13Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=12.75.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<12.75.0"
+},
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=13.45.0",
+"vulnerable_functions": [],
+"vulnerable_version_range": "<13.45.0"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
 "score": 7.5,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
 },

@@ -1,0 +1,16 @@
+--- yesterday
++++ 2026-12-03
+@@ -5,4 +5,7 @@
+ CategoriesVulnerabilities
+ EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
++</en/blog/vulnerability/december-2026-security-releases>
++Wednesday, December 9, 2026 Security Releases
++Vulnerabilities </en/blog/vulnerability/december-2026-security-releases> Wednesday, December 9, 2026 Security Releases
+ </en/blog/vulnerability/november-2026-security-releases>
+ Wednesday, November 11, 2026 Security Releases
+@@ -19,5 +22,2 @@
+ Developing a minimally HashDoS resistant, yet quickly reversible integer hash for V8
+ VulnerabilitiesDeveloping a minimally HashDoS resistant, yet quickly reversible integer hash for V8
+-</en/blog/vulnerability/march-2026-security-releases>
+-Tuesday, March 24, 2026 Security Releases
+-Vulnerabilities </en/blog/vulnerability/march-2026-security-releases> Tuesday, March 24, 2026 Security Releases

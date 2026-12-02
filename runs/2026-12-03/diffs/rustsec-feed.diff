@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-03
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-01T12:00:00+00:00</updated>
++<updated>2026-12-02T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,151 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2025-0174: cargo-component is unmaintained</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2025-0174.html</id>
++<updated>2026-12-02T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2025-0174.html" rel="alternate" type="text/html" title="RUSTSEC-2025-0174: cargo-component is unmaintained"/>
++<published>2026-12-02T12:00:00+00:00</published>
++<summary xml:lang="en">cargo-component is unmaintained</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/cargo-component/RUSTSEC-2025-0174.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/cargo-component/RUSTSEC-2025-0174.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2025-0174">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2025-0174
++</h1>
++<span class="subtitle">
++<p>cargo-component is unmaintained</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2025-08-26">
++August 26, 2025
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-02">
++December 2, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/cargo-component.html">cargo-component</a>
++(<a href="https://crates.io/crates/cargo-component">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unmaintained
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/cargo-component/issues/410">
++https://github.com/bytecodealliance/cargo-component/issues/410
++</a>
++</li>
++<li>
++<a href="https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#536298124">
++https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#536298124
++</a>
++</li>
++<li>
++<a href="https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#641391584">
++https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#641391584
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The maintainers of <code>cargo-component</code> no longer have the resources to support the project.
++In the August 26, 2025 discussion about archiving it, Calvin Prewitt confirmed the lack of resources,
++and multiple maintainers supported archiving the repository.
++Pat Hickey reaffirmed the plan to follow through on archiving on November 17, 2026.</p>
++<p>For Rust components targeting WASI, use <code>cargo build --target wasm32-wasip2</code>,
++with the <code>wasi</code> crate for WASI interfaces or <code>wit-bindgen</code> for custom WIT interfaces.
++For other targets, use <code>wit-bindgen</code> to generate bindings and <code>wasm-tools component new</code>
++to convert the resulting core WebAssembly module into a component.
++See the linked maintainer discussion for migration details and differences from <code>cargo-component</code>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0627: cap-async-std is unmaintained</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0627.html</id>
++<updated>2026-12-02T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0627.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0627: cap-async-std is unmaintained"/>
++<published>2026-12-02T12:00:00+00:00</published>
++<summary xml:lang="en">`cap-async-std` has been discontinued</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/cap-async-std/RUSTSEC-2026-0627.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/cap-async-std/RUSTSEC-2026-0627.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0627">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0627
++</h1>
++<span class="subtitle">
++<p>
++<code>cap-async-std</code> has been discontinued</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-01">
++December 1, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-02">
++December 2, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/cap-async-std.html">cap-async-std</a>
++(<a href="https://crates.io/crates/cap-async-std">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unmaintained
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>cap-async-std</code> has been discontinued, as it is based on <code>async-std</code> which was
++previously discontinued.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0625: Vulnerability in libcrux-ecdsa</title>
+@@ -3512,517 +3659,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0597: Unsoundness in hugepage-rs</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0597.html</id>
+-<updated>2026-11-24T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0597.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0597: Unsoundness in hugepage-rs"/>
+-<published>2026-11-24T12:00:00+00:00</published>
+-<summary xml:lang="en">`hugepage_rs::Box::new` may cause undefined behavior when initializing memory</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/hugepage-rs/RUSTSEC-2026-0597.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/hugepage-rs/RUSTSEC-2026-0597.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0597">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0597
+-</h1>
+-<span class="subtitle">
+-<p>
+-<code>hugepage_rs::Box::new</code> may cause undefined behavior when initializing memory</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-10-28">
+-October 28, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-24">
+-November 24, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/hugepage-rs.html">hugepage-rs</a>
+-(<a href="https://crates.io/crates/hugepage-rs">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-<span class="tag info">INFO</span>
+-Unsound
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/issues/9">
+-https://github.com/cppcoffee/hugepage-rs/issues/9
+-</a>
+-</li>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/pull/8">
+-https://github.com/cppcoffee/hugepage-rs/pull/8
+-</a>
+-</li>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/releases/tag/v0.1.2">
+-https://github.com/cppcoffee/hugepage-rs/releases/tag/v0.1.2
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=0.1.2</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<dl>
+-<dt>Affected Functions</dt>
+-<dd>Version</dd>
+-<dt>
+-<code>hugepage_rs::Box::new</code>
+-</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#60;=0.1.1</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>
+-<code>hugepage_rs::Box::new</code> incorrectly initialized freshly allocated memory. Earlier implementations could either drop an uninitialized <code>T</code> or create a mutable reference before the memory contained a valid <code>T</code>, causing undefined behavior even when called from safe Rust code.</p>
+-<p>The issue was fixed in version <code>0.1.2</code> by using <code>ptr::write(nn.as_ptr(), data)</code> to initialize memory directly through a raw pointer.</p>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+-<entry>
+-<title>RUSTSEC-2026-0598: Unsoundness in hugepage-rs</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0598.html</id>
+-<updated>2026-11-24T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0598.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0598: Unsoundness in hugepage-rs"/>
+-<published>2026-11-24T12:00:00+00:00</published>
+-<summary xml:lang="en">`hugepage_rs::alloc` may cause undefined behavior with zero-sized layouts from safe code</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/hugepage-rs/RUSTSEC-2026-0598.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/hugepage-rs/RUSTSEC-2026-0598.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0598">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0598
+-</h1>
+-<span class="subtitle">
+-<p>
+-<code>hugepage_rs::alloc</code> may cause undefined behavior with zero-sized layouts from safe code</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-10-27">
+-October 27, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-24">
+-November 24, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/hugepage-rs.html">hugepage-rs</a>
+-(<a href="https://crates.io/crates/hugepage-rs">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-<span class="tag info">INFO</span>
+-Unsound
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/issues/7">
+-https://github.com/cppcoffee/hugepage-rs/issues/7
+-</a>
+-</li>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/pull/8">
+-https://github.com/cppcoffee/hugepage-rs/pull/8
+-</a>
+-</li>
+-<li>
+-<a href="https://github.com/cppcoffee/hugepage-rs/releases/tag/v0.1.2">
+-https://github.com/cppcoffee/hugepage-rs/releases/tag/v0.1.2
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#62;=0.1.2</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<dl>
+-<dt>Affected Functions</dt>
+-<dd>Version</dd>
+-<dt>
+-<code>hugepage_rs::alloc</code>
+-</dt>
+-<dd>
+-<ul>
+-<li>
+-<code>&#60;=0.1.1</code>
+-</li>
+-</ul>
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>
+-<code>hugepage_rs::alloc</code> was a publicly accessible safe function that forwarded a <code>Layout</code> to the hugepage allocator's <code>GlobalAlloc::alloc</code> implementation without enforcing its safety requirements.
+-<code>GlobalAlloc::alloc</code> requires the layout size to be non-zero. However, the safe wrapper allowed callers to pass a zero-sized <code>Layout</code>, violating this precondition without using <code>unsafe</code>.
+-Affected versions therefore exposed an unsafe allocation precondition through safe Rust code, violating Rust's soundness guarantees.</p>
+-<p>The upstream repository fixed this in version <code>0.1.2</code> by marking <code>alloc</code> as unsafe and documenting its non-zero-layout requirement.</p>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+-<entry>
+-<title>RUSTSEC-2026-0599: Vulnerability in xmloxide</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0599.html</id>
+-<updated>2026-11-24T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0599.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0599: Vulnerability in xmloxide"/>
+-<published>2026-11-24T12:00:00+00:00</published>
+-<summary xml:lang="en">Stack overflow from unbounded recursion in DTD content-model parsing</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/xmloxide/RUSTSEC-2026-0599.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/xmloxide/RUSTSEC-2026-0599.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0599">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0599
+-</h1>
+-<span class="subtitle">
+-<p>Stack overflow from unbounded recursion in DTD content-model parsing</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-07-20">
+-July 20, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-24">
+-November 24, 2026
+-</time>
+-</dd>
+... (279줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
