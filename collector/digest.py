@@ -197,9 +197,15 @@ def build(step_errors: dict) -> str:
     changed_src = int(src.get("changed") or 0)
     cve_hits = len(cve.get("hits", []))
     quiet = (changed_src == 0 and cve_hits == 0 and not new_kev and lib_new == 0 and not step_errors and not src.get("error"))
+    from escalate import decide
+    esc = decide(out, src, kev, cve, lib_new, new_kev, step_errors)
     head = ["## 0. 오늘의 변화", "",
             f"- 바뀐 공식 소스 {changed_src}개 · 새 KEV {len(new_kev)}건{(' (' + ', '.join(new_kev[:5]) + ')') if new_kev else ''} · 레이더 대상 CVE {cve_hits}건 · 라이브러리 새 항목 {lib_new}건 · 해결 {lib_resolved}건",
-            f"- 조용한 날: {'예 — 새로 판단할 것이 없다. 짧은 보고서로 끝낸다.' if quiet else '아니오'}", ""]
+            f"- 조용한 날: {'예 — 새로 판단할 것이 없다. 짧은 보고서로 끝낸다.' if quiet else '아니오'}",
+            f"- 담당 모델: {'Opus — ' + '; '.join(esc['reasons']) if esc['escalate'] else 'Sonnet (Opus가 필요한 새 항목 없음)'}"]
+    if esc["not_escalated"]:
+        head.append("- Opus로 보내지 않은 근거: " + "; ".join(esc["not_escalated"]))
+    head.append("")
     idx = next(i for i, l in enumerate(L) if l.startswith("## 1."))
     L[idx:idx] = head
     text = "\n".join(L) + "\n"
@@ -213,6 +219,8 @@ def build(step_errors: dict) -> str:
         "libraries": {"status": lib.get("status"), "findings": lib.get("total_findings", 0)},
         "projects": {p["id"]: p.get("status") for p in prj.get("projects", [])},
         "today": {"quiet": quiet, "changed_sources": changed_src, "new_kev": new_kev, "cve_hits": cve_hits,
-                  "library_new": lib_new, "library_resolved": lib_resolved},
+                  "library_new": lib_new, "library_resolved": lib_resolved,
+                  "escalate": esc["escalate"], "model": esc["model"], "escalate_reasons": esc["reasons"],
+                  "not_escalated": esc["not_escalated"]},
     })
     return text

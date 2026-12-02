@@ -1,0 +1,71 @@
+{
+  "_comment": "나눠 쓰기(C 규칙): 수집기가 이 설정으로 '오늘은 Opus가 판단해야 하는 날'인지 정한다. 애매하면 항상 Opus로 보낸다(놓침보다 비용 증가 쪽으로만 틀리게).",
+  "inventory_sources": {
+    "_comment": "인벤토리 제품의 공식 소스. 이 소스에 '오늘 처음 본 식별자'가 있거나, 식별자 없는 새 줄이 추가되면 Opus.",
+    "ids": [
+      "oracle-alerts", "oracle-rss", "openjdk-advisories",
+      "nodejs-vuln-rss", "nodejs-vuln-blog",
+      "spring-security", "nextjs-ghsa", "postgresql-security"
+    ]
+  },
+  "module_sources": {
+    "_comment": "공지마다 하위 프로젝트 이름이 붙는 소스. 새 식별자가 붙은 줄의 프로젝트 이름을 아래 표로 패키지 이름에 대응시키고, 서비스 dependency_index 에 그 패키지가 하나도 없으면 '이 모듈은 쓰지 않음'으로 보고 Opus로 보내지 않는다. 표에 없는 프로젝트, 줄을 못 찾은 식별자는 Opus.",
+    "spring-security": {
+      "line_pattern": "^\\|\\s*(CRITICAL|HIGH|MEDIUM|LOW)\\s*\\|.*?(CVE-\\d{4}-\\d+)\\s*\\|\\s*([^|]+?)\\s*\\|",
+      "project_group": 3,
+      "id_group": 2,
+      "projects": {
+        "Micrometer": ["micrometer-core", "micrometer-observation", "micrometer-commons"],
+        "Micrometer Tracing": ["micrometer-tracing"],
+        "Reactor Core": ["reactor-core"],
+        "Reactor Netty": ["reactor-netty-core", "reactor-netty-http"],
+        "Spring AI": ["spring-ai-"],
+        "Spring AMQP": ["spring-amqp", "spring-rabbit"],
+        "Spring Authorization Server": ["spring-security-oauth2-authorization-server"],
+        "Spring Batch": ["spring-batch-"],
+        "Spring Boot": ["spring-boot"],
+        "Spring Cloud Commons": ["spring-cloud-commons"],
+        "Spring Cloud Config": ["spring-cloud-config"],
+        "Spring Cloud Data Flow": ["spring-cloud-dataflow"],
+        "Spring Cloud Function": ["spring-cloud-function"],
+        "Spring Cloud Gateway": ["spring-cloud-gateway"],
+        "Spring Cloud Kubernetes": ["spring-cloud-kubernetes"],
+        "Spring Cloud Netflix": ["spring-cloud-netflix"],
+        "Spring Cloud OpenFeign": ["spring-cloud-openfeign"],
+        "Spring Cloud Sleuth": ["spring-cloud-sleuth"],
+        "Spring Cloud Stream": ["spring-cloud-stream"],
+        "Spring Cloud Task": ["spring-cloud-task"],
+        "Spring Data Commons": ["spring-data-commons"],
+        "Spring Data Elasticsearch": ["spring-data-elasticsearch"],
+        "Spring Data JPA": ["spring-data-jpa"],
+        "Spring Data KeyValue": ["spring-data-keyvalue"],
+        "Spring Data MongoDB": ["spring-data-mongodb"],
+        "Spring Data Relational": ["spring-data-relational", "spring-data-jdbc", "spring-data-r2dbc"],
+        "Spring Data REST": ["spring-data-rest"],
+        "Spring Data Redis": ["spring-data-redis"],
+        "Spring for Apache Kafka": ["spring-kafka"],
+        "Spring for GraphQL": ["spring-graphql"],
+        "Spring Framework": ["spring-core", "spring-beans", "spring-context", "spring-web", "spring-webflux", "spring-webmvc", "spring-expression", "spring-jdbc", "spring-tx", "spring-orm", "spring-aop", "spring-r2dbc", "spring-messaging", "spring-oxm"],
+        "Spring gRPC": ["spring-grpc"],
+        "Spring HATEOAS": ["spring-hateoas"],
+        "Spring Integration": ["spring-integration-"],
+        "Spring LDAP": ["spring-ldap"],
+        "Spring REST Docs": ["spring-restdocs"],
+        "Spring Retry": ["spring-retry"],
+        "Spring Security": ["spring-security-"],
+        "Spring Session": ["spring-session"],
+        "Spring Vault": ["spring-vault"],
+        "Spring Web Flow": ["spring-webflow"],
+        "Spring Web Services": ["spring-ws-"],
+        "spring-cloud-contract": ["spring-cloud-contract"],
+        "spring-pulsar": ["spring-pulsar"],
+        "spring-security-oauth": ["spring-security-oauth"],
+        "spring-social": ["spring-social"],
+        "spring-statemachine": ["spring-statemachine"]
+      }
+    }
+  },
+  "radar_hits": "any",
+  "library_new": "any",
+  "step_errors": "any"
+}
