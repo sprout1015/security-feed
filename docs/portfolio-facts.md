@@ -56,17 +56,23 @@ README에는 첫 줄 말고도 지금 구성과 다른 부분이 있습니다(�
 | 취약 패키지 82 · 권고 293 · CVSS 7.0+ 60 · KEV starlette | main = [59ffc51](https://github.com/Alpha-Match/Alpha-Match/commit/59ffc51c04a88dd0eb2d000f48c4b742852742f0) (PR #10 반영 후, PR #11 전) | [verify-branch #2](https://github.com/sprout1015/security-feed/actions/runs/45390870895) | 2026-11-24 | 같음 |
 | 0 · 0 · 0 · KEV 없음 | PR #11 브랜치 [5fd579d](https://github.com/Alpha-Match/Alpha-Match/commit/5fd579d04592add5f24153c88fdb469d11484ebf) | [verify-branch #4](https://github.com/sprout1015/security-feed/actions/runs/45391491139) | 2026-11-24 | 같음 |
 | 0 · 0 · 0 · KEV 없음 | main (PR #11 병합 후 [5f73a69](https://github.com/Alpha-Match/Alpha-Match/commit/5f73a698f2ca220982aae1b9b389f8ef3d2058e1)) | [verify-branch #6](https://github.com/sprout1015/security-feed/actions/runs/45532565431) | 2026-11-25 | 같음 |
+| **취약 패키지 93 · 권고 368 · CVSS 7.0+ 69 · KEV starlette(CVE-2026-48710)** | [05cedc7](https://github.com/Alpha-Match/Alpha-Match/commit/05cedc7ac1640a1d19ec88da93a0b0eb8d3965d4) (보안 작업 시작 전) | [verify-branch #10](https://github.com/sprout1015/security-feed/actions/runs/47050203650) | **2026-12-03 (재측정)** | 같음 |
+| **0 · 0 · 0 · KEV 없음** | main = [cbb1501](https://github.com/Alpha-Match/Alpha-Match/commit/cbb15012310f21bb78f6191dd18c6104b4a42e0a) (PR #12 병합 후) | [verify-branch #11](https://github.com/sprout1015/security-feed/actions/runs/47050225420) | **2026-12-03 (재측정)** | 같음 |
 
-대상 커밋 확인 방법: #8은 커밋 해시를 입력값으로 받아 로그에 "HEAD is now at 05cedc7"이 남아 있습니다. #2·#4·#6은 브랜치 이름(main, fix/dependency-security-upgrade)으로 실행해서, 로그에 Alpha-Match 쪽 커밋 해시가 없습니다. 위 커밋은 실행 시각과 커밋·병합 시각으로 맞춘 것입니다. #2(12:09Z)는 59ffc51(11:11Z)과 PR #11 병합(12:17Z) 사이이고, #4(12:13:50Z)는 5fd579d 커밋(12:13:46Z) 직후입니다. #6(11-25)은 5f73a69 이후 다음 커밋(12-02) 전입니다. PR #11 본문에도 "main (59ffc51)"이 적혀 있습니다.
+대상 커밋 확인 방법: #8·#10은 커밋 해시를 입력값으로 받아 로그에 "HEAD is now at 05cedc7"이 남아 있습니다. #2·#4·#6은 브랜치 이름(main, fix/dependency-security-upgrade)으로 실행해서, 로그에 Alpha-Match 쪽 커밋 해시가 없습니다. 위 커밋은 실행 시각과 커밋·병합 시각으로 맞춘 것입니다. #2(12:09Z)는 59ffc51(11:11Z)과 PR #11 병합(12:17Z) 사이이고, #4(12:13:50Z)는 5fd579d 커밋(12:13:46Z) 직후입니다. #6(11-25)은 5f73a69 이후 다음 커밋(12-02) 전입니다. #11(12-03 06:27Z)은 main으로 실행했고, 실행 직전 GitHub API로 확인한 main 최신 커밋이 cbb1501(12-02 병합, 이후 커밋 없음)입니다. PR #11 본문에도 "main (59ffc51)"이 적혀 있습니다.
 
 - **82 → 0**: [Alpha-Match PR #11](https://github.com/Alpha-Match/Alpha-Match/pull/11) 본문의 "변경 전후 비교" 표입니다. PR #11(의존성 업그레이드) 하나의 효과이며, 기준점은 이미 PR #10(DB 비밀번호 환경변수화, Next.js 16.4.6)이 들어간 main입니다.
 - **92 → 0**: 보안 작업 전 상태(05cedc7)부터 PR #10·#11을 모두 반영한 상태까지의 효과입니다.
 
-**92 → 0을 쓸 때 주의할 점 두 가지**
-1. 측정일이 다릅니다. 92는 11-26, 0은 11-24·11-25에 측정했습니다. osv 권고 DB는 날마다 늘어서 같은 커밋도 측정일에 따라 숫자가 달라질 수 있습니다. "92(11-26 측정) → 0(11-25 측정)"처럼 각각 날짜를 적거나, 두 커밋을 같은 날 다시 측정하면 깔끔합니다. 재측정은 verify-branch 수동 실행이라 승인 후에 하겠습니다.
+**같은 날 재측정 결과 (2026-12-03, #10·#11)**: 보안 작업 전 05cedc7은 **93개**, 현재 main은 **0개**입니다. 입력(Gradle 2개 + lock 2개)은 #8과 같습니다.
+- 11-26의 92와 1개 차이 나는 것은 같은 커밋을 다른 날 쟀기 때문입니다. #10 결과에는 11-26 이후 공개된 cross-spawn 7.0.6 권고(CVSS 9.2, CVE-2026-137199)가 들어 있습니다(#8에는 없음). 권고 366 → 368, CVSS 7.0+ 68 → 69도 같은 이유로 보입니다.
+- 포트폴리오에는 같은 날 측정한 **93 → 0 (2026-12-03 측정)**을 쓰는 것이 가장 재현성이 높습니다. 92 → 0을 쓰려면 "92(11-26 측정) → 0(11-25 측정)"처럼 측정일을 따로 적어야 합니다.
+
+**주의할 점**
+1. osv 권고 DB는 날마다 늘어서, 같은 커밋도 측정일에 따라 숫자가 달라집니다. 숫자 옆에 측정일을 꼭 적어야 합니다.
 2. "0"은 그 시점 기준입니다. 2026-12-02 수집에서 cross-spawn 7.0.6의 새 권고(CVE-2026-137199)가 잡혔고([runs/2026-12-02/digest.md](../runs/2026-12-02/digest.md) 4절), 같은 날 [Alpha-Match PR #12](https://github.com/Alpha-Match/Alpha-Match/pull/12)로 해소했습니다. 검증 실행은 [verify-branch #9](https://github.com/sprout1015/security-feed/actions/runs/46821659959)에서 0개였습니다. 포트폴리오에 "0"을 쓰면 측정일을 함께 적어야 맞습니다.
 
-다르게 써야 할 이유는 없습니다. 92 → 0은 재현 가능한 기록이 있습니다. 다만 PR #11 본문과 인수인계 요약에는 82로 적혀 있습니다. 포트폴리오에서 92를 쓰면 "기준점: 보안 작업 전 커밋 05cedc7"이라고 밝혀 두는 편이 검토자가 PR #11의 82와 헷갈리지 않습니다.
+PR #11 본문과 인수인계 요약에는 82로 적혀 있습니다. 포트폴리오에서 93(또는 92)을 쓰면 "기준점: 보안 작업 전 커밋 05cedc7"이라고 밝혀 두는 편이 검토자가 PR #11의 82와 헷갈리지 않습니다.
 
 ### 4-3. 장애 대응 3건
 
