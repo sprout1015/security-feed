@@ -1,0 +1,23 @@
+--- yesterday
++++ 2026-12-04
+@@ -3,5 +3,19 @@
+ laravel/framework
+ Security Advisories
+-(31)
++(33)
++[MEDIUM] <https://github.com/advisories/GHSA-cq3g-fj94-c8p3> Laravel: Empty array key validation bypass
++</security-advisories/PKSA-nbbk-znnv-3y2b> PKSA-nbbk-znnv-3y2b
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142611> CVE-2026-142611
++<https://github.com/advisories/GHSA-cq3g-fj94-c8p3> GHSA-cq3g-fj94-c8p3
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub
++[HIGH] <https://github.com/advisories/GHSA-8h64-cpq2-9h2g> Laravel: Denial of service via crafted JSON request body
++</security-advisories/PKSA-273f-gxck-7gpy> PKSA-273f-gxck-7gpy
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142612> CVE-2026-142612
++<https://github.com/advisories/GHSA-8h64-cpq2-9h2g> GHSA-8h64-cpq2-9h2g
++Affected version: <12.74.0|>=13.0.0,<13.38.0
++Reported by:
++GitHub
+ [LOW] <https://github.com/advisories/GHSA-63hm-g96r-2m2q> Laravel: Task Output Injection - Concurrency Process
+ </security-advisories/PKSA-yxbx-3c9s-cjt9> PKSA-yxbx-3c9s-cjt9

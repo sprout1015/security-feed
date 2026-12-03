@@ -74,9 +74,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Code consumes server resources. Blackfire tells you how
-Online Symfony certification, take it now!
-Make sure your project is risk free
+Get your Symfony expertise recognized
+Peruse our complete Symfony & PHP solutions catalog for your web development needs.
+The life jacket for your team and your project
 CLOSE
 Search Symfony Docs
 Search

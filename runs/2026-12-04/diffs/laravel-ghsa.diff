@@ -1,0 +1,362 @@
+--- yesterday
++++ 2026-12-04
+@@ -174,5 +174,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142610",
+ "cvss": {
+ "score": 7.5,
+@@ -188,5 +188,5 @@
+ "severity": "high",
+ "summary": "Numeric validation can exhaust resources via extreme exponent input",
+-"updated_at": "2026-11-25T10:00:36Z",
++"updated_at": "2026-12-02T22:11:40Z",
+ "vulnerabilities": [
+ {
+@@ -212,5 +212,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142611",
+ "cvss": {
+ "score": 5.4,
+@@ -224,5 +224,5 @@
+ "severity": "medium",
+ "summary": "Empty array key validation bypass",
+-"updated_at": "2026-11-23T13:53:01Z",
++"updated_at": "2026-12-02T22:16:55Z",
+ "vulnerabilities": [
+ {
+@@ -248,5 +248,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142612",
+ "cvss": {
+ "score": 7.5,
+@@ -260,5 +260,5 @@
+ "severity": "high",
+ "summary": "Denial of service via crafted JSON request body",
+-"updated_at": "2026-11-23T10:48:14Z",
++"updated_at": "2026-12-02T22:19:43Z",
+ "vulnerabilities": [
+ {
+@@ -284,5 +284,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142622",
+ "cvss": {
+ "score": 3.1,
+@@ -298,5 +298,5 @@
+ "severity": "low",
+ "summary": "Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
+-"updated_at": "2026-11-18T13:25:22Z",
++"updated_at": "2026-12-02T22:22:22Z",
+ "vulnerabilities": [
+ {
+@@ -313,5 +313,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142637",
+ "cvss": {
+ "score": 4.8,
+@@ -325,5 +325,5 @@
+ "severity": "medium",
+ "summary": "Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
+-"updated_at": "2026-11-18T12:47:46Z",
++"updated_at": "2026-12-02T22:40:14Z",
+ "vulnerabilities": [
+ {
+@@ -349,5 +349,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142644",
+ "cvss": {
+ "score": 5.3,
+@@ -363,5 +363,5 @@
+ "severity": "medium",
+ "summary": "Quadratic regex backtracking in the decimal validation rule can cause denial of service",
+-"updated_at": "2026-11-18T12:45:27Z",
++"updated_at": "2026-12-02T22:53:10Z",
+ "vulnerabilities": [
+ {
+@@ -387,5 +387,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142649",
+ "cvss": {
+ "score": 5.3,
+@@ -401,5 +401,5 @@
+ "severity": "medium",
+ "summary": "`in` / `Rule::in` validation rule bypass via loose comparison",
+-"updated_at": "2026-11-18T12:44:24Z",
++"updated_at": "2026-12-02T23:04:02Z",
+ "vulnerabilities": [
+ {
+@@ -425,5 +425,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142643",
+ "cvss": {
+ "score": 5.3,
+@@ -440,5 +440,5 @@
+ "severity": "medium",
+ "summary": "Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
+-"updated_at": "2026-11-18T12:44:16Z",
++"updated_at": "2026-12-02T22:50:27Z",
+ "vulnerabilities": [
+ {
+@@ -464,5 +464,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142624",
+ "cvss": {
+ "score": 6.5,
+@@ -478,5 +478,5 @@
+ "severity": "medium",
+ "summary": "Nested sometimes validation rules skipped when value is __missing__",
+-"updated_at": "2026-11-18T12:43:58Z",
++"updated_at": "2026-12-02T22:26:25Z",
+ "vulnerabilities": [
+ {
+@@ -502,5 +502,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142623",
+ "cvss": {
+ "score": 5.3,
+@@ -517,5 +517,5 @@
+ "severity": "medium",
+ "summary": "Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
+-"updated_at": "2026-11-18T12:43:42Z",
++"updated_at": "2026-12-02T22:24:11Z",
+ "vulnerabilities": [
+ {
+@@ -541,5 +541,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142642",
+ "cvss": {
+ "score": 5.4,
+@@ -555,5 +555,5 @@
+ "severity": "medium",
+ "summary": "XSS via unescaped Stringable values in Blade component attribute bag",
+-"updated_at": "2026-11-18T12:43:24Z",
++"updated_at": "2026-12-02T22:48:39Z",
+ "vulnerabilities": [
+ {
+@@ -579,5 +579,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142641",
+ "cvss": {
+ "score": 5.3,
+@@ -591,5 +591,5 @@
+ "severity": "medium",
+ "summary": "File validation bypass via empty input field colliding with an upload in Request::all()",
+-"updated_at": "2026-11-18T12:43:01Z",
++"updated_at": "2026-12-02T22:45:59Z",
+ "vulnerabilities": [
+ {
+@@ -615,5 +615,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142638",
+ "cvss": {
+ "score": 4.2,
+@@ -627,5 +627,5 @@
+ "severity": "medium",
+ "summary": "Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
+-"updated_at": "2026-11-18T12:42:53Z",
++"updated_at": "2026-12-02T22:43:23Z",
+ "vulnerabilities": [
+ {
+@@ -651,5 +651,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142648",
+ "cvss": {
+ "score": 4.9,
+@@ -663,5 +663,5 @@
+ "severity": "medium",
+ "summary": "Storage Signed URL Mode Confusion",
+-"updated_at": "2026-11-18T12:42:31Z",
++"updated_at": "2026-12-02T23:00:12Z",
+ "vulnerabilities": [
+ {
+@@ -687,5 +687,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142625",
+ "cvss": {
+ "score": 5.3,
+@@ -701,5 +701,5 @@
+ "severity": "medium",
+ "summary": "Denial of service in email validation via oversized Unicode domains",
+-"updated_at": "2026-11-18T12:42:16Z",
++"updated_at": "2026-12-02T22:29:31Z",
+ "vulnerabilities": [
+ {
+@@ -725,5 +725,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142650",
+ "cvss": {
+ "score": 5.9,
+@@ -737,5 +737,5 @@
+ "severity": "medium",
+ "summary": "SQL Injection in Laravel PostgreSQL Query Grammar ",
+-"updated_at": "2026-11-18T12:41:50Z",
++"updated_at": "2026-12-02T23:06:42Z",
+ "vulnerabilities": [
+ {
+@@ -761,5 +761,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142635",
+ "cvss": {
+ "score": 6.5,
+@@ -775,5 +775,5 @@
+ "severity": "medium",
+ "summary": "IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
+-"updated_at": "2026-11-18T12:41:43Z",
++"updated_at": "2026-12-02T22:36:22Z",
+ "vulnerabilities": [
+ {
+@@ -799,5 +799,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142626",
+ "cvss": {
+ "score": 3.1,
+@@ -811,5 +811,5 @@
+ "severity": "low",
+ "summary": "Markdown secured encoding bypassed when Blade views are cached",
+-"updated_at": "2026-11-18T12:41:27Z",
++"updated_at": "2026-12-02T22:31:30Z",
+ "vulnerabilities": [
+ {
+@@ -835,5 +835,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142634",
+ "cvss": {
+ "score": 5.3,
+@@ -847,5 +847,5 @@
+ "severity": "medium",
+ "summary": "Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
+-"updated_at": "2026-11-18T12:40:57Z",
++"updated_at": "2026-12-02T22:34:11Z",
+ "vulnerabilities": [
+ {
+@@ -871,5 +871,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142636",
+ "cvss": {
+ "score": 6.8,
+@@ -885,5 +885,5 @@
+ "severity": "medium",
+ "summary": "Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
+-"updated_at": "2026-11-18T12:40:46Z",
++"updated_at": "2026-12-02T22:38:46Z",
+ "vulnerabilities": [
+ {
+@@ -900,5 +900,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142645",
+ "cvss": {
+ "score": 4.8,
+@@ -912,5 +912,5 @@
+ "severity": "medium",
+ "summary": "Temporary signed URL expiration bypass",
+-"updated_at": "2026-11-11T13:52:08Z",
++"updated_at": "2026-12-02T22:55:15Z",
+ "vulnerabilities": [
+ {
+@@ -936,5 +936,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-142647",
+ "cvss": {
+ "score": 4.8,
+@@ -948,5 +948,5 @@
+ "severity": "medium",
+ "summary": "Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
+-"updated_at": "2026-11-11T13:51:58Z",
++"updated_at": "2026-12-02T22:57:45Z",
+ "vulnerabilities": [
+ {
+@@ -1047,23 +1047,32 @@
+ "severity": "critical",
+ "summary": "Token-based API guard Auth Bypass",
+-"updated_at": "2026-10-21T21:46:33Z",
+-"vulnerabilities": [
+-{
+-"package": {
+-"ecosystem": "composer",
+-"name": "laravel/framework"
+-},
+-"patched_versions": ">= 13.29.0",
+-"vulnerable_functions": [],
+-"vulnerable_version_range": "< 13.29.0"
+-},
+-{
+-"package": {
+-"ecosystem": "composer",
+-"name": "laravel/framework"
+-},
+-"patched_versions": ">= v12.68.0",
+-"vulnerable_functions": [],
+-"vulnerable_version_range": "< v12.68.0"
++"updated_at": "2026-12-03T10:21:44Z",
++"vulnerabilities": [
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": ">=13.29.0",
++"vulnerable_functions": [],
++"vulnerable_version_range": "<13.29.0"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": ">=12.68.0",
++"vulnerable_functions": [],
++"vulnerable_version_range": "<12.68.0"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": ">=10.50.4",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">=10.0.0, <10.50.4 "
+ }
+ ],

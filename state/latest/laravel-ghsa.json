@@ -174,7 +174,7 @@
  },
  {
   "ghsa_id": "GHSA-c25c-x5r7-2v5m",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142610",
   "summary": "Numeric validation can exhaust resources via extreme exponent input",
   "description": "### Impact\r\n\r\nThe `multiple_of` validation rule, and the `gt`, `gte`, `lt` and `lte` rules when they compare against another numeric field, expand numeric input using arbitrary-precision arithmetic without bounding its exponent. A request containing a very small or very large exponent value, such as one in scientific notation, can cause excessive memory and CPU use and may exhaust PHP's memory limit. Applications are affected when these rules are applied to an unbounded numeric field, with no preceding bounding rule such as `min`, `max` or `between` combined with `bail`. Comparisons against literal numbers, and the `min`, `max`, `between` and `size` rules, are not affected.\r\n\r\n### Patches\r\n\r\nThe fix applies the framework's existing exponent range guard to these rules. It has been merged to the 12.x and 13.x branches: https://github.com/laravel/framework/pull/62589 and https://github.com/laravel/framework/pull/62590.\r\n\r\n### Workarounds\r\n\r\nBound the value before the affected rule and stop on failure, for example `bail|numeric|min:0|max:100|multiple_of:2`. Setting a low PHP memory limit can also make PHP stop early with a fatal error.",
   "severity": "high",
@@ -183,7 +183,7 @@
    "score": 7.5
   },
   "published_at": "2026-11-25T09:13:14Z",
-  "updated_at": "2026-11-25T10:00:36Z",
+  "updated_at": "2026-12-02T22:11:40Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -212,7 +212,7 @@
  },
  {
   "ghsa_id": "GHSA-cq3g-fj94-c8p3",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142611",
   "summary": "Empty array key validation bypass",
   "description": "When validated input contains an array element whose key is an empty string, such as `{\"items\": {\"\": {\"name\": \"...\"}}}` in a JSON request, the rules attached to `items.*` are never applied to that element. `ValidationRuleParser` already matches empty segments with `[^\\.]*`, but `ValidationData::extractValuesForWildcards()` and `Validator::getExplicitKeys()` still use `[^\\.]+`, so the element is never gathered and wildcard parameters such as `required_if:users.*.role,admin` are not resolved for it. Rules like `Rule::forEach()` or `array:name,qty` on `items.*` are silently skipped for that element.",
   "severity": "medium",
@@ -221,7 +221,7 @@
    "score": 5.4
   },
   "published_at": "2026-11-23T13:53:01Z",
-  "updated_at": "2026-11-23T13:53:01Z",
+  "updated_at": "2026-12-02T22:16:55Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -248,7 +248,7 @@
  },
  {
   "ghsa_id": "GHSA-8h64-cpq2-9h2g",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142612",
   "summary": "Denial of service via crafted JSON request body",
   "description": "A specially crafted JSON request of ordinary size can make a Laravel application use far too much CPU and memory while it handles the request. An unauthenticated attacker can send a small number of these requests at once to use up every PHP worker and take the application offline.",
   "severity": "high",
@@ -257,7 +257,7 @@
    "score": 7.5
   },
   "published_at": "2026-11-23T10:48:14Z",
-  "updated_at": "2026-11-23T10:48:14Z",
+  "updated_at": "2026-12-02T22:19:43Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -284,7 +284,7 @@
  },
  {
   "ghsa_id": "GHSA-ww2c-pqp9-rvrq",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142622",
   "summary": "Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
   "description": "### Summary\r\n\r\nThe Pusher and Reverb broadcasters answered the `/broadcasting/auth` endpoint with a JSONP response when a `callback` parameter was present. The endpoint also accepts GET requests without CSRF protection. A malicious page could therefore load the endpoint as a script and read the channel auth token of a logged-in user.\r\n\r\nWith that token, an attacker could subscribe to the user's private and presence channels and receive their events. With the default `SameSite=Lax` session cookie, the attacker's page has to be on a subdomain of the same site. Applications using `SameSite=None` could be attacked from any domain.\r\n\r\n## Patch\r\n\r\n- Fixed in [#58971](https://github.com/laravel/framework/pull/58971). JSONP responses are now off by default and must be enabled with the `jsonp` broadcasting config option.",
   "severity": "low",
@@ -293,7 +293,7 @@
    "score": 3.1
   },
   "published_at": "2026-11-18T13:25:22Z",
-  "updated_at": "2026-11-18T13:25:22Z",
+  "updated_at": "2026-12-02T22:22:22Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -313,7 +313,7 @@
  },
  {
   "ghsa_id": "GHSA-ch34-gjmh-c4hp",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142637",
   "summary": "Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
   "description": "### Impact\r\n\r\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predicate instead of a literal comparison. If an attacker can influence a scope value, such as a tenant key, and the application relies on the rule to verify ownership of a referenced record, the validation can accept records from other scopes. For `unique`, the scope can be widened. Applications that use independent authorization checks or closure-based `where()` conditions are not affected in the same way.\r\n\r\n### Patches\r\n\r\nA fix that makes the validator read conditions from the rule object so `where()` values are compared literally is proposed in laravel/framework pull requests 62425 (13.x) and 62426 (12.x).\r\n\r\n### Workarounds\r\n\r\nDo not pass user-influenced values to the scalar `where()` form. Use a closure-based `where()` and perform independent ownership authorization of referenced records.",
   "severity": "medium",
@@ -322,7 +322,7 @@
    "score": 4.8
   },
   "published_at": "2026-11-18T12:47:46Z",
-  "updated_at": "2026-11-18T12:47:46Z",
+  "updated_at": "2026-12-02T22:40:14Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -349,7 +349,7 @@
  },
  {
   "ghsa_id": "GHSA-h84h-g58v-xg2h",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142644",
   "summary": "Quadratic regex backtracking in the decimal validation rule can cause denial of service",
   "description": "### Impact\r\n\r\nThe `decimal` validation rule counts decimal places with a regular expression that backtracks quadratically on certain input. A very long run of digits followed by an exponent (for example, a value ending in `e5`) passes the rule's `is_numeric()` check and then forces excessive regex backtracking before the match fails. Any application that validates a request field with the `decimal` rule is affected, with no non-default configuration. A single large request can consume several seconds of worker CPU, so a low rate of such requests can exhaust the PHP worker pool and cause denial of service.\r\n\r\n### Patches\r\n\r\nThe fix makes the regular expression's quantifiers possessive, which removes the backtracking without changing validation results. Fixes have been proposed for the 13.x and 12.x branches in https://github.com/laravel/framework/pull/62420 and https://github.com/laravel/framework/pull/62421.\r\n\r\n### Workarounds\r\n\r\nUse the `bail` rule and order a size-limiting rule such as `max` or `digits_between` before `decimal`, so oversized values are rejected before the `decimal` rule runs.",
   "severity": "medium",
@@ -358,7 +358,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:45:27Z",
-  "updated_at": "2026-11-18T12:45:27Z",
+  "updated_at": "2026-12-02T22:53:10Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -387,7 +387,7 @@
  },
  {
   "ghsa_id": "GHSA-h2hg-mfj4-rg7q",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142649",
   "summary": "`in` / `Rule::in` validation rule bypass via loose comparison",
   "description": "## Summary\r\n\r\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\r\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\r\ncompares numeric strings numerically, so many values that are **not literally in\r\nthe list** pass validation — including whitespace-padded, leading-zero,\r\nsigned, and scientific-notation forms, and an embedded newline. The value\r\nreturned by `validated()` / `valid()` is the **raw, un-canonicalized** input, so\r\nthe attacker-controlled bytes flow through to the application even though the\r\nrule was supposed to constrain them to a fixed set.\r\n\r\nThe array branch of the same method already compares as strings\r\n(`array_diff`), so this is an internal inconsistency, not intended behavior.\r\n\r\n## Impact\r\n\r\nAny allowlist of numeric values — feature flags (`in:0,1`), status codes,\r\nrole/tenant/enum IDs stored as integers may be bypassed with an\r\nequivalent-but-not-identical representation. \r\n\r\n## Patched\r\nFixed in [#61146](https://github.com/laravel/framework/pull/61146) \r\n\r\n## Reported by\r\n— Sergey Sannikov, GitHub @semx",
   "severity": "medium",
@@ -396,7 +396,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:44:24Z",
-  "updated_at": "2026-11-18T12:44:24Z",
+  "updated_at": "2026-12-02T23:04:02Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -425,7 +425,7 @@
  },
  {
   "ghsa_id": "GHSA-wwq3-m3j5-wv66",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142643",
   "summary": "Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
   "description": "### Impact\r\n\r\nThe `exists` and `unique` validation rules passed integer and boolean values from the request unchanged to the database query. On MySQL and MariaDB, comparing a string column with an integer casts the column to a number. As a result, JSON input such as `0`, `false` or `[0]` could satisfy a rule like `required|exists:invites,code` on a non-numeric string column without a valid value. An unauthenticated attacker who can submit JSON could bypass \"must reference an existing record\" checks. PostgreSQL and SQLite are not affected. Form-encoded input is always a string and is not affected.\r\n\r\n### Patches\r\n\r\n`DatabasePresenceVerifier` now compares integers and booleans as strings. The fixes are merged on the 13.x branch (https://github.com/laravel/framework/pull/62447) and the 12.x branch (https://github.com/laravel/framework/pull/62448).\r\n\r\n### Workarounds\r\n\r\nAdd the `string` rule (or `integer`, as appropriate) before `exists` and `unique` rules, or cast the input in `prepareForValidation()`.",
   "severity": "medium",
@@ -434,7 +434,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:44:16Z",
-  "updated_at": "2026-11-18T12:44:16Z",
+  "updated_at": "2026-12-02T22:50:27Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -464,7 +464,7 @@
  },
  {
   "ghsa_id": "GHSA-f3ph-5p6j-34xr",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142624",
   "summary": "Nested sometimes validation rules skipped when value is __missing__",
   "description": "### Impact\r\n\r\nWhen an attribute is nested or uses a wildcard (for example `profile.age` or `items.*.quantity`) and is validated with the `sometimes` rule, submitting the literal string `__missing__` as its value causes the attribute to be treated as absent. All of its rules are skipped, the request passes validation, and the unvalidated value is returned by `validated()`. Applications may then store or process input that did not satisfy the declared rules. Top-level attributes and nested attributes without `sometimes` are not affected.\r\n\r\n### Patches\r\n\r\nThe issue is fixed in the 12.x branch & 13.x branch, released in v12.72.0 and v13.43.0.",
   "severity": "medium",
@@ -473,7 +473,7 @@
    "score": 6.5
   },
   "published_at": "2026-11-18T12:43:58Z",
-  "updated_at": "2026-11-18T12:43:58Z",
+  "updated_at": "2026-12-02T22:26:25Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -502,7 +502,7 @@
  },
  {
   "ghsa_id": "GHSA-cgwv-q695-mj8g",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142623",
   "summary": "Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
   "description": "### Impact\r\n\r\n`Illuminate\\JsonSchema\\Deserializer` resolved chained local `$ref` pointers recursively without limiting the depth of the chain. Applications that pass attacker-influenced JSON Schema data to `JsonSchema::fromArray()` or `Deserializer::deserialize()` could be sent a crafted schema containing a long linear chain of `$ref` references. Resolving it consumes memory and CPU rapidly and can exhaust the PHP memory limit, terminating the worker process. Repeated requests can sustain the outage. Applications that only deserialize developer-defined schemas are not affected.\r\n\r\n### Patches\r\n\r\nThe fix limits the depth of chained `$ref` resolution and throws an `InvalidArgumentException` when the limit is exceeded. It has been merged into the 12.x branch: https://github.com/laravel/framework/pull/62498",
   "severity": "medium",
@@ -511,7 +511,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:43:42Z",
-  "updated_at": "2026-11-18T12:43:42Z",
+  "updated_at": "2026-12-02T22:24:11Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -541,7 +541,7 @@
  },
  {
   "ghsa_id": "GHSA-hv67-wfqj-w9xv",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142642",
   "summary": "XSS via unescaped Stringable values in Blade component attribute bag",
   "description": "### Impact\r\n\r\nBlade component attribute bags did not HTML-escape non-`Htmlable` object values, such as `Illuminate\\Support\\Stringable`, passed to `ComponentAttributeBag::merge()` or `prepends()`. Applications that place user-controlled `Stringable` values (for example, the result of `request()->string()`) into component attributes could allow an attacker to break out of the attribute and inject arbitrary attributes, such as event handlers. This results in cross-site scripting that runs in the origin of the application.\r\n\r\n### Patches\r\n\r\nThe fix escapes all attribute values except `null`, booleans and `Htmlable` instances, and also escapes values wrapped with `prepends()`. It was merged to the 12.x branch in https://github.com/laravel/framework/pull/62503.\r\n\r\n### Workarounds\r\n\r\nCast user-controlled values to plain strings, for example `request()->string('title')->toString()`, before passing them to `merge()` or `prepends()`.",
   "severity": "medium",
@@ -550,7 +550,7 @@
    "score": 5.4
   },
   "published_at": "2026-11-18T12:43:24Z",
-  "updated_at": "2026-11-18T12:43:24Z",
+  "updated_at": "2026-12-02T22:48:39Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -579,7 +579,7 @@
  },
  {
   "ghsa_id": "GHSA-hxc4-wvjf-r59p",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142641",
   "summary": "File validation bypass via empty input field colliding with an upload in Request::all()",
   "description": "### Impact\r\n\r\nIn Laravel 13.x, `Request::all()` let a text input with the same name as an uploaded file take precedence over the file. If an attacker submitted an empty value alongside the file, request validation (including `FormRequest` validation) saw the empty value instead of the upload. Rules such as `nullable`, `image`, `mimes` and `max` were then skipped. Applications that validate an optional upload this way and then read it with `$request->file()` or `$request->hasFile()` could therefore store files that bypassed type and size validation.\r\n\r\n### Patches\r\n\r\nEmpty input values (`null`, empty string or empty array) no longer shadow a colliding uploaded file in `Request::all()`. This is fixed in laravel/framework 13.x by https://github.com/laravel/framework/pull/62521 and released in v13.43.0.",
   "severity": "medium",
@@ -588,7 +588,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:43:01Z",
-  "updated_at": "2026-11-18T12:43:01Z",
+  "updated_at": "2026-12-02T22:45:59Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -615,7 +615,7 @@
  },
  {
   "ghsa_id": "GHSA-9966-43cq-4mpr",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142638",
   "summary": "Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
   "description": "### Impact\r\n\r\nBlade's `<x-dynamic-component>` did not HTML-escape bound attributes (`:attr=\"$value\"`) when the target resolved to a class-based component. If user-controlled data was bound to an attribute that is not a constructor parameter and the component outputs `{{ $attributes }}`, the value could break out of the HTML attribute and lead to cross-site scripting (XSS). The same component rendered with its normal tag escaped the value correctly. Anonymous component targets were not affected.\r\n\r\n### Patches\r\n\r\nThe fix is merged on the 13.x and 12.x branches: https://github.com/laravel/framework/pull/62455 and https://github.com/laravel/framework/pull/62456. It has not been confirmed as released. Compiled views keep the previous behavior until they are recompiled, so run `php artisan view:clear` or `php artisan view:cache` after upgrading.",
   "severity": "medium",
@@ -624,7 +624,7 @@
    "score": 4.2
   },
   "published_at": "2026-11-18T12:42:53Z",
-  "updated_at": "2026-11-18T12:42:53Z",
+  "updated_at": "2026-12-02T22:43:23Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -651,7 +651,7 @@
  },
  {
   "ghsa_id": "GHSA-gvpq-g4gw-8p4x",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142648",
   "summary": "Storage Signed URL Mode Confusion",
   "description": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \r\n\r\n### Impact\r\nThis vulnerability allows to overwrite files using a read-only temporary signed URL.\r\n\r\n### Patches\r\nPatched in [#61145](https://github.com/laravel/framework/pull/61145) ",
   "severity": "medium",
@@ -660,7 +660,7 @@
    "score": 4.9
   },
   "published_at": "2026-11-18T12:42:31Z",
-  "updated_at": "2026-11-18T12:42:31Z",
+  "updated_at": "2026-12-02T23:00:12Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -687,7 +687,7 @@
  },
  {
   "ghsa_id": "GHSA-cvfq-f547-rv2g",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142625",
   "summary": "Denial of service in email validation via oversized Unicode domains",
   "description": "### Impact\r\n\r\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during native IDN conversion when the PHP intl extension is enabled.\r\n\r\nAn unauthenticated attacker who can submit values to an endpoint using this rule may occupy PHP workers and degrade application availability. Exposure depends on application input limits and deployment configuration.\r\n\r\n### Patches\r\n\r\nLaravel Framework 12.72.0 and 13.43.0 reject email addresses longer than 254 bytes before invoking the email validator. Upgrade to a patched release in your maintenance line.\r\n\r\nThe Laravel-side mitigation was introduced in https://github.com/laravel/framework/pull/62347.\r\n\r\n### Workarounds\r\n\r\nEnsure oversized email inputs are rejected before email validation runs. For example, place the bail and max:254 rules before email, using bail|max:254|email. Configure appropriate request-body limits as additional protection.\r\n\r\n### References\r\n\r\n- https://github.com/laravel/framework/releases/tag/v12.72.0\r\n- https://github.com/laravel/framework/releases/tag/v13.43.0",
   "severity": "medium",
@@ -696,7 +696,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:42:16Z",
-  "updated_at": "2026-11-18T12:42:16Z",
+  "updated_at": "2026-12-02T22:29:31Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -725,7 +725,7 @@
  },
  {
   "ghsa_id": "GHSA-hmj2-jgmw-v4m4",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142650",
   "summary": "SQL Injection in Laravel PostgreSQL Query Grammar ",
   "description": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\r\n\r\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \r\n\r\n### Impact\r\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passes user-influenced JSON path input into affected Query Builder APIs.\r\n\r\n### Patches\r\n[#60923](https://github.com/laravel/framework/pull/60923) \r\n[#61192](https://github.com/laravel/framework/pull/61192) ",
   "severity": "medium",
@@ -734,7 +734,7 @@
    "score": 5.9
   },
   "published_at": "2026-11-18T12:41:50Z",
-  "updated_at": "2026-11-18T12:41:50Z",
+  "updated_at": "2026-12-02T23:06:42Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -761,7 +761,7 @@
  },
  {
   "ghsa_id": "GHSA-559m-v249-7qw2",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142635",
   "summary": "IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
   "description": "### Summary\r\n\r\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\r\n\r\nThis can let an attacker get around IP-based rate limits, such as login throttling, and IP allowlists. Only applications that haven't configured trusted proxies, and whose web server accepts any hostname, are affected.\r\n\r\n## Patch\r\n\r\n- Fixed in [#62484](https://github.com/laravel/framework/pull/62484)",
   "severity": "medium",
@@ -770,7 +770,7 @@
    "score": 6.5
   },
   "published_at": "2026-11-18T12:41:43Z",
-  "updated_at": "2026-11-18T12:41:43Z",
+  "updated_at": "2026-12-02T22:36:22Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -799,7 +799,7 @@
  },
  {
   "ghsa_id": "GHSA-5xc4-gpwg-p8wq",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142626",
   "summary": "Markdown secured encoding bypassed when Blade views are cached",
   "description": "### Impact\r\n\r\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the default echo format, is reused when mail views are rendered, so the secured encoder never runs. An attacker who controls data included in an email, such as a user name, could inject Markdown links or remote images into the message, for example for phishing or tracking.\r\n\r\n### Patches\r\n\r\nThe issue is fixed by giving non-default echo formats their own compiled view file: https://github.com/laravel/framework/pull/61822\r\n\r\n### Workarounds\r\n\r\nNo verified workaround is available.",
   "severity": "low",
@@ -808,7 +808,7 @@
    "score": 3.1
   },
   "published_at": "2026-11-18T12:41:27Z",
-  "updated_at": "2026-11-18T12:41:27Z",
+  "updated_at": "2026-12-02T22:31:30Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -835,7 +835,7 @@
  },
  {
   "ghsa_id": "GHSA-6pxv-c29g-cc5h",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142634",
   "summary": "Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
   "description": "### Impact\r\n\r\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applications are affected when a model uses a `$guarded` blacklist, defines a set-mutator (classic or `Attribute`-based) on a guarded attribute, and mass-assigns untrusted input such as `$request->all()`. A remote client could then write protected attributes such as role or privilege flags.\r\n\r\n### Patches\r\n\r\nA fix has been merged to the 12.x branch in https://github.com/laravel/framework/pull/62499. It normalizes keys before comparing them against the guarded list.",
   "severity": "medium",
@@ -844,7 +844,7 @@
    "score": 5.3
   },
   "published_at": "2026-11-18T12:40:57Z",
-  "updated_at": "2026-11-18T12:40:57Z",
+  "updated_at": "2026-12-02T22:34:11Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -871,7 +871,7 @@
  },
  {
   "ghsa_id": "GHSA-vfxr-r8f8-gfmp",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142636",
   "summary": "Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
   "description": "### Impact\r\n\r\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. The guard can then return the lowest-ID user (often an administrator) instead of the token's owner. This affects applications that call the guard inside a relation definition used with eager loading, for example in optional-authentication routes. A low-privilege token could then read that user's data, and the wrong user remains cached for the rest of the request. Routes where authentication middleware resolves the user first were not affected in testing.\r\n\r\n### Patches\r\n\r\nThe fix for the 12.x branch has been merged in https://github.com/laravel/framework/pull/62483, which keeps constraints enabled when nested relation attributes are resolved during eager-load relation initialization.\r\n\r\n### Workarounds\r\n\r\nAvoid resolving the authenticated user inside relation definitions. Resolve the user ID beforehand and pass it explicitly through an eager-load constraint closure.",
   "severity": "medium",
@@ -880,7 +880,7 @@
    "score": 6.8
   },
   "published_at": "2026-11-18T12:40:46Z",
-  "updated_at": "2026-11-18T12:40:46Z",
+  "updated_at": "2026-12-02T22:38:46Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -900,7 +900,7 @@
  },
  {
   "ghsa_id": "GHSA-v5ch-g375-82r6",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142645",
   "summary": "Temporary signed URL expiration bypass",
   "description": "### Impact\r\n\r\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary signed URL may be accepted. Exploitation requires a request line long enough to exceed `max_input_vars`, which depends on server and proxy limits.\r\n\r\n### Patches\r\n\r\nThis issue has been patched in Laravel 12.72.0 and 13.41.0: https://github.com/laravel/framework/pull/62349. Users should upgrade to one of these versions or later.\r\n\r\n### Workarounds\r\n\r\n- Limit URL length at the web server. Default nginx and Apache settings already reject the long URL the attack needs.\r\n- If web server configuration is unavailable, add a middleware ahead of `signed` that returns an error when the raw query has more pairs than `max_input_vars` or when `expires` appears in the raw query but is missing from the parsed one.\r\n",
   "severity": "medium",
@@ -909,7 +909,7 @@
    "score": 4.8
   },
   "published_at": "2026-11-11T13:52:08Z",
-  "updated_at": "2026-11-11T13:52:08Z",
+  "updated_at": "2026-12-02T22:55:15Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -936,7 +936,7 @@
  },
  {
   "ghsa_id": "GHSA-6rv8-qj5v-p8ch",
-  "cve_id": null,
+  "cve_id": "CVE-2026-142647",
   "summary": "Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
   "description": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An attacker can use this to add a second `expires` field to the signed URL. The signature covers that field, but request parsing reads it as the authoritative value, so the signed URL is treated as never expiring. Exploitation requires the application to forward such input into signed URL generation.\n\n### Patches\n\nThis issue has been patched in Laravel 12.72.0 and 13.41.0, which URL-encode numeric-keyed query parameters: https://github.com/laravel/framework/pull/62401. Users should upgrade to one of these versions or later.\n\n### Workarounds\n\nDo not pass request-derived arrays to signed route generation. Pass only explicitly selected, string-keyed parameters.",
   "severity": "medium",
@@ -945,7 +945,7 @@
    "score": 4.8
   },
   "published_at": "2026-11-11T13:51:58Z",
-  "updated_at": "2026-11-11T13:51:58Z",
+  "updated_at": "2026-12-02T22:57:45Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -1044,7 +1044,7 @@
    "score": null
   },
   "published_at": "2026-10-19T13:32:50Z",
-  "updated_at": "2026-10-21T21:46:33Z",
+  "updated_at": "2026-12-03T10:21:44Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -1052,8 +1052,8 @@
      "ecosystem": "composer",
      "name": "laravel/framework"
     },
-    "vulnerable_version_range": "< 13.29.0",
-    "patched_versions": ">= 13.29.0",
+    "vulnerable_version_range": "<13.29.0",
+    "patched_versions": ">=13.29.0",
     "vulnerable_functions": []
    },
    {
@@ -1061,8 +1061,17 @@
      "ecosystem": "composer",
      "name": "laravel/framework"
     },
-    "vulnerable_version_range": "< v12.68.0",
-    "patched_versions": ">= v12.68.0",
+    "vulnerable_version_range": "<12.68.0",
+    "patched_versions": ">=12.68.0",
+    "vulnerable_functions": []
+   },
+   {
+    "package": {
+     "ecosystem": "composer",
+     "name": "laravel/framework"
+    },
+    "vulnerable_version_range": ">=10.0.0, <10.50.4 ",
+    "patched_versions": ">=10.50.4",
     "vulnerable_functions": []
    }
   ],

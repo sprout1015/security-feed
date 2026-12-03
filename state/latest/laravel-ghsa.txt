@@ -173,7 +173,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142610",
 "cvss": {
 "score": 7.5,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
@@ -187,7 +187,7 @@
 "published_at": "2026-11-25T09:13:14Z",
 "severity": "high",
 "summary": "Numeric validation can exhaust resources via extreme exponent input",
-"updated_at": "2026-11-25T10:00:36Z",
+"updated_at": "2026-12-02T22:11:40Z",
 "vulnerabilities": [
 {
 "package": {
@@ -211,7 +211,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142611",
 "cvss": {
 "score": 5.4,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
@@ -223,7 +223,7 @@
 "published_at": "2026-11-23T13:53:01Z",
 "severity": "medium",
 "summary": "Empty array key validation bypass",
-"updated_at": "2026-11-23T13:53:01Z",
+"updated_at": "2026-12-02T22:16:55Z",
 "vulnerabilities": [
 {
 "package": {
@@ -247,7 +247,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142612",
 "cvss": {
 "score": 7.5,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
@@ -259,7 +259,7 @@
 "published_at": "2026-11-23T10:48:14Z",
 "severity": "high",
 "summary": "Denial of service via crafted JSON request body",
-"updated_at": "2026-11-23T10:48:14Z",
+"updated_at": "2026-12-02T22:19:43Z",
 "vulnerabilities": [
 {
 "package": {
@@ -283,7 +283,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142622",
 "cvss": {
 "score": 3.1,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
@@ -297,7 +297,7 @@
 "published_at": "2026-11-18T13:25:22Z",
 "severity": "low",
 "summary": "Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
-"updated_at": "2026-11-18T13:25:22Z",
+"updated_at": "2026-12-02T22:22:22Z",
 "vulnerabilities": [
 {
 "package": {
@@ -312,7 +312,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142637",
 "cvss": {
 "score": 4.8,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
@@ -324,7 +324,7 @@
 "published_at": "2026-11-18T12:47:46Z",
 "severity": "medium",
 "summary": "Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
-"updated_at": "2026-11-18T12:47:46Z",
+"updated_at": "2026-12-02T22:40:14Z",
 "vulnerabilities": [
 {
 "package": {
@@ -348,7 +348,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142644",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
@@ -362,7 +362,7 @@
 "published_at": "2026-11-18T12:45:27Z",
 "severity": "medium",
 "summary": "Quadratic regex backtracking in the decimal validation rule can cause denial of service",
-"updated_at": "2026-11-18T12:45:27Z",
+"updated_at": "2026-12-02T22:53:10Z",
 "vulnerabilities": [
 {
 "package": {
@@ -386,7 +386,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142649",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
@@ -400,7 +400,7 @@
 "published_at": "2026-11-18T12:44:24Z",
 "severity": "medium",
 "summary": "`in` / `Rule::in` validation rule bypass via loose comparison",
-"updated_at": "2026-11-18T12:44:24Z",
+"updated_at": "2026-12-02T23:04:02Z",
 "vulnerabilities": [
 {
 "package": {
@@ -424,7 +424,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142643",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
@@ -439,7 +439,7 @@
 "published_at": "2026-11-18T12:44:16Z",
 "severity": "medium",
 "summary": "Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
-"updated_at": "2026-11-18T12:44:16Z",
+"updated_at": "2026-12-02T22:50:27Z",
 "vulnerabilities": [
 {
 "package": {
@@ -463,7 +463,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142624",
 "cvss": {
 "score": 6.5,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
@@ -477,7 +477,7 @@
 "published_at": "2026-11-18T12:43:58Z",
 "severity": "medium",
 "summary": "Nested sometimes validation rules skipped when value is __missing__",
-"updated_at": "2026-11-18T12:43:58Z",
+"updated_at": "2026-12-02T22:26:25Z",
 "vulnerabilities": [
 {
 "package": {
@@ -501,7 +501,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142623",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
@@ -516,7 +516,7 @@
 "published_at": "2026-11-18T12:43:42Z",
 "severity": "medium",
 "summary": "Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
-"updated_at": "2026-11-18T12:43:42Z",
+"updated_at": "2026-12-02T22:24:11Z",
 "vulnerabilities": [
 {
 "package": {
@@ -540,7 +540,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142642",
 "cvss": {
 "score": 5.4,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
@@ -554,7 +554,7 @@
 "published_at": "2026-11-18T12:43:24Z",
 "severity": "medium",
 "summary": "XSS via unescaped Stringable values in Blade component attribute bag",
-"updated_at": "2026-11-18T12:43:24Z",
+"updated_at": "2026-12-02T22:48:39Z",
 "vulnerabilities": [
 {
 "package": {
@@ -578,7 +578,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142641",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
@@ -590,7 +590,7 @@
 "published_at": "2026-11-18T12:43:01Z",
 "severity": "medium",
 "summary": "File validation bypass via empty input field colliding with an upload in Request::all()",
-"updated_at": "2026-11-18T12:43:01Z",
+"updated_at": "2026-12-02T22:45:59Z",
 "vulnerabilities": [
 {
 "package": {
@@ -614,7 +614,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142638",
 "cvss": {
 "score": 4.2,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N"
@@ -626,7 +626,7 @@
 "published_at": "2026-11-18T12:42:53Z",
 "severity": "medium",
 "summary": "Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
-"updated_at": "2026-11-18T12:42:53Z",
+"updated_at": "2026-12-02T22:43:23Z",
 "vulnerabilities": [
 {
 "package": {
@@ -650,7 +650,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142648",
 "cvss": {
 "score": 4.9,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N"
@@ -662,7 +662,7 @@
 "published_at": "2026-11-18T12:42:31Z",
 "severity": "medium",
 "summary": "Storage Signed URL Mode Confusion",
-"updated_at": "2026-11-18T12:42:31Z",
+"updated_at": "2026-12-02T23:00:12Z",
 "vulnerabilities": [
 {
 "package": {
@@ -686,7 +686,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142625",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
@@ -700,7 +700,7 @@
 "published_at": "2026-11-18T12:42:16Z",
 "severity": "medium",
 "summary": "Denial of service in email validation via oversized Unicode domains",
-"updated_at": "2026-11-18T12:42:16Z",
+"updated_at": "2026-12-02T22:29:31Z",
 "vulnerabilities": [
 {
 "package": {
@@ -724,7 +724,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142650",
 "cvss": {
 "score": 5.9,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
@@ -736,7 +736,7 @@
 "published_at": "2026-11-18T12:41:50Z",
 "severity": "medium",
 "summary": "SQL Injection in Laravel PostgreSQL Query Grammar ",
-"updated_at": "2026-11-18T12:41:50Z",
+"updated_at": "2026-12-02T23:06:42Z",
 "vulnerabilities": [
 {
 "package": {
@@ -760,7 +760,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142635",
 "cvss": {
 "score": 6.5,
 "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
@@ -774,7 +774,7 @@
 "published_at": "2026-11-18T12:41:43Z",
 "severity": "medium",
 "summary": "IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
-"updated_at": "2026-11-18T12:41:43Z",
+"updated_at": "2026-12-02T22:36:22Z",
 "vulnerabilities": [
 {
 "package": {
@@ -798,7 +798,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142626",
 "cvss": {
 "score": 3.1,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
@@ -810,7 +810,7 @@
 "published_at": "2026-11-18T12:41:27Z",
 "severity": "low",
 "summary": "Markdown secured encoding bypassed when Blade views are cached",
-"updated_at": "2026-11-18T12:41:27Z",
+"updated_at": "2026-12-02T22:31:30Z",
 "vulnerabilities": [
 {
 "package": {
@@ -834,7 +834,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142634",
 "cvss": {
 "score": 5.3,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
@@ -846,7 +846,7 @@
 "published_at": "2026-11-18T12:40:57Z",
 "severity": "medium",
 "summary": "Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
-"updated_at": "2026-11-18T12:40:57Z",
+"updated_at": "2026-12-02T22:34:11Z",
 "vulnerabilities": [
 {
 "package": {
@@ -870,7 +870,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142636",
 "cvss": {
 "score": 6.8,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
@@ -884,7 +884,7 @@
 "published_at": "2026-11-18T12:40:46Z",
 "severity": "medium",
 "summary": "Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
-"updated_at": "2026-11-18T12:40:46Z",
+"updated_at": "2026-12-02T22:38:46Z",
 "vulnerabilities": [
 {
 "package": {
@@ -899,7 +899,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142645",
 "cvss": {
 "score": 4.8,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
@@ -911,7 +911,7 @@
 "published_at": "2026-11-11T13:52:08Z",
 "severity": "medium",
 "summary": "Temporary signed URL expiration bypass",
-"updated_at": "2026-11-11T13:52:08Z",
+"updated_at": "2026-12-02T22:55:15Z",
 "vulnerabilities": [
 {
 "package": {
@@ -935,7 +935,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-142647",
 "cvss": {
 "score": 4.8,
 "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
@@ -947,7 +947,7 @@
 "published_at": "2026-11-11T13:51:58Z",
 "severity": "medium",
 "summary": "Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
-"updated_at": "2026-11-11T13:51:58Z",
+"updated_at": "2026-12-02T22:57:45Z",
 "vulnerabilities": [
 {
 "package": {
@@ -1046,25 +1046,34 @@
 "published_at": "2026-10-19T13:32:50Z",
 "severity": "critical",
 "summary": "Token-based API guard Auth Bypass",
-"updated_at": "2026-10-21T21:46:33Z",
+"updated_at": "2026-12-03T10:21:44Z",
 "vulnerabilities": [
 {
 "package": {
 "ecosystem": "composer",
 "name": "laravel/framework"
 },
-"patched_versions": ">= 13.29.0",
+"patched_versions": ">=13.29.0",
 "vulnerable_functions": [],
-"vulnerable_version_range": "< 13.29.0"
+"vulnerable_version_range": "<13.29.0"
 },
 {
 "package": {
 "ecosystem": "composer",
 "name": "laravel/framework"
 },
-"patched_versions": ">= v12.68.0",
+"patched_versions": ">=12.68.0",
 "vulnerable_functions": [],
-"vulnerable_version_range": "< v12.68.0"
+"vulnerable_version_range": "<12.68.0"
+},
+{
+"package": {
+"ecosystem": "composer",
+"name": "laravel/framework"
+},
+"patched_versions": ">=10.50.4",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">=10.0.0, <10.50.4 "
 }
 ],
 "withdrawn_at": null
