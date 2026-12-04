@@ -109,9 +109,9 @@ JDK 8 Updates
 JDK 9
 JDK
 (…,
-26,
 27,
-28)
+28,
+29)
 JDK Updates
 JMC
 Jigsaw

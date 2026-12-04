@@ -74,7 +74,7 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Get your Symfony expertise recognized
+Measure & Improve Symfony Code Performance
 Peruse our complete Symfony & PHP solutions catalog for your web development needs.
 The life jacket for your team and your project
 CLOSE
