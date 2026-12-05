@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-06
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-03T12:00:00+00:00</updated>
++<updated>2026-12-05T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,2500 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0629: Vulnerability in wasmtime-wasi-http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0629.html</id>
++<updated>2026-12-05T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0629.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0629: Vulnerability in wasmtime-wasi-http"/>
++<published>2026-12-05T12:00:00+00:00</published>
++<summary xml:lang="en">wasi-http p2: body writes past Content-Length fail but are still sent</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0629.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0629.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0629">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0629
++</h1>
++<span class="subtitle">
++<p>wasi-http p2: body writes past Content-Length fail but are still sent</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-04">
++December 4, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-05">
++December 5, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
++(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-w2v8-7333-jx5p">GHSA-w2v8-7333-jx5p</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15573">
++https://github.com/bytecodealliance/wasmtime/pull/15573
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>Low</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=36.0.24, &#60;37.0.0</code>
++</li>
++<li>
++<code>&#62;=48.0.11, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.4, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0630: Vulnerability in wasmtime-wasi-http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0630.html</id>
++<updated>2026-12-05T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0630.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0630: Vulnerability in wasmtime-wasi-http"/>
++<published>2026-12-05T12:00:00+00:00</published>
++<summary xml:lang="en">wasi-http p3: guest can overflow host stack via nested BodyWithPrefix</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0630.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0630.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0630">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0630
++</h1>
++<span class="subtitle">
++<p>wasi-http p3: guest can overflow host stack via nested BodyWithPrefix</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-04">
++December 4, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-05">
++December 5, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
++(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-jhrw-5vg6-wjrr">GHSA-jhrw-5vg6-wjrr</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15578">
++https://github.com/bytecodealliance/wasmtime/pull/15578
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=51.0.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;51.0.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jhrw-5vg6-wjrr
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0632: Vulnerability in wasmtime-wasi-http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0632.html</id>
++<updated>2026-12-05T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0632.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0632: Vulnerability in wasmtime-wasi-http"/>
++<published>2026-12-05T12:00:00+00:00</published>
++<summary xml:lang="en">wasi-http p3: guest body shorter than content-length can end without error</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0632.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0632.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0632">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0632
++</h1>
++<span class="subtitle">
++<p>wasi-http p3: guest body shorter than content-length can end without error</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-04">
++December 4, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-05">
++December 5, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
++(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-hp5q-cm98-8mcj">GHSA-hp5q-cm98-8mcj</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15580">
++https://github.com/bytecodealliance/wasmtime/pull/15580
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>3.7 <span class="tag low">
++LOW
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>Low</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=48.0.11, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.4, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;46.0.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hp5q-cm98-8mcj
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0631: Vulnerability in wasmtime-wasi-http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0631.html</id>
++<updated>2026-12-05T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0631.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0631: Vulnerability in wasmtime-wasi-http"/>
++<published>2026-12-05T12:00:00+00:00</published>
++<summary xml:lang="en">wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0631.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0631.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0631">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0631
++</h1>
++<span class="subtitle">
++<p>wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper</p>
++</span>
+... (2110줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

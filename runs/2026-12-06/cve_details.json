@@ -1,0 +1,57 @@
+{
+  "count": 4,
+  "cves": {
+    "CVE-2026-137182": {
+      "state": "PUBLISHED",
+      "title": "Tinyauth: Nginx authentication bypass via spoofed X-Original-URL header",
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "tinyauthapp/tinyauth: >= 5.0.5, < 5.2.0"
+      ],
+      "description": "Tinyauth is an authentication and authorization server. From 5.0.5 until 5.2.0, the /api/auth/nginx endpoint trusts a client-supplied X-Original-URL header when selecting application access controls in Nginx or Nginx Proxy Manager configurations that do not overwrite or remove that header. An unauth"
+    },
+    "CVE-2026-58262": {
+      "state": "PUBLISHED",
+      "title": "Klever-Go: PubKeysBitmap padding bits bypass the BLS signature quorum",
+      "cvss": {
+        "score": 7.1,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "klever-io/klever-go: < 1.7.20"
+      ],
+      "description": "Klever-Go is the Go implementation of the Klever blockchain protocol. Prior to 1.7.20, header signature verification counts the unused padding bits of the PubKeysBitmap toward the two-thirds validator quorum. These padding bits do not correspond to any validator and are ignored by the actual BLS agg"
+    },
+    "CVE-2026-59818": {
+      "state": "PUBLISHED",
+      "title": "etcd: gRPC client listener does not enforce `--client-crl-file` certificate revocation",
+      "cvss": {
+        "score": 6.5,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "etcd-io/etcd: >= 3.6.0-alpha.0, < 3.6.13, < 3.5.32"
+      ],
+      "description": "etcd is a distributed key-value store for the data of a distributed system. Prior to 3.5.32 and 3.6.13, when etcd is configured with --listen-client-http-urls to split HTTP and gRPC client endpoints onto separate listeners, the --client-crl-file Certificate Revocation List is not enforced on the gRP"
+    },
+    "CVE-2026-59831": {
+      "state": "PUBLISHED",
+      "title": "GitHub CLI `gh codespace jupyter` could allow remote code execution when connecting to a malicious Codespace",
+      "cvss": {
+        "score": 4.4,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "cli/cli: >= 2.10.0, < 2.96.0"
+      ],
+      "description": "GitHub CLI (gh) is GitHub’s official command line tool. From 2.10.0 through 2.95.0, connecting to a malicious Codespace with gh codespace jupyter can allow command execution because the command opens a JupyterLab URL supplied by a process inside the Codespace without validating that it is a loopback"
+    }
+  }
+}

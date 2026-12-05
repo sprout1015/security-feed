@@ -1,0 +1,531 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-04T20:41:12.671Z",
+  "until_utc": "2026-12-05T20:38:11.627Z",
+  "new_cves": 643,
+  "fetch_errors": 0,
+  "watch_matched": 64,
+  "below_threshold": 64,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-143431",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: lan966x: do not warn on MAC entries that are not port destined"
+    },
+    {
+      "cve": "CVE-2026-143432",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "pppoe: drop discovery frames with no MAC header"
+    },
+    {
+      "cve": "CVE-2026-143433",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ibmveth: wait for the RX poll to return before freeing the RX queue"
+    },
+    {
+      "cve": "CVE-2026-143434",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: bcmasp: validate minimum RX packet size in bcmasp_rx_poll()"
+    },
+    {
+      "cve": "CVE-2026-143435",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: pcm: Protect channel-map reads against runtime detach"
+    },
+    {
+      "cve": "CVE-2026-143436",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "netfilter: conntrack: fix unlikely UaF in gc worker"
+    },
+    {
+      "cve": "CVE-2026-143437",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.4,
+      "title": "thermal/drivers/sprd: validate the sensor id from the device tree"
+    },
+    {
+      "cve": "CVE-2026-143438",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mailbox: pcc: Free the channel before unmapping the shared memory"
+    },
+    {
+      "cve": "CVE-2026-143439",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: mac80211: init radiotap iter after length checks"
+    },
+    {
+      "cve": "CVE-2026-143440",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: mt76: mt76x02: validate RX padding before use"
+    },
+    {
+      "cve": "CVE-2026-143441",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: mt76: mt7915: publish wcid before MCU add commands"
+    },
+    {
+      "cve": "CVE-2026-143442",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.4,
+      "title": "dmaengine: ste_dma40: Fix event group bounds"
+    },
+    {
+      "cve": "CVE-2026-143443",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.4,
+      "title": "dmaengine: ste_dma40: Fix logical channel bounds check"
+    },
+    {
+      "cve": "CVE-2026-143444",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "SUNRPC: reject a client-side TLS alert record that is not two octets"
+    },
+    {
+      "cve": "CVE-2026-143445",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "soc: qcom: pmic_pdcharger_ulog: prevent work requeue during remove"
+    },
+    {
+      "cve": "CVE-2026-143446",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: scsi_debug: Take the zone metadata lock before the data lock"
+    },
+    {
+      "cve": "CVE-2026-143447",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "media: iris: guard against a NULL hfi_sys_ops in the interrupt handler"
+    },
+    {
+      "cve": "CVE-2026-143448",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "RDMA/bnxt_re: Validate SRQ max_sge at create time"
+    },
+    {
+      "cve": "CVE-2026-143449",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Clear insn array jitted pointers on map reuse"
+    },
+    {
+      "cve": "CVE-2026-143450",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: ath12k: fix out-of-bounds access on TX stats arrays"
+    },
+    {
+      "cve": "CVE-2026-143451",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "PCI/TPH: Validate the firmware Steering Tag response"
+    },
+    {
+      "cve": "CVE-2026-143452",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amd/display: Fix null deref of link_enc in dce110_enable_tmds_link_output"
+    },
+    {
+      "cve": "CVE-2026-143453",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "serial: sifive: fix off-by-one in console port bounds check"
+    },
+    {
+      "cve": "CVE-2026-143454",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "RDMA/mlx5: Use DEFINE_RAW_FLEX for leftovers flow attributes"
+    },
+    {
+      "cve": "CVE-2026-143455",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "thermal: gov_power_allocator: Fix NULL pointer dereference in update_tz()"
+    },
+    {
+      "cve": "CVE-2026-143456",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: qat - avoid OOB read when stripping RSA leading zeros"
+    },
+    {
+      "cve": "CVE-2026-143457",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "pwm: lp3943: fix NULL pointer dereference for an unconfigured channel"
+    },
+    {
+      "cve": "CVE-2026-143458",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "efi/cper: Read only validated fields in cper_mem_err_pack()"
+    },
+    {
+      "cve": "CVE-2026-143459",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ACPI: extlog: Validate PCIe error section length before payload access"
+    },
+    {
+      "cve": "CVE-2026-143460",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "zloop: fput file after failed zone init"
+    },
+    {
+      "cve": "CVE-2026-143461",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: fix frag_list leak in skb_segment_list() error path"
+    },
+    {
+      "cve": "CVE-2026-143462",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "arm64: dts: ti: k3-am62p5-sk: Fix wkup R5F memory region size"
+    },
+    {
+      "cve": "CVE-2026-143463",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.3,
+      "title": "arm64: dts: ti: k3-am62a7-sk: Fix wkup R5F memory region size"
+    },
+    {
+      "cve": "CVE-2026-143464",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.3,
+      "title": "arm64: dts: ti: k3-am62d2-evm: Fix wkup R5F memory region size"
+    },
+    {
+      "cve": "CVE-2026-143465",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.1,
+      "title": "arm64: dts: mediatek: mt8188-geralt: Enlarge SCP core0 memory region"
+    },
+    {
+      "cve": "CVE-2026-143423",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "arm64: sdei: Run the event handler on the kernel vectors"
+    },
+    {
+      "cve": "CVE-2026-143424",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "can: isotp: check the frame type, not just the length"
+    },
+    {
+      "cve": "CVE-2026-143425",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "hwmon: (aquacomputer_d5next) Check maxcollection when probing AQUAERO devices"
+    },
+    {
+      "cve": "CVE-2026-143426",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "vringh: reject empty / undersized indirect descriptor tables"
+    },
+    {
+      "cve": "CVE-2026-143427",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ksmbd: do not read past the DACL in the access denied debug message"
+    },
+    {
+      "cve": "CVE-2026-143428",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: rsi: Skip TX aggregation setup for non-QoS frames"
+    },
+    {
+      "cve": "CVE-2026-143429",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dmaengine: qcom: bam_dma: free interrupt before the clock in error path"
+    },
+    {
+      "cve": "CVE-2026-143430",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "assoc_array: don't lose objects when a root shortcut is split at level 4"
+    },
+    {
+      "cve": "CVE-2026-143402",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "erofs: hold real inodes for shared files"
+    },
+    {
+      "cve": "CVE-2026-143403",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ntfs: fail the mount when $MFT's data size exceeds its allocation"
+    },
+    {
+      "cve": "CVE-2026-143404",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mfd: tps65217: Fix NULL pointer dereference on IRQ init failure"
+    },
+    {
+      "cve": "CVE-2026-143405",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "spi: npcm-fiu: limit UMA data_size to the 16-byte staging buffer"
+    },
+    {
+      "cve": "CVE-2026-143406",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "spi: jcore: fix divide-by-zero when speed_hz is zero"
+    },
+    {
+      "cve": "CVE-2026-143407",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: qat - fix use of destroyed vf2pf_lock on VF restart"
+    },
+    {
+      "cve": "CVE-2026-143408",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: qat - initialise state_lock on every path in adf_devmgr_add_dev()"
+    },
+    {
+      "cve": "CVE-2026-143409",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.4,
+      "title": "sh: intc: Sort the prio and sense lists after filling them"
+    },
+    {
+      "cve": "CVE-2026-143410",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: ssd1307fb: check for fb_deferred_io_init() error"
+    },
+    {
+      "cve": "CVE-2026-143411",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "platform/x86/amd/pmf: Validate the APTS state index"
+    },
+    {
+      "cve": "CVE-2026-143412",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mailbox: bcm74110: Cap rx_svc_init_list growth to prevent PMC-induced OOM"
+    },
+    {
+      "cve": "CVE-2026-143413",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: zynqmp-sha - fix NULL pointer dereference in init_tfm"
+    },
+    {
+      "cve": "CVE-2026-143414",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ntfs3: bound index head insertions by buffer capacity"
+    },
+    {
+      "cve": "CVE-2026-143415",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "genirq/kexec: Do not take the bus lock of an interrupt chip on the crash path"
+    },
+    {
+      "cve": "CVE-2026-143416",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "exfat: make valid_size and zeroed_size atomic"
+    },
+    {
+      "cve": "CVE-2026-143417",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ntfs: write MFT folios through mapped I/O units"
+    },
+    {
+      "cve": "CVE-2026-143418",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: omap-sham - fix crypto engine cleanup"
+    },
+    {
+      "cve": "CVE-2026-143419",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "crypto: omap-des - fix crypto engine cleanup"
+    },
+    {
+      "cve": "CVE-2026-143420",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iommu/arm-smmu-v3-iommufd: Reject unsupported bits in invalidation commands"
+    },
+    {
+      "cve": "CVE-2026-143421",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "perf powerpc-vpadtl: Fix off-by-one in auxtrace_info minimum size check"
+    },
+    {
+      "cve": "CVE-2026-143422",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "media: saa7146: Initialize interrupt lock before requesting IRQ"
+    }
+  ]
+}
