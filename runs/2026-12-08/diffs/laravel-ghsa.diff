@@ -1,0 +1,9 @@
+--- yesterday
++++ 2026-12-08
+@@ -96,5 +96,5 @@
+ "patched_versions": ">=13.45.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": ">13.19.0, 13.45.0< "
++"vulnerable_version_range": ">13.19.0, <13.45.0"
+ }
+ ],

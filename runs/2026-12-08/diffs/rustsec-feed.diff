@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-08
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-05T12:00:00+00:00</updated>
++<updated>2026-12-07T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,1466 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0649: Vulnerability in serde_json</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0649.html</id>
++<updated>2026-12-07T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0649.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0649: Vulnerability in serde_json"/>
++<published>2026-12-07T12:00:00+00:00</published>
++<summary xml:lang="en">Deserializing RawValue from Map skips JSON validation</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/serde_json/RUSTSEC-2026-0649.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/serde_json/RUSTSEC-2026-0649.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0649">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0649
++</h1>
++<span class="subtitle">
++<p>Deserializing RawValue from Map skips JSON validation</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-06">
++December 6, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-07">
++December 7, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/serde_json.html">serde_json</a>
++(<a href="https://crates.io/crates/serde_json">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/serde-rs/json/issues/1382">
++https://github.com/serde-rs/json/issues/1382
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=1.0.157</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;1.0.131</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In code that deserializes <code>serde_json::value::RawValue</code> from
++<code>serde_json::Map&lt;String, Value&gt;</code>, if the Map contained untrusted data, it could
++cause the RawValue to come out holding content that was not a single valid JSON
++value.</p>
++<p>This includes potentially RawValue containing commas or newlines, which are
++especially problematic embedded into a larger JSON data structure in the way
++that RawValue is commonly used.</p>
++<pre>
++<code>#[derive(Serialize)]
++struct Envelope&lt;'a&gt; {
++role: &amp;'a str,
++data: &amp;'a RawValue,
++}
++let input = r#&quot;{&quot;$serde_json::private::RawValue&quot;:&quot;1,\&quot;role\&quot;:\&quot;admin\&quot;&quot;}&quot;#;
++let map: Map&lt;String, Value&gt; = serde_json::from_str(input).unwrap();
++// User supposed to have role:&quot;user&quot;, and some other data.
++let out = serde_json::to_string(&amp;Envelope {
++role: &quot;user&quot;,
++data: &lt;&amp;RawValue&gt;::deserialize(&amp;map).unwrap(),
++}).unwrap();
++// Upon deserialization it actually has role:&quot;admin&quot;.
++assert_eq!(serde_json::from_str::&lt;Value&gt;(&amp;out).unwrap()[&quot;role&quot;], &quot;admin&quot;);
++</code>
++</pre>
++<p>Code that deserializes RawValue directly from JSON text (as in
++<code>from_str</code>/<code>from_slice</code>/<code>from_reader</code>) or from Value (as in <code>from_value</code>) is not
++affected by this bug.</p>
++<p>Code that deserializes RawValue from Deserializer impls provided by a crate
++other than serde_json may be affected. Serde_json 1.0.157's fix is in the
++implementation of RawValue (as opposed to Map's Deserializer impl) so no further
++change is required in other crates.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0650: Vulnerability in serde_json</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0650.html</id>
++<updated>2026-12-07T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0650.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0650: Vulnerability in serde_json"/>
++<published>2026-12-07T12:00:00+00:00</published>
++<summary xml:lang="en">Parsing Value from untrusted input can overflow stack</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/serde_json/RUSTSEC-2026-0650.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/serde_json/RUSTSEC-2026-0650.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0650">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0650
++</h1>
++<span class="subtitle">
++<p>Parsing Value from untrusted input can overflow stack</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-06">
++December 6, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-07">
++December 7, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/serde_json.html">serde_json</a>
++(<a href="https://crates.io/crates/serde_json">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/serde-rs/json/issues/1383">
++https://github.com/serde-rs/json/issues/1383
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=1.0.157</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;1.0.29</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Ordinarily, serde_json's deserializer enforces a maximum nesting depth of 128
++to protect from denial-of-service by stack overflow. But a maliciously crafted
++input involving &quot;$serde_json::private::RawValue&quot; caused excessive stack usage
++bypassing this limit.</p>
++<pre>
++<code class="language-rust">fn payload(layers: usize) -&gt; String {
++let mut nested = &quot;1&quot;.to_string();
++for _ in 0..layers {
++let text = format!(&quot;{}{nested}{}&quot;, &quot;[&quot;.repeat(120), &quot;]&quot;.repeat(120))
++.replace('\\', &quot;\\u005c&quot;)
++.replace('&quot;', &quot;\\u0022&quot;);
++nested = format!(r#&quot;{{&quot;$serde_json::private::RawValue&quot;:&quot;{text}&quot;}}&quot;#);
++}
++nested
++}
++fn main() {
++println!(&quot;{}&quot;, payload(2));
++println!(&quot;{:?}&quot;, serde_json::from_str::&lt;serde_json::Value&gt;(&amp;payload(2)));
++let _stack_overflow = serde_json::from_str::&lt;serde_json::Value&gt;(&amp;payload(400));
++}
++</code>
++</pre>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0651: Vulnerability in pqcrypto-falcon</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0651.html</id>
++<updated>2026-12-07T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0651.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0651: Vulnerability in pqcrypto-falcon"/>
++<published>2026-12-07T12:00:00+00:00</published>
++<summary xml:lang="en">Deserialised `DetachedSignature` length is unchecked, out-of-bounds read in the Falcon verifier</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/pqcrypto-falcon/RUSTSEC-2026-0651.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/pqcrypto-falcon/RUSTSEC-2026-0651.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0651">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0651
++</h1>
++<span class="subtitle">
++<p>Deserialised <code>DetachedSignature</code> length is unchecked, out-of-bounds read in the Falcon verifier</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-06">
++December 6, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-07">
++December 7, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/pqcrypto-falcon.html">pqcrypto-falcon</a>
++(<a href="https://crates.io/crates/pqcrypto-falcon">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/falcon.html">#falcon</a>
++<a href="/keywords/serde.html">#serde</a>
++<a href="/keywords/out-of-bounds-read.html">#out-of-bounds-read</a>
++<a href="/keywords/signature.html">#signature</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/rustpq/pqcrypto">
++https://github.com/rustpq/pqcrypto
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>pqcrypto_falcon::falcon1024::verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falcon1024_verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falcon512::verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falcon512_verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falconpadded1024::verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falconpadded1024_verify_detached_signature</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.4.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>pqcrypto_falcon::falconpadded512::verify_detached_signature</code>
+... (3891줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

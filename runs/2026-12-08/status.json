@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-08",
+  "finished_at": "2026-12-08T05:48:46+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 4,
+    "noise": 5,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 4
+  },
+  "cve": {
+    "status": "ok",
+    "new": 793,
+    "hits": 3
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 1
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 4,
+    "new_kev": [],
+    "cve_hits": 3,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "레이더 기준 통과 CVE: CVE-2026-143754, CVE-2026-143522, CVE-2026-143551"
+    ],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}

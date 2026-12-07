@@ -74,8 +74,8 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Online exam, become Symfony certified today
-Peruse our complete Symfony & PHP solutions catalog for your web development needs.
+Symfony Code Performance Profiling
+Become certified from home
 Put the code quality back at the heart of your project
 CLOSE
 Search Symfony Docs

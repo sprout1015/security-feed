@@ -1,0 +1,2904 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-06T18:36:27.630Z",
+  "until_utc": "2026-12-07T20:38:46.486Z",
+  "new_cves": 793,
+  "fetch_errors": 0,
+  "watch_matched": 350,
+  "below_threshold": 347,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [
+    {
+      "cve": "CVE-2026-143754",
+      "published": "2026-12-07T01:39:17.169Z",
+      "assigner": "Linux",
+      "affected": [
+        "Linux / Linux",
+        "Linux / Linux"
+      ],
+      "affected_versions": [
+        "Linux/Linux: 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <a99f2a510387c5b761330eba33bab0d415d02d0b, 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <be7676f0afe95da317af229f83ad3de5ba6d679f, 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <8d3e24a0dda4e3469eed7db4c31deae0276eedba, 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <0cc52e5ddb0ef728526fb474946cca65e37611f9, 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <c13f71581a0b6125a53598a2b103d3ba22938487, 12bb508bfe5a564c36864b12253db23cac83bfa1 ~ <ebe31472ad0a08e19a31a6647b99c6b51f90026c",
+        "Linux/Linux: 5.13"
+      ],
+      "watch": [
+        "Linux kernel"
+      ],
+      "watch_group": [
+        "baseline"
+      ],
+      "cvss": {
+        "score": 9.8,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "net: bcm4908_enet: order the TX ring index accesses",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bcm4908_enet: order the TX ring index accesses\n\nSince the TX interrupt was added, poll_tx() runs in its own NAPI and\ndoes not take the TX queue lock, so it and start_xmit() share the TX\nring with only the two indexes between them. Nothing orders the\naccesses around those indexes:\n\n- poll_tx() reads write_idx, then the descriptor and the slot. On arm64\n  the later loads may be satisfied first, so poll_tx() may see the new\n ",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143754",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143754.json",
+      "epss": {
+        "epss": 0.00363,
+        "percentile": 0.32128
+      },
+      "reasons": [
+        "CVSS 9.8"
+      ]
+    },
+    {
+      "cve": "CVE-2026-143522",
+      "published": "2026-12-07T01:27:35.075Z",
+      "assigner": "Linux",
+      "affected": [
+        "Linux / Linux",
+        "Linux / Linux"
+      ],
+      "affected_versions": [
+        "Linux/Linux: 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <de0c4883934faafed8f6e3bcf70dcc3b25d0b736, 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <24c33bbd11c6f0a6d10a445d91d8e38051224610, 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <b9a3f7f7e5968c790fa6f18879d1bdedc0f74592, 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <ba32c1eb980074198d4eb217611729b4cda47745, 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <28393c7f1c07d4877312572234b2b9f7a82c7fe7, 1a37e412a0225fcba5587f24c0dfc7636efc8b69 ~ <b10c986f1769287270de248548476f6dc2275d59",
+        "Linux/Linux: 3.11"
+      ],
+      "watch": [
+        "Linux kernel"
+      ],
+      "watch_group": [
+        "baseline"
+      ],
+      "cvss": {
+        "score": 9.8,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "net: prevent receive header offset overflow during decapsulation",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: prevent receive header offset overflow during decapsulation\n\nRepeated decapsulation can leave skb->data far from skb->head while\nthe remaining packet data is still valid. Since the skb header positions\nare 16-bit offsets, a later header update can truncate and make header\naccess use unrelated bytes and eventually crash.\n\nLimit receive headroom to 32 KiB. This is well beyond the headroom of\nnormal packets while allowing the",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143522",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143522.json",
+      "epss": {
+        "epss": 0.00408,
+        "percentile": 0.37166
+      },
+      "reasons": [
+        "CVSS 9.8"
+      ]
+    },
+    {
+      "cve": "CVE-2026-143551",
+      "published": "2026-12-07T01:28:05.384Z",
+      "assigner": "Linux",
+      "affected": [
+        "Linux / Linux",
+        "Linux / Linux"
+      ],
+      "affected_versions": [
+        "Linux/Linux: b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <543dcbf914a681abd984f5bf8aea9f087f8bcc4e, b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <61b96700ecbbcd44cd7036c759df7cd12e684d86, b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <71dd4f0bc1732c9b58379b9b5827e10bc7c6859a, b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <cec10eab37a9a76c125a18821f4deae0d12c22c5, b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <eafafeb2f9cf99f044729ea5747771fd614a1ef8, b99f8e4d7bcd3bfbb3cd965918523299370d0cb2 ~ <013eb66a8ef25ef531bf41d79815948ab4938571",
+        "Linux/Linux: 4.7"
+      ],
+      "watch": [
+        "Linux kernel"
+      ],
+      "watch_group": [
+        "baseline"
+      ],
+      "cvss": {
+        "score": 9.4,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "kev": false,
+      "title": "RDMA/srpt: widen the indirect RDMA context counters",
+      "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/srpt: widen the indirect RDMA context counters\n\nsrpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values\nstored in them is bounded by 255.\n\nn_rw_ctx counts the INDIRECT descriptors a command carries, and the count\nguard in srpt_get_desc_tbl() admits data_out_desc_cnt plus\ndata_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to\nzero, and srpt_release_cmd() frees the contexts only when it is non-",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143551",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143551.json",
+      "epss": {
+        "epss": 0.00362,
+        "percentile": 0.32089
+      },
+      "reasons": [
+        "CVSS 9.4"
+      ]
+    }
+  ],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-143781",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: mgmt: Fix read_index_list() buffer overflow"
+    },
+    {
+      "cve": "CVE-2026-143782",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "kho: do not expose incoming sub-blob contents in debugfs"
+    },
+    {
+      "cve": "CVE-2026-143783",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS"
+    },
+    {
+      "cve": "CVE-2026-143784",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: L2CAP: return LE credits from recvmsg under the conn lock"
+    },
+    {
+      "cve": "CVE-2026-143785",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: ch: Remove the minor from ch_index_idr after device_destroy()"
+    },
+    {
+      "cve": "CVE-2026-143786",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.8,
+      "title": "scsi: lpfc: Fix race conditions in ELS retry handling"
+    },
+    {
+      "cve": "CVE-2026-143787",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "wifi: ath9k: make sure we stop the wmi tasklet on init fail"
+    },
+    {
+      "cve": "CVE-2026-143788",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/msm: Fix a lock leak in msm_ioctl_gem_info_set_metadata()"
+    },
+    {
+      "cve": "CVE-2026-145896",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/msm/gem: Clear nr_ops in lookup_ops() failure path"
+    },
+    {
+      "cve": "CVE-2026-145897",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/msm/gem: Decrement loop idx if handle lookup fails"
+    },
+    {
+      "cve": "CVE-2026-145898",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/msm/gem: Disallow nr_bos for VM_BIND contexts"
+    },
+    {
+      "cve": "CVE-2026-145899",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/msm/gem: Fix VM_BIND range check"
+    },
+    {
+      "cve": "CVE-2026-145900",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "reset: Fix circular locking dependency in reset_controller_unregister()"
+    },
+    {
+      "cve": "CVE-2026-145901",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "reset: Fix reset_control leak when put after controller unregister"
+    },
+    {
+      "cve": "CVE-2026-145902",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "irqchip/gic-v4: Unwind what its_alloc_vcpu_irqs() allocated on failure"
+    },
+    {
+      "cve": "CVE-2026-145903",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "irqchip/gic-v4: Clear the domain and fwnode pointers after freeing them"
+    },
+    {
+      "cve": "CVE-2026-145904",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "memory: tegra: Shut down Tegra210 EMC timers before teardown"
+    },
+    {
+      "cve": "CVE-2026-145905",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "firmware: arm_scmi: Unregister notifier on enable failure"
+    },
+    {
+      "cve": "CVE-2026-145906",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "firmware: arm_scmi: imx: Validate MISC control response size"
+    },
+    {
+      "cve": "CVE-2026-145907",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.1,
+      "title": "firmware: arm_scmi: imx: Track copied syslog words"
+    },
+    {
+      "cve": "CVE-2026-145908",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "w1: w1_therm: lock the list of slaves for the bulk read"
+    },
+    {
+      "cve": "CVE-2026-145909",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: don't replay handle reopens inside SMB2_open()"
+    },
+    {
+      "cve": "CVE-2026-145910",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ext4: don't track metadata buffers on an inode during fast commit replay"
+    },
+    {
+      "cve": "CVE-2026-145911",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpio: mvebu: fix sleeping-while-atomic in mvebu_gpio_level_irq_mask()"
+    },
+    {
+      "cve": "CVE-2026-145912",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ksmbd: skip metadata-only opens in sharing checks"
+    },
+    {
+      "cve": "CVE-2026-145913",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "pNFS: avoid repeatedly cancelling I/O for the same lseg"
+    },
+    {
+      "cve": "CVE-2026-145914",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "kprobes: Switch ftrace ops when adding probe with post_handler"
+    },
+    {
+      "cve": "CVE-2026-145915",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "sched_ext: make DSQ iterator stay drained after NULL"
+    },
+    {
+      "cve": "CVE-2026-145916",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "rust_binder: push BR_TRANSACTION_COMPLETE before BR_FAILED_REPLY"
+    },
+    {
+      "cve": "CVE-2026-145917",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ksmbd: refuse to read a handle that is not open for reading"
+    },
+    {
+      "cve": "CVE-2026-145918",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.8,
+      "title": "ksmbd: pin parent dentries in SMB2 CREATE ACL path"
+    },
+    {
+      "cve": "CVE-2026-145919",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: L2CAP: Only accept LE responses to outstanding requests"
+    },
+    {
+      "cve": "CVE-2026-145920",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gve: Block invalid ring sizes when device options are 0"
+    },
+    {
+      "cve": "CVE-2026-145921",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gve: Fix race between stats query and queue reconfig"
+    },
+    {
+      "cve": "CVE-2026-145922",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/page_alloc: retry allocations that raced with a zonelist rebuild"
+    },
+    {
+      "cve": "CVE-2026-143610",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: radeonfb: reject a zero pixclock in radeonfb_check_var()"
+    },
+    {
+      "cve": "CVE-2026-143611",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fscrypt: Initialize ->ci_master_key before publication"
+    },
+    {
+      "cve": "CVE-2026-143612",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fgraph: Allocate shadow stacks inline with GFP_NOWAIT"
+    },
+    {
+      "cve": "CVE-2026-143613",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dma: swiotlb: Serialize restricted DMA pool initialization"
+    },
+    {
+      "cve": "CVE-2026-143614",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE"
+    },
+    {
+      "cve": "CVE-2026-143615",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dma: swiotlb: Properly tear down the default pool on exit"
+    },
+    {
+      "cve": "CVE-2026-143616",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dma-pool: release CMA pages on atomic_pool_expand() error path"
+    },
+    {
+      "cve": "CVE-2026-143617",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dma-coherent: serialize reserved memory pool initialization"
+    },
+    {
+      "cve": "CVE-2026-143618",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "cpufreq: Skip inactive policies in cpufreq_driver_target()"
+    },
+    {
+      "cve": "CVE-2026-143619",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Restrict uprobe ctx writes to the registers ptrace can set"
+    },
+    {
+      "cve": "CVE-2026-143620",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_qca: clear qca_memdump when discarding dump packets"
+    },
+    {
+      "cve": "CVE-2026-143621",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "block: Keep RPM_ACTIVE in blk_pre_runtime_resume() when already active"
+    },
+    {
+      "cve": "CVE-2026-143622",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "blk-iocost: Fix overflow in donation weight calculation"
+    },
+    {
+      "cve": "CVE-2026-143623",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ASoC: qcom: q6dsp-lpass-clocks: Set driver data before registering clocks"
+    },
+    {
+      "cve": "CVE-2026-143624",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ASoC: qcom: q6asm-dai: reject compress rings larger than the DMA buffer"
+    },
+    {
+      "cve": "CVE-2026-143625",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ASoC: qcom: q6apm-dai: reject compress rings larger than the DMA buffer"
+    },
+    {
+      "cve": "CVE-2026-143626",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ASoC: amd: acp: fix PDM ring buffer address on ACP7.x resume"
+    },
+    {
+      "cve": "CVE-2026-143627",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "arm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list"
+    },
+    {
+      "cve": "CVE-2026-143628",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "arm64: cpufeature: Remove Neoverse-V3/AE from the BBML3 allow list"
+    },
+    {
+      "cve": "CVE-2026-143629",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: pcm: oss: Restore params flag after failed reconfiguration"
+    },
+    {
+      "cve": "CVE-2026-143630",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl"
+    },
+    {
+      "cve": "CVE-2026-143631",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: validate the framebuffer selected for cursor updates"
+    },
+    {
+      "cve": "CVE-2026-143632",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/vmwgfx: validate command body sizes before parsing"
+    },
+    {
+      "cve": "CVE-2026-143633",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/vmwgfx: validate backup buffer size in command buffer processing"
+    },
+    {
+      "cve": "CVE-2026-143634",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: return an error when a shared GB surface has no backup buffer"
+    },
+    {
+      "cve": "CVE-2026-143635",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: log MOB limits outside the manager spinlock"
+    },
+    {
+      "cve": "CVE-2026-143636",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.1,
+      "title": "drm/vmwgfx: keep cursor mappings and pins with each plane state"
+    },
+    {
+      "cve": "CVE-2026-143637",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: fix NULL pointer dereference in vmw_validation_bo_fence()"
+    },
+    {
+      "cve": "CVE-2026-143638",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vmwgfx: Erase the detached resource entry on resource release"
+    },
+    {
+      "cve": "CVE-2026-143639",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "drm/vmwgfx: do not hand the embedded sg_table to the PRIME core"
+    },
+    {
+      "cve": "CVE-2026-143640",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vc4: Look up the async page flip fence before committing the flip"
+    },
+    {
+      "cve": "CVE-2026-143641",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vc4: Complete async page flips from an ordered workqueue"
+    },
+    {
+      "cve": "CVE-2026-143642",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vc4: Fix off-by-one in the shader record BO handle check"
+    },
+    {
+      "cve": "CVE-2026-143643",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vc4: Drop BO usecnt before releasing the old FB"
+    },
+    {
+      "cve": "CVE-2026-143644",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vc4: Check for a validated shader before reading its thread mode"
+    },
+    {
+      "cve": "CVE-2026-143645",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions"
+    },
+    {
+      "cve": "CVE-2026-143646",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "drm/amdkfd: keep the DMA addresses of a range intact if splitting fails"
+    },
+    {
+      "cve": "CVE-2026-143647",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdkfd: Don't reuse a VRAM page that is still referenced"
+    },
+    {
+      "cve": "CVE-2026-143648",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amdkfd: don't check the HMM range when getting its pages failed"
+    },
+    {
+      "cve": "CVE-2026-143649",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amdkfd: Acquire cwsr buffer during CRIU resume"
+    },
+    {
+      "cve": "CVE-2026-143650",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdkfd: Acquire buffers in CRIU queue restore (again)"
+    },
+    {
+      "cve": "CVE-2026-143651",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdgpu: wait for tlb flush before freeing BO"
+    },
+    {
+      "cve": "CVE-2026-143652",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amdgpu: unwind module init on failure"
+    },
+    {
+      "cve": "CVE-2026-143653",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amdgpu: release the IMU firmware with the other GFX microcode"
+    },
+    {
+      "cve": "CVE-2026-143654",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdgpu: Fix VCE buffer size check for DPB and input surface"
+    },
+    {
+      "cve": "CVE-2026-143655",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/amdgpu: fix TLB invalidation fence handling v4"
+    },
+    {
+      "cve": "CVE-2026-143656",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/amd/display: Take every stream out of self-refresh before a modeset"
+    },
+    {
+      "cve": "CVE-2026-143657",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/xe: Don't abort the shrinker walk on -EBUSY"
+    },
+    {
+      "cve": "CVE-2026-143658",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/xe/dma-buf: Validate BOs on export to charge the exporter"
+    },
+    {
+      "cve": "CVE-2026-143659",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/vblank: timer: Do not block within critical section"
+    },
+    {
+      "cve": "CVE-2026-143660",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/syncobj: Limit the number of handles and use kvmalloc for user-sized arrays"
+    },
+    {
+      "cve": "CVE-2026-143661",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "drm/sched: Ensure stopped entity cannot be re-added to the run-queue"
+    },
+    {
+      "cve": "CVE-2026-143662",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/radeon: only unregister the ATPX handler if we registered it"
+    },
+    {
+      "cve": "CVE-2026-143663",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "drm/radeon: Bound GPIO I2C table entry count from VBIOS"
+    },
+    {
+      "cve": "CVE-2026-143664",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "sched/core: Rank DL server picks as deadline in the core-wide pick"
+    },
+    {
+      "cve": "CVE-2026-143665",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "block: fix BLKSECDISCARD zero-length range causing page cache invalidation"
+    },
+    {
+      "cve": "CVE-2026-143666",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iommu/vsi: Don't leak a runtime PM reference in the TLB flush"
+    },
+    {
+      "cve": "CVE-2026-143667",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iommu/vsi: keep the runtime PM callbacks without PM_SLEEP"
+    },
+    {
+      "cve": "CVE-2026-143668",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf, sockmap: Clear the redirect target after the stream parser runs"
+    },
+    {
+      "cve": "CVE-2026-143669",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "bpf: Reject kernel threads in bpf_task_work_schedule()"
+    },
+    {
+      "cve": "CVE-2026-143670",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Emit nospec after calls and atomics that write to the stack"
+    },
+    {
+      "cve": "CVE-2026-143671",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Treat NOT_INIT as a pointer in __is_pointer_value()"
+    },
+    {
+      "cve": "CVE-2026-143672",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "sched/topology: Don't claim sched_domain_shared twice on the same domain"
+    },
+    {
+      "cve": "CVE-2026-143673",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "perf: Fix sigtrap for software events"
+    },
+    {
+      "cve": "CVE-2026-143674",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "perf: Prevent duplicate sigtrap task work enqueue"
+    },
+    {
+      "cve": "CVE-2026-143675",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tg3: Fix heap overflow in unbuffered NVRAM write path"
+    },
+    {
+      "cve": "CVE-2026-143676",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY append"
+    },
+    {
+      "cve": "CVE-2026-143677",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Check the type of R0 at the exit of a struct_ops program"
+    },
+    {
+      "cve": "CVE-2026-143678",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf, sockmap: Hold the psock of the work in sk_psock_backlog()"
+    },
+    {
+      "cve": "CVE-2026-143679",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf, sockmap: Keep the parser and sk_data_ready in sync"
+    },
+    {
+      "cve": "CVE-2026-143680",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Keep the MAC header in bpf_skb_change_tail()"
+    },
+    {
+      "cve": "CVE-2026-143681",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()"
+    },
+    {
+      "cve": "CVE-2026-143682",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Clear family and port of a short address for cgroup sockaddr hooks"
+    },
+    {
+      "cve": "CVE-2026-143683",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Fix slices behind the end of an XDP packet"
+    },
+    {
+      "cve": "CVE-2026-143684",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Fail loads from a network header that was not set"
+    },
+    {
+      "cve": "CVE-2026-143685",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Clear the data that bpf_msg_push_data() adds"
+    },
+    {
+      "cve": "CVE-2026-143686",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf, arm64: Restore the shadow call stack pointer after an exception"
+    },
+    {
+      "cve": "CVE-2026-143687",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Require CAP_PERFMON for the dump of all storages of sockets"
+    },
+    {
+      "cve": "CVE-2026-143688",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Require CAP_PERFMON to pass values of insn_array as memory"
+    },
+    {
+      "cve": "CVE-2026-143689",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Require CAP_PERFMON to read pinned maps with special fields"
+    },
+    {
+      "cve": "CVE-2026-143690",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Zero bpf_list_head in copies of map values"
+    },
+    {
+      "cve": "CVE-2026-143691",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Require CAP_PERFMON for dumps of xlated insns"
+    },
+    {
+      "cve": "CVE-2026-143692",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Limit reads of variables of the kernel"
+    },
+    {
+      "cve": "CVE-2026-143693",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Give syscall programs without CAP_PERFMON the base helpers only"
+    },
+    {
+      "cve": "CVE-2026-143694",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Fix reads past an enum in prints of BTF data"
+    },
+    {
+      "cve": "CVE-2026-143695",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Refuse mmap() of a part of an arena"
+    },
+    {
+      "cve": "CVE-2026-143696",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Refuse metadata maps of signed programs that can be mapped writable"
+    },
+    {
+      "cve": "CVE-2026-143697",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Check the attach type when a cgroup link gets another program"
+    },
+    {
+      "cve": "CVE-2026-143698",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Fix NULL dereference in XDP redirect from async callbacks"
+    },
+    {
+      "cve": "CVE-2026-143699",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Do not trust the neighbour of tp_btf/neigh_create"
+    },
+    {
+      "cve": "CVE-2026-143700",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Check that a program and a struct_ops map are for the same struct"
+    },
+    {
+      "cve": "CVE-2026-143701",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Reserve cookie and ip in the trampoline for tail calls"
+    },
+    {
+      "cve": "CVE-2026-143702",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Compare what a hook tells next to its prototype at tail calls"
+    },
+    {
+      "cve": "CVE-2026-143703",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Check that an extension fits the hook of its target"
+    },
+    {
+      "cve": "CVE-2026-143704",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Do not allow bpf_d_path() by an id of another BTF"
+    },
+    {
+      "cve": "CVE-2026-143705",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tcp: Don't clear saddr before ->put_port()."
+    },
+    {
+      "cve": "CVE-2026-143706",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipv6: mcast: do not pass uninitialized bytes to dev_mc_add()"
+    },
+    {
+      "cve": "CVE-2026-143707",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: dsa: felix: fix NULL pointer dereference in felix_port_enable()"
+    },
+    {
+      "cve": "CVE-2026-143708",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipv6: Honor suppress_prefixlength in fib6_lookup()"
+    },
+    {
+      "cve": "CVE-2026-143709",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: Save irq flags on the stack when freeing a list head or rb root"
+    },
+    {
+      "cve": "CVE-2026-143710",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "bpf: net_sched: Defer bpf_kfree_skb() to irq_work with irqs off"
+    },
+    {
+      "cve": "CVE-2026-143711",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tun: bound the NAPI receive queue"
+    },
+    {
+      "cve": "CVE-2026-143712",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: systemport: restart DIM from the default profile on start"
+    },
+    {
+      "cve": "CVE-2026-143713",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: bcmasp: avoid refcount drain on probe"
+    },
+    {
+      "cve": "CVE-2026-143714",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: dsa: b53: fix mirror port encoding on BCM5325 and BCM5365"
+    },
+    {
+      "cve": "CVE-2026-143715",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: dsa: b53: clear stale state when creating an ARL entry"
+    },
+    {
+      "cve": "CVE-2026-143716",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "x86/efi: Disregard the INITRD and MEMATTR config tables after kexec"
+    },
+    {
+      "cve": "CVE-2026-143717",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: sock_reuseport: Check program type on the migration path"
+    },
+    {
+      "cve": "CVE-2026-143718",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "bpf: Let the bpf_fastcall boundary cover the longest pattern"
+    },
+    {
+      "cve": "CVE-2026-143719",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: abort transaction on failure to update inode after hole punching"
+    },
+    {
+      "cve": "CVE-2026-143720",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: fix double release of space when cloning compressed inline extent"
+    },
+    {
+      "cve": "CVE-2026-143721",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: zstd: fix UAF due to race between putting workspace and reclaim"
+    },
+    {
+      "cve": "CVE-2026-143722",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: fix race between concurrent sync direct IO writes"
+    },
+    {
+      "cve": "CVE-2026-143723",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: remove devid kobject when deleting a missing device"
+    },
+    {
+      "cve": "CVE-2026-143724",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ASoC: fsl_asrc_m2m: allow only one task at a time per stream"
+    },
+    {
+      "cve": "CVE-2026-143725",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ASoC: fsl_easrc: fix context ownership on repeated hw_params"
+    },
+    {
+      "cve": "CVE-2026-143726",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params"
+    },
+    {
+      "cve": "CVE-2026-143727",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ASoC: fsl_asrc_m2m: fix out-of-bounds write when draining the output FIFO"
+    },
+    {
+      "cve": "CVE-2026-143728",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: fix a race between reflink and compressed writes"
+    },
+    {
+      "cve": "CVE-2026-143729",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: wait for a grace period before freeing a new device"
+    },
+    {
+      "cve": "CVE-2026-143730",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "btrfs: send: fix invalid access to inline extents in clone_range()"
+    },
+    {
+      "cve": "CVE-2026-143731",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tun: flush uc and mc addresses in TUNSETLINK"
+    },
+    {
+      "cve": "CVE-2026-143732",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Only allow the kernel to create cert_store_key keys"
+    },
+    {
+      "cve": "CVE-2026-143733",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Allocate keyring with link restriction"
+    },
+    {
+      "cve": "CVE-2026-143734",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tun: complete the zerocopy buffer of packets consumed by XDP"
+    },
+    {
+      "cve": "CVE-2026-143735",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ttm/pool: Don't leak LRU list on shutdown"
+    },
+    {
+      "cve": "CVE-2026-143736",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: do not run out of frags in alloc_skb_with_frags()"
+    },
+    {
+      "cve": "CVE-2026-143737",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: qrtr: ns: keep notifying local servers after a failed send"
+    },
+    {
+      "cve": "CVE-2026-143738",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: ufs-mediatek: Use devm_regulator_get() for the va09 regulator"
+    },
+    {
+      "cve": "CVE-2026-143739",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "eth: fbnic: skip freed Tx rings in fbnic_get_ts_stats()"
+    },
+    {
+      "cve": "CVE-2026-143740",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "eth: fbnic: wait on the correct queues in fbnic_queue_stop()"
+    },
+    {
+      "cve": "CVE-2026-143741",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "net/mlx5: DR, Fix out-of-bounds write when sync to HW fails"
+    },
+    {
+      "cve": "CVE-2026-143742",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net/mlx5: HWS, Handle NULL in vport destination action creation"
+    },
+    {
+      "cve": "CVE-2026-143743",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: clear skb->mac_len in skb_unset_mac_header()"
+    },
+    {
+      "cve": "CVE-2026-143744",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "net/mlx5e: Release FIB event work flows before dropping RTNL"
+    },
+    {
+      "cve": "CVE-2026-143745",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "af_packet: avoid waiting for TPACKET_V3 copies at retirement"
+    },
+    {
+      "cve": "CVE-2026-143746",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: pcm: Fix potential ABBA deadlock at snd_pcm_action_nonatomic()"
+    },
+    {
+      "cve": "CVE-2026-143747",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "HID: sensor: custom: Serialize misc device reads"
+    },
+    {
+      "cve": "CVE-2026-143748",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "HID: sensor: custom: Fix state lifetime during removal"
+    },
+    {
+      "cve": "CVE-2026-143749",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "usb: gadget: f_hid: fix get_req leak when usb_gstrings_attach() fails"
+    },
+    {
+      "cve": "CVE-2026-143750",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "usb: gadget: f_hid: fix report_list entries leak"
+    },
+    {
+      "cve": "CVE-2026-143751",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "dmaengine: rcar-dmac: Add missing dma_descriptor_unmap()"
+    },
+    {
+      "cve": "CVE-2026-143752",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tcp: initialize ir_rmt_addr and ir_loc_addr in cookie_v6_check()"
+    },
+    {
+      "cve": "CVE-2026-143753",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state"
+    },
+    {
+      "cve": "CVE-2026-143755",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.1,
+      "title": "net: bcm4908_enet: publish the buffer address before OWN"
+    },
+    {
+      "cve": "CVE-2026-143756",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: bcm4908_enet: release the TX ring on stop"
+    },
+    {
+      "cve": "CVE-2026-143757",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "net: bcm4908_enet: fix the TX ring wrap"
+    },
+    {
+      "cve": "CVE-2026-143758",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "cxgb4: allocate the full ethtool filter location array"
+    },
+    {
+      "cve": "CVE-2026-143759",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xsk: reject TX checksum requests that overflow skb->csum_start"
+    },
+    {
+      "cve": "CVE-2026-143760",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "HID: sensor-hub: Synchronize callback removal with raw events"
+    },
+    {
+      "cve": "CVE-2026-143761",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "HID: magicmouse: disable the multitouch work on removal"
+    },
+    {
+      "cve": "CVE-2026-143762",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "HID: corsair: use disable_work_sync() to tear down the LED workers"
+    },
+    {
+      "cve": "CVE-2026-143763",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_sync: Fix remaining advertising instance UAFs"
+    },
+    {
+      "cve": "CVE-2026-143764",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: MSFT: Free the response of the monitor commands"
+    },
+    {
+      "cve": "CVE-2026-143765",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_core: Hold hdev->lock when removing advertisement monitors"
+    },
+    {
+      "cve": "CVE-2026-143766",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags"
+    },
+    {
+      "cve": "CVE-2026-143767",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: MSFT: Protect the event prefix with hdev->lock"
+    },
+    {
+      "cve": "CVE-2026-143768",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: MGMT: Fix use-after-free in mgmt_powering_down()"
+    },
+    {
+      "cve": "CVE-2026-143769",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: mgmt: Fix mesh transmission locking and lifetime"
+    },
+    {
+      "cve": "CVE-2026-143770",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: L2CAP: Don't use uninitialized EFS in l2cap_parse_conf_rsp()"
+    },
+    {
+      "cve": "CVE-2026-143771",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: mgmt: Reject zero multi advertising rotation duration"
+    },
+    {
+      "cve": "CVE-2026-143772",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Do not search the process keyrings for the cert_store keyring"
+    },
+    {
+      "cve": "CVE-2026-143773",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Fix error handling of get_user_session_keyring()"
+    },
+    {
+      "cve": "CVE-2026-143774",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Fix potential use-after-free caused by find_cs_keyring()"
+    },
+    {
+      "cve": "CVE-2026-143775",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/cert_store: Fix potential use-after-free in invalidate_keyring_keys()"
+    },
+    {
+      "cve": "CVE-2026-143776",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: SMP: Don't create the BR/EDR channel while unregistered"
+    },
+    {
+      "cve": "CVE-2026-143777",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "Bluetooth: SMP: Serialize link key updates from smp_notify_keys()"
+    },
+    {
+      "cve": "CVE-2026-143778",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_sync: Hold hdev->lock in hci_schedule_adv_instance_sync()"
+    },
+    {
+      "cve": "CVE-2026-143779",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_sync: Lock the lookup in hci_disable_ext_adv_instance_sync()"
+    },
+    {
+      "cve": "CVE-2026-143780",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Bluetooth: hci_core: Take req_sync lock in hci_power_on()"
+    },
+    {
+      "cve": "CVE-2026-143469",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/shmem: don't drop a folio whose swap write failed"
+    },
+    {
+      "cve": "CVE-2026-143470",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipvs: avoid stack overflow from recursive connection expiration"
+    },
+    {
+      "cve": "CVE-2026-143471",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ipvs: fix problems during connection deletion"
+    },
+    {
+      "cve": "CVE-2026-143472",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam"
+    },
+    {
+      "cve": "CVE-2026-143473",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpiolib: free the label of lines released after their chip was removed"
+    },
+    {
+      "cve": "CVE-2026-143474",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpiolib: don't overwrite the entire flags field in gpiod_free_commit()"
+    },
+    {
+      "cve": "CVE-2026-143475",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "accel/rocket: Fix drm_mm UAF on close vs in-flight job"
+    },
+    {
+      "cve": "CVE-2026-143476",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "accel/rocket: put IOMMU domain on BO creation failure"
+    },
+    {
+      "cve": "CVE-2026-143477",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ext4: fix OOB memmove in ext4_xattr_set_entry"
+    },
+    {
+      "cve": "CVE-2026-143478",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "KEYS: Use kfree_sensitive() in keyctl_pkey_e_d_s()"
+    },
+    {
+      "cve": "CVE-2026-143479",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "KEYS: serialise key instantiation against keyctl_chown_key()"
+    },
+    {
+      "cve": "CVE-2026-143480",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "KEYS: Fix userspace buffer overflow in keyctl_pkey_e_d_s()"
+    },
+    {
+      "cve": "CVE-2026-143481",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "KEYS: Fix crash on big_key read"
+    },
+    {
+      "cve": "CVE-2026-143482",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: hda/tas2781-spi: Set tas_hda->dev in probe"
+    },
+    {
+      "cve": "CVE-2026-143483",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ALSA: timer: Protect the slave instance flags with the timer lock"
+    },
+    {
+      "cve": "CVE-2026-143484",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: usb-audio: Don't queue playback URBs after stop"
+    },
+    {
+      "cve": "CVE-2026-143485",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: oss: Fix deadlock at unregistering (again)"
+    },
+    {
+      "cve": "CVE-2026-143486",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: fireworks: Abort the transaction on a bus reset"
+    },
+    {
+      "cve": "CVE-2026-143487",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ALSA: firewire-lib: Abort the FCP transaction on a bus reset"
+    },
+    {
+      "cve": "CVE-2026-143488",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "usb: gadget: f_uac1_legacy: fix double close of the ALSA devices"
+    },
+    {
+      "cve": "CVE-2026-143489",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "i915/vma: use kfree_rcu to make sure vma are freed after a rcu grace period"
+    },
+    {
+      "cve": "CVE-2026-143490",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "vhost: reject used ring batches larger than the ring"
+    },
+    {
+      "cve": "CVE-2026-143491",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "vhost: Run TIF_NOTIFY_RESUME work in the vhost_task loop"
+    },
+    {
+      "cve": "CVE-2026-143492",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipv6: Flush exception route while replacing nexthop."
+    },
+    {
+      "cve": "CVE-2026-143493",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.1,
+      "title": "tracing: Take trace_access_lock() in tracing_buffers_ioctl()"
+    },
+    {
+      "cve": "CVE-2026-143494",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing: Ignore .function on the function trace event"
+    },
+    {
+      "cve": "CVE-2026-143495",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing: Free tracer resources on instance creation failure"
+    },
+    {
+      "cve": "CVE-2026-143496",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing: Drop the synthetic event ref when clearing hist triggers"
+    },
+    {
+      "cve": "CVE-2026-143497",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing/filters: Treat zero-length dynamic strings as empty"
+    },
+    {
+      "cve": "CVE-2026-143498",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing/filters: Check for missing operand after operator in parse_pred()"
+    },
+    {
+      "cve": "CVE-2026-143499",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "tracing/user_events: Don't free an event that a dynamic event still references"
+    },
+    {
+      "cve": "CVE-2026-143500",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "tracing/osnoise: Don't start a kthread in timerlat user-space mode"
+    },
+    {
+      "cve": "CVE-2026-143501",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: fix times assignments in cifs_posix_to_fattr()"
+    },
+    {
+      "cve": "CVE-2026-143502",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: fix busy dentry on unmount from persistent handle reopen"
+    },
+    {
+      "cve": "CVE-2026-143503",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: fix busy dentry and inode on unmount from late oplock break"
+    },
+    {
+      "cve": "CVE-2026-143504",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: fail SMB2 responses with a bad signature"
+    },
+    {
+      "cve": "CVE-2026-143505",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "smb: client: don't use read data that failed signature verification"
+    },
+    {
+      "cve": "CVE-2026-143506",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.8,
+      "title": "smb: client: do not let the server grow a write subrequest"
+    },
+    {
+      "cve": "CVE-2026-143507",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "scsi: target: iscsi: Check for existing sessions only after authentication"
+    },
+    {
+      "cve": "CVE-2026-143508",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: target: Fix NULL pointer dereference in target_dev_alua_lu_gp_store()"
+    },
+    {
+      "cve": "CVE-2026-143509",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: target: Fix NULL pointer dereference in core_alua_do_port_transition()"
+    },
+    {
+      "cve": "CVE-2026-143510",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "nvmet: zero the entire Get Log Page transfer buffer"
+    },
+    {
+      "cve": "CVE-2026-143511",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet: use overflow-safe range checks in the file backend"
+    },
+    {
+      "cve": "CVE-2026-143512",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet: roll back queue bindings on connection failure"
+    },
+    {
+      "cve": "CVE-2026-143513",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet: handle short reads and writes in the file backend"
+    },
+    {
+      "cve": "CVE-2026-143514",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet-tcp: only wait for in-capsule data for inline SGLs"
+    },
+    {
+      "cve": "CVE-2026-143515",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet-fcloop: free the LS request when delivery fails"
+    },
+    {
+      "cve": "CVE-2026-143516",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvmet-fc: reject duplicate queue IDs on Create Connection"
+    },
+    {
+      "cve": "CVE-2026-143517",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "nvme: stop asynchronous event work before ANA teardown"
+    },
+    {
+      "cve": "CVE-2026-143518",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "nvme-loop: release the target request when SG setup fails"
+    },
+    {
+      "cve": "CVE-2026-143519",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: usb: smsc75xx: reject frames without a full header and FCS"
+    },
+    {
+      "cve": "CVE-2026-143520",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path"
+    },
+    {
+      "cve": "CVE-2026-143521",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: stmmac: drop the rest of the frame when napi_build_skb() fails"
+    },
+    {
+      "cve": "CVE-2026-143523",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: openvswitch: use skb_set_transport_header_careful() in parse_ipv6hdr()"
+    },
+    {
+      "cve": "CVE-2026-143524",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: gianfar: clear the pending Rx skb when freeing the Rx ring"
+    },
+    {
+      "cve": "CVE-2026-143525",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: bridge: fix skb leak of reinjected link-local frames"
+    },
+    {
+      "cve": "CVE-2026-143526",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xfs: wait for direct I/O before swapping extents"
+    },
+    {
+      "cve": "CVE-2026-143527",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "xfs: break layouts before swapping extents"
+    },
+    {
+      "cve": "CVE-2026-143528",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "xarray: fix index jumping backwards in xas_find()"
+    },
+    {
+      "cve": "CVE-2026-143529",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "virtiofs: fix use-after-free of fs->tag on device removal"
+    },
+    {
+      "cve": "CVE-2026-143530",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "userfaultfd: clear uffd state in child PTEs if uffd is released during fork"
+    },
+    {
+      "cve": "CVE-2026-143531",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ublk: dispatch the next fetch after a batch failure"
+    },
+    {
+      "cve": "CVE-2026-143532",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "tcp: Fix the SO_REUSEPORT bind cache admitting a conflicting socket"
+    },
+    {
+      "cve": "CVE-2026-143533",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "selinux: check MAP_SHARED_VALIDATE mappings as shared"
+    },
+    {
+      "cve": "CVE-2026-143534",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "sctp: do not free a new asoc peeled off while sendmsg slept"
+    },
+    {
+      "cve": "CVE-2026-143535",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ocfs2: serialize inode journal access with shutdown"
+    },
+    {
+      "cve": "CVE-2026-143536",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end fails"
+    },
+    {
+      "cve": "CVE-2026-143537",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ocfs2: advance locking_state through the live cursor"
+    },
+    {
+      "cve": "CVE-2026-143538",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ocfs2/dlmfs: keep the superblock alive during lock work"
+    },
+    {
+      "cve": "CVE-2026-143539",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "parisc: Fix register corruption in 32-bit dynamic ftrace"
+    },
+    {
+      "cve": "CVE-2026-143540",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.2,
+      "title": "scsi: sd_zbc: Cap zone report count by buffer size"
+    },
+    {
+      "cve": "CVE-2026-143541",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: rdac: Keep the error status when controller lookup fails"
+    },
+    {
+      "cve": "CVE-2026-143542",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "scsi: mpi3mr: Validate reply frame size bounds"
+    },
+    {
+      "cve": "CVE-2026-143543",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/dcssblk: Initialize device semaphore before sysfs registration"
+    },
+    {
+      "cve": "CVE-2026-143544",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "s390/appldata: Fix error handling in appldata_generic_handler()"
+    },
+    {
+      "cve": "CVE-2026-143545",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "riscv: signal: protect regs->status RMW from concurrent preemption"
+    },
+    {
+      "cve": "CVE-2026-143546",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.3,
+      "title": "riscv: mm: reserve the DTB before scanning reserved memory"
+    },
+    {
+      "cve": "CVE-2026-143547",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "riscv: Fix SR_SUM leakage across context switches"
+    },
+    {
+      "cve": "CVE-2026-143548",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ring-buffer: Skip remote reader page swap when on tail"
+    },
+    {
+      "cve": "CVE-2026-143549",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "powerpc32/modules: Reserve a PLT entry for ftrace_regs_caller"
+    },
+    {
+      "cve": "CVE-2026-143550",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "powerpc/eeh: NUL-terminate force recovery input"
+    },
+    {
+      "cve": "CVE-2026-143552",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.5,
+      "title": "RDMA/srpt: reject zero-length buffer descriptors"
+    },
+    {
+      "cve": "CVE-2026-143553",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "RDMA/srpt: bound the indirect descriptor table to the IU"
+    },
+    {
+      "cve": "CVE-2026-143554",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "RDMA/siw: Fix use-after-free in siw_mem_id2obj()"
+    },
+    {
+      "cve": "CVE-2026-143555",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "RDMA/rtrs: Register client event handler after capability check"
+    },
+    {
+      "cve": "CVE-2026-143556",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm/mmu_gather: flush pending references early before the folio limit"
+    },
+    {
+      "cve": "CVE-2026-143557",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm/gup: limit pagecache folio refcount when grabbing references"
+    },
+    {
+      "cve": "CVE-2026-143558",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm: limit pagecache folio refcount when splicing into pipes"
+    },
+    {
+      "cve": "CVE-2026-143559",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm: limit pagecache folio refcount when mapping pages"
+    },
+    {
+      "cve": "CVE-2026-143560",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/vma: undo userfaultfd unmap preparation when unmapping fails"
+    },
+    {
+      "cve": "CVE-2026-143561",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm/userfaultfd: fix PTE table overruns in UFFDIO_MOVE"
+    },
+    {
+      "cve": "CVE-2026-143562",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/shmem: fix swapin livelock on a mismatched large swap cache folio"
+    },
+    {
+      "cve": "CVE-2026-143563",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/rmap: fix PTE table overruns during batched unmap"
+    },
+    {
+      "cve": "CVE-2026-143564",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/rmap: fix PTE table overruns during batched reference checks"
+    },
+    {
+      "cve": "CVE-2026-143565",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/memory-failure: fix folio refcount leak and min_order_for_split() locking"
+    },
+    {
+      "cve": "CVE-2026-143566",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/memfd: handle GUP pins more reliably when write-sealing"
+    },
+    {
+      "cve": "CVE-2026-143567",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE"
+    },
+    {
+      "cve": "CVE-2026-143568",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "mm/filemap: stop fault-around when the walk steps back"
+    },
+    {
+      "cve": "CVE-2026-143569",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm, swap: stop cluster list scans once swapoff clears SWP_WRITEOK"
+    },
+    {
+      "cve": "CVE-2026-143570",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "KVM: PPC: Book3S HV: XICS: Update irq_type for cleanup to work"
+    },
+    {
+      "cve": "CVE-2026-143571",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "KVM: PPC: Book3S HV: Take SRCU read lock around kvmppc_h_page_init() call"
+    },
+    {
+      "cve": "CVE-2026-143572",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 8.8,
+      "title": "KVM: PPC: Book3S HV: Ensure that calls to idr_alloc are synchronized"
+    },
+    {
+      "cve": "CVE-2026-143573",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "KVM: PPC: Book3S HV: Disable preemption around host-side HPT lock users"
+    },
+    {
+      "cve": "CVE-2026-143574",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipvs: wait grace period before reusing destinations"
+    },
+    {
+      "cve": "CVE-2026-143575",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.1,
+      "title": "ipvs: validate cport in received sync records"
+    },
+    {
+      "cve": "CVE-2026-143576",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipvs: skip cport 0 connections in ip_vs_conn_out_get()"
+    },
+    {
+      "cve": "CVE-2026-143577",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipvs: reject FTP control ports as data ports"
+    },
+    {
+      "cve": "CVE-2026-143578",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ipvs: ftp: skip conntrack templates in ip_vs_ftp_out"
+    },
+    {
+      "cve": "CVE-2026-143579",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ipv6: gro: limit the number of extension headers"
+    },
+    {
+      "cve": "CVE-2026-143580",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "net/tls: serialize context removal in tls_device_down()"
+    },
+    {
+      "cve": "CVE-2026-143581",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "maple_tree: fix rcu reader NULL dereference after the tree is emptied"
+    },
+    {
+      "cve": "CVE-2026-143582",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mac802154: llsec: reject secured frames with security level 0"
+    },
+    {
+      "cve": "CVE-2026-143583",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ip6mr: prevent info-leak in ip6mr_cache_report()"
+    },
+    {
+      "cve": "CVE-2026-143584",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.0,
+      "title": "iommufd: fix cleanup when adding memfd folio pins fails"
+    },
+    {
+      "cve": "CVE-2026-143585",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Input: goodix - reject a bak_ref length that cannot hold the checksum"
+    },
+    {
+      "cve": "CVE-2026-143586",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "Input: da7280 - do not advertise FF_GAIN"
+    },
+    {
+      "cve": "CVE-2026-143587",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "hwmon: (w83792d) Fix incorrect struct cast in show_temp1() and store_temp1()"
+    },
+    {
+      "cve": "CVE-2026-143588",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "hwmon: (w83791d) Fix incorrect struct cast in show_temp1() and store_temp1()"
+    },
+    {
+      "cve": "CVE-2026-143589",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iavf: fix QoS capabilities memory leak"
+    },
+    {
+      "cve": "CVE-2026-143590",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iavf: fix ASQ command buffer leak on init failure"
+    },
+    {
+      "cve": "CVE-2026-143591",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "iavf: add missing PTP adjustment callbacks"
+    },
+    {
+      "cve": "CVE-2026-143592",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ieee802154: require CAP_NET_ADMIN for SIOCSIFADDR"
+    },
+    {
+      "cve": "CVE-2026-143593",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gve: refuse XDP on queue formats without XDP support"
+    },
+    {
+      "cve": "CVE-2026-143594",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gve: fix RX page refcount overflow from INT_MAX pagecnt_bias"
+    },
+    {
+      "cve": "CVE-2026-143595",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpiolib: don't overwrite the entire flags field in gpiod_get_direction()"
+    },
+    {
+      "cve": "CVE-2026-143596",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpiolib: keep the line state workqueue alive until device release"
+    },
+    {
+      "cve": "CVE-2026-143597",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpio: virtio: compute the line names size in a size_t"
+    },
+    {
+      "cve": "CVE-2026-143598",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.7,
+      "title": "gpio: virtio: bound the line names block by its configured size"
+    },
+    {
+      "cve": "CVE-2026-143599",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpio: mlxbf2: Disable interrupts around the chip lock in direction ops"
+    },
+    {
+      "cve": "CVE-2026-143600",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpio: ljca: Validate the pin index of interrupt events"
+    },
+    {
+      "cve": "CVE-2026-143601",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "gpio: cdev: don't overwrite the whole flags field when configuring lines"
+    },
+    {
+      "cve": "CVE-2026-143602",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fuse: skip dcache instantiation for readdirplus names with embedded NUL"
+    },
+    {
+      "cve": "CVE-2026-143603",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fuse: limit name size in listxattr"
+    },
+    {
+      "cve": "CVE-2026-143604",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "fuse: fix possible UAF in fuse_direntplus_link()"
+    },
+    {
+      "cve": "CVE-2026-143605",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fuse: clear the old EOF tail before writeback-cache writes"
+    },
+    {
+      "cve": "CVE-2026-143606",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: vfb: Validate framebuffer geometry and memory size"
+    },
+    {
+      "cve": "CVE-2026-143607",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: sstfb: Error out if pixclock equals zero"
+    },
+    {
+      "cve": "CVE-2026-143608",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: smscufx: keep the usb_device alive while ufx_data is in use"
+    },
+    {
+      "cve": "CVE-2026-143609",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: smscufx: don't free registered framebuffer on probe error"
+    },
+    {
+      "cve": "CVE-2026-143466",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": 7.8,
+      "title": "ipv6: Remove IPV6_ADDRFORM."
+    },
+    {
+      "cve": "CVE-2026-143467",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "vhost: split out-of-order used ring batches at every wrap"
+    },
+    {
+      "cve": "CVE-2026-143468",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "net: usb: lan78xx: let unregister_netdev() stop phylink"
+    }
+  ]
+}
