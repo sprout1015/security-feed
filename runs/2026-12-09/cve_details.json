@@ -1,0 +1,383 @@
+{
+  "count": 24,
+  "cves": {
+    "CVE-2026-118738": {
+      "state": "PUBLISHED",
+      "title": ".NET Spoofing Vulnerability",
+      "cvss": {
+        "score": 4.7,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/dotnet-debug: 0.0.710501 ~ <0.0.745403",
+        "Microsoft/dotnet-debugger-extensions: 8.0.550103 ~ <10.0.745403",
+        "Microsoft/dotnet-dump: 1.0.3-preview5.19228.1 ~ <10.0.745401",
+        "Microsoft/dotnet-sos: 1.0.3-preview5.19228.1 ~ <10.0.745401"
+      ],
+      "description": "External control of file name or path in .NET Core allows an unauthorized attacker to perform spoofing locally."
+    },
+    "CVE-2026-128145": {
+      "state": "PUBLISHED",
+      "title": ".NET Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133284": {
+      "state": "PUBLISHED",
+      "title": ".NET Security Feature Bypass Vulnerability",
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Improper check for certificate revocation in .NET allows an unauthorized attacker to bypass a security feature over a network."
+    },
+    "CVE-2026-133285": {
+      "state": "PUBLISHED",
+      "title": ".NET Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Improper handling of length parameter inconsistency in .NET allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133286": {
+      "state": "PUBLISHED",
+      "title": ".NET Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/System.Security.Cryptography.Cose: 1.0.0 ~ <10.0.16"
+      ],
+      "description": "Inefficient algorithmic complexity in .NET allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133287": {
+      "state": "PUBLISHED",
+      "title": ".NET Information Disclosure Vulnerability",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/System.Net.Http.WinHttpHandler: 1.0.0 ~ <10.0.16"
+      ],
+      "description": "Insufficiently protected credentials in .NET allows an unauthorized attacker to disclose information over a network."
+    },
+    "CVE-2026-133288": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133290": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Elevation of Privilege Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Authentication bypass by spoofing in ASP.NET Core allows an authorized attacker to elevate privileges over a network."
+    },
+    "CVE-2026-133293": {
+      "state": "PUBLISHED",
+      "title": ".NET Remote Code Execution Vulnerability",
+      "cvss": {
+        "score": 8.1,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/Microsoft Visual Studio 2022 version 17.14: 17.14.0 ~ <17.14.46",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.11: 18.11.0 ~ <18.11.5",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.12: 18.12.0 ~ <18.12.2"
+      ],
+      "description": "Use after free in .NET allows an unauthorized attacker to execute code over a network."
+    },
+    "CVE-2026-133295": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/Microsoft.AspNetCore.Grpc.JsonTranscoding: 1.0.0 ~ <10.0.16"
+      ],
+      "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133296": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 3.7,
+        "version": "cvssV3_1",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Uncontrolled resource consumption in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133297": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Information Disclosure Vulnerability",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Concurrent execution using shared resource with improper synchronization ('race condition') in ASP.NET Core allows an unauthorized attacker to disclose information over a network."
+    },
+    "CVE-2026-133299": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Deadlock in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133301": {
+      "state": "PUBLISHED",
+      "title": ".NET Security Feature Bypass Vulnerability",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Protection mechanism failure in .NET allows an unauthorized attacker to bypass a security feature over a network."
+    },
+    "CVE-2026-133302": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.12: 18.12.0 ~ <18.12.2"
+      ],
+      "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-135352": {
+      "state": "PUBLISHED",
+      "title": "Microsoft QUIC Remote Code Execution Vulnerability",
+      "cvss": {
+        "score": 9.8,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/Microsoft Visual Studio 2022 version 17.14: 17.14.0 ~ <17.14.46",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.11: 18.11.0 ~ <18.11.5",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.12: 18.12.0 ~ <18.12.2",
+        "Microsoft/Windows 11 Version 24H2: 10.0.26100.0 ~ <10.0.26100.10248"
+      ],
+      "description": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network."
+    },
+    "CVE-2026-136567": {
+      "state": "PUBLISHED",
+      "title": "NuGet Client Remote Code Execution Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.116",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.116",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.116"
+      ],
+      "description": "External control of file name or path in NuGet Client allows an unauthorized attacker to execute code over a network."
+    },
+    "CVE-2026-136568": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/Microsoft.Extensions.Validation: 11.0.0-rc.1.26425.128 ~ <10.0.16"
+      ],
+      "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-136570": {
+      "state": "PUBLISHED",
+      "title": ".NET Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Allocation of resources without limits or throttling in .NET allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-136572": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-136580": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Use after free in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-136581": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 6.5,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an authorized attacker to deny service over a network."
+    },
+    "CVE-2026-139922": {
+      "state": "PUBLISHED",
+      "title": "Microsoft QUIC Remote Code Execution Vulnerability",
+      "cvss": {
+        "score": 8.1,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/Microsoft Visual Studio 2022 version 17.14: 17.14.0 ~ <17.14.46",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.11: 18.11.0 ~ <18.11.5",
+        "Microsoft/Microsoft Visual Studio 2026 version 18.12: 18.12.0 ~ <18.12.2",
+        "Microsoft/Windows 11 Version 24H2: 10.0.26100.0 ~ <10.0.26100.10248"
+      ],
+      "description": "Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network."
+    },
+    "CVE-2026-54788": {
+      "state": "PUBLISHED",
+      "title": "dd-trace-rs: Unbounded W3C tracestate parsing may lead to DoS",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "DataDog/dd-trace-rs: >= 0.1.0, < 0.3.3"
+      ],
+      "description": "dd-trace-rs provides Datadog application performance monitoring for Rust. From 0.1.0 until 0.3.3, datadog-opentelemetry/src/propagation/tracecontext.rs parses the W3C tracestate header and collects every semicolon-separated key and value pair in the Datadog dd=... vendor entry into a HashMap without"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-07T20:38:46.486Z",
+  "until_utc": "2026-12-08T20:43:43.265Z",
+  "new_cves": 2306,
+  "fetch_errors": 0,
+  "watch_matched": 2,
+  "below_threshold": 2,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-122187",
+      "watch": [
+        "OpenSSL"
+      ],
+      "cvss": 7.4,
+      "title": "Microsoft QUIC Spoofing Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-136270",
+      "watch": [
+        "glibc"
+      ],
+      "cvss": 7.8,
+      "title": "Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET environment variable"
+    }
+  ]
+}

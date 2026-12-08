@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-09
+@@ -7,4 +7,1066 @@
+ <ttl>40</ttl>
+ <description>The latest news from ruby-lang.org.</description>
++<item>
++<title>Ruby 4.1.0-preview2 Released</title>
++<description>
++<p>We are pleased to announce the release of Ruby 4.1.0-preview2.
++Ruby 4.0 introduces Ractor local GC, Windows support of YJIT, autoload_relative,
++and adds many improvements.</p>
++<h2 id="ractor-improvements">Ractor improvements</h2>
++<p>A lot of work has gone into making Ractors more stable, performant, and usable. These improvements bring Ractor implementation closer to leaving experimental status.</p>
++<ul>
++<li>
++<p>The default GC now runs <strong>per Ractor</strong>: each Ractor collects its own heap
++on its own thread without stopping the others, and a stop-the-world
++collection only runs when it is really needed (explicit full <code class="language-plaintext highlighter-rouge">GC.start</code>,
++shareable-object growth, reclaiming dead Ractors’ heaps). Allocation-heavy
++Ractor programs now scale like forked processes.</p>
++</li>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">GC.start(global: false)</code> can be used when multiple Ractors are running to force
++a Ractor-local GC. By default, <code class="language-plaintext highlighter-rouge">GC.start</code> runs a global GC (all Ractors) like
++before. This can also be triggered with <code class="language-plaintext highlighter-rouge">GC.start(global: true)</code>. The <code class="language-plaintext highlighter-rouge">global</code>
++keyword argument has no effect when a single Ractor is running.</p>
++<p>Visible behavior changes:</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Ractor#value</code> returns the value only once; a second call raises
++<code class="language-plaintext highlighter-rouge">Ractor::Error</code>.</li>
++<li>
++<code class="language-plaintext highlighter-rouge">GC.disable</code>/<code class="language-plaintext highlighter-rouge">GC.enable</code> act as per-Ractor holds on a process-wide
++switch: one Ractor’s <code class="language-plaintext highlighter-rouge">GC.enable</code> no longer overrides another Ractor’s
++<code class="language-plaintext highlighter-rouge">GC.disable</code>.</li>
++<li>
++<code class="language-plaintext highlighter-rouge">ObjectSpace.each_object</code> enumerates the calling Ractor’s own objects
++plus other Ractors’ shareable objects (<code class="language-plaintext highlighter-rouge">ObjectSpace.dump_all</code> still
++covers everything).</li>
++<li>
++<code class="language-plaintext highlighter-rouge">ObjectSpace.define_finalizer</code> on another Ractor’s object raises
++<code class="language-plaintext highlighter-rouge">Ractor::IsolationError</code>.</li>
++</ul>
++</li>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">Ractor#monitor</code> now sends an Array naming the Ractor and what happened to
++it, <code class="language-plaintext highlighter-rouge">[ractor, :exited]</code> or <code class="language-plaintext highlighter-rouge">[ractor, :aborted]</code>, where it used to send the
++bare Symbol <code class="language-plaintext highlighter-rouge">:exited</code> or <code class="language-plaintext highlighter-rouge">:aborted</code>. Several Ractors can then report to one
++port and the receiver still knows which one finished. The Array is built for
++the receiving Ractor, so watching many Ractors leaves no shareable objects
++behind.</p>
++<div class="language-plaintext highlighter-rouge">
++<div class="highlight">
++<pre class="highlight">
++<code>r = Ractor.new { :ok }
++r.monitor(port = Ractor::Port.new)
++port.receive #=&gt; [r, :exited]
++</code>
++</pre>
++</div>
++</div>
++<p>One port can therefore watch a whole group, which is all a supervisor
++needs:</p>
++<div class="language-plaintext highlighter-rouge">
++<div class="highlight">
++<pre class="highlight">
++<code>workers.each { |r| r.monitor port }
++until workers.empty?
++r, status = port.receive
++workers.delete(r)
++workers &lt;&lt; restart(r) if status == :aborted
++end
++</code>
++</pre>
++</div>
++</div>
++</li>
++</ul>
++<h2 id="language-changes">Language changes</h2>
++<ul>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">super</code> in a module method that was called via <code class="language-plaintext highlighter-rouge">super</code> from a refinement
++method now works correctly.
++[<a href="https://bugs.ruby-lang.org/issues/22309">Feature #22309</a>]</p>
++</li>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">Module#clone</code> and <code class="language-plaintext highlighter-rouge">Module#dup</code> no longer rewrite the lexical scope of
++copied methods. Constants and class variables resolve through the
++original class, consistent with inheritance and mixins.
++[<a href="https://bugs.ruby-lang.org/issues/21981">Feature #21981</a>]</p>
++</li>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">alias</code> and <code class="language-plaintext highlighter-rouge">Module#alias_method</code> in a module emit a deprecation warning
++when the original method is not a method of the module or its ancestors
++and is only found through the fallback to <code class="language-plaintext highlighter-rouge">Object</code>. The fallback will be
++removed in Ruby 4.3, and such an alias will raise a <code class="language-plaintext highlighter-rouge">NameError</code>.
++[<a href="https://bugs.ruby-lang.org/issues/22276">Bug #22276</a>]</p>
++</li>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">alias</code> and <code class="language-plaintext highlighter-rouge">Module#alias_method</code> emit a deprecation warning when the
++original method is defined in a prepended module. This behavior will
++be removed in Ruby 4.3, and alias lookup will start at the origin
++class (after prepended modules).
++[<a href="https://bugs.ruby-lang.org/issues/22273">Bug #22273</a>]</p>
++</li>
++</ul>
++<h2 id="core-classes-updates">Core classes updates</h2>
++<p>Note: We’re only listing outstanding class updates.</p>
++<ul>
++<li>
++<p>C API</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">RB_NOGVL_PENDING_INTR_FAIL</code> is added as a flag for <code class="language-plaintext highlighter-rouge">rb_nogvl</code>.
++<code class="language-plaintext highlighter-rouge">rb_nogvl</code> does not enter the blocking region (and does not call the
++given function), returning <code class="language-plaintext highlighter-rouge">0</code>, if the current thread has pending
++interrupts, including interrupts masked by <code class="language-plaintext highlighter-rouge">Thread.handle_interrupt</code>.
++As with the existing skip path, <code class="language-plaintext highlighter-rouge">errno</code> is <code class="language-plaintext highlighter-rouge">0</code> because the function was
++never called.</li>
++<li>
++<code class="language-plaintext highlighter-rouge">RHASH_TBL</code> is deprecated. [<a href="https://bugs.ruby-lang.org/issues/22232">Feature #22232</a>]</li>
++</ul>
++</li>
++<li>
++<p>Array</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Array#pack</code> accepts new formats <code class="language-plaintext highlighter-rouge">R</code> and <code class="language-plaintext highlighter-rouge">r</code> for unsigned and signed
++LEB128 encoded integers. [<a href="https://bugs.ruby-lang.org/issues/21785">Feature #21785</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">Array#pack</code> accepts new formats <code class="language-plaintext highlighter-rouge">x!</code> and <code class="language-plaintext highlighter-rouge">@!</code> to align the current
++offset to a byte boundary or to the ABI alignment of another
++directive. [<a href="https://bugs.ruby-lang.org/issues/22185">Feature #22185</a>]</li>
++</ul>
++</li>
++<li>
++<p>Dir</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Dir.glob</code> supports <code class="language-plaintext highlighter-rouge">***/</code> for recursive matching that follows
++directory symbolic links, stopping at links to ancestor directories.
++[<a href="https://bugs.ruby-lang.org/issues/17548">Feature #17548</a>]</li>
++</ul>
++</li>
++<li>
++<p>ENV</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">ENV.fetch_values</code> is added. It returns an array of values for the
++given names, raising <code class="language-plaintext highlighter-rouge">KeyError</code> for missing names unless a block is
++given. [<a href="https://bugs.ruby-lang.org/issues/21781">Feature #21781</a>]</li>
++</ul>
++</li>
++<li>
++<p>Fiber::Scheduler</p>
++<ul>
++<li>The <code class="language-plaintext highlighter-rouge">fiber_interrupt</code> hook is now required. Schedulers which do not
++implement it can no longer be installed with <code class="language-plaintext highlighter-rouge">Fiber.set_scheduler</code>.</li>
++</ul>
++</li>
++<li>
++<p>GC</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">GC.stat</code> accepts <code class="language-plaintext highlighter-rouge">scope: :ractor</code> (the default), <code class="language-plaintext highlighter-rouge">scope: :local</code>
++(a synonym for <code class="language-plaintext highlighter-rouge">:ractor</code>), and <code class="language-plaintext highlighter-rouge">scope: :global</code>.
++With the default collector, the global scope reports cumulative collection
++counts and measured marking/sweeping CPU time across Ractors, including
++history from destroyed object spaces, without requesting a stop-the-world
++snapshot. Unscoped <code class="language-plaintext highlighter-rouge">GC.stat</code>, <code class="language-plaintext highlighter-rouge">GC.count</code>, and <code class="language-plaintext highlighter-rouge">GC.total_time</code> retain their
++current-Ractor behavior.</li>
++<li>
++<code class="language-plaintext highlighter-rouge">GC.stat</code> reports a new key, <code class="language-plaintext highlighter-rouge">:global_gc_count</code>: the number of
++stop-the-world global garbage collection cycles the current Ractor
++initiated. Each global collection is attributed to exactly one Ractor,
++so the values sum across Ractors. <code class="language-plaintext highlighter-rouge">GC.stat(:global_gc_count,
++scope: :global)</code> reports the process total, including the counts of
++terminated Ractors.</li>
++<li>A global garbage collection is not counted in <code class="language-plaintext highlighter-rouge">:major_gc_count</code>.
++<code class="language-plaintext highlighter-rouge">:count</code> equals <code class="language-plaintext highlighter-rouge">:minor_gc_count</code> plus <code class="language-plaintext highlighter-rouge">:major_gc_count</code> plus
++<code class="language-plaintext highlighter-rouge">:global_gc_count</code> in both scopes. When another Ractor’s object space
++exists, including one left by a terminated Ractor that is not yet
++absorbed, or one was absorbed since the last global collection,
++<code class="language-plaintext highlighter-rouge">GC.start</code> runs a global collection by default, so it increments
++<code class="language-plaintext highlighter-rouge">:global_gc_count</code> rather than <code class="language-plaintext highlighter-rouge">:major_gc_count</code>; pass <code class="language-plaintext highlighter-rouge">global: false</code>
++for a local major collection.</li>
++<li>Global compaction no longer counts overlapping CPU intervals in scalar GC
++timing statistics. Profiler wall-time intervals are unchanged.</li>
++</ul>
++</li>
++<li>
++<p>Hash</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Hash.ruby2_keywords_hash?</code> and <code class="language-plaintext highlighter-rouge">Hash.ruby2_keywords_hash</code> are
++deprecated and will be removed in Ruby 4.5. [<a href="https://bugs.ruby-lang.org/issues/22205">Feature #22205</a>]</li>
++</ul>
++</li>
++<li>
++<p>Integer</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Integer#bit_count</code> is added. It returns the number of <code class="language-plaintext highlighter-rouge">1</code> bits in the
++binary representation of a non-negative integer (its population count).
++[<a href="https://bugs.ruby-lang.org/issues/20163">Feature #20163</a>]</li>
++</ul>
++</li>
++<li>
++<p>IO::Buffer</p>
++<ul>
++<li>
++<p>
++<code class="language-plaintext highlighter-rouge">read</code>, <code class="language-plaintext highlighter-rouge">write</code>, <code class="language-plaintext highlighter-rouge">pread</code>, and <code class="language-plaintext highlighter-rouge">pwrite</code> now perform one IO operation using
++<code class="language-plaintext highlighter-rouge">(offset, length)</code>, where <code class="language-plaintext highlighter-rouge">length</code> is the maximum transfer size. Short
++transfers are returned directly.</p>
++</li>
++<li>
++<p>The corresponding fiber scheduler hooks are no longer experimental and
++now use the same <code class="language-plaintext highlighter-rouge">(offset, length)</code> argument order and single-operation
++semantics.</p>
++</li>
++</ul>
++</li>
++<li>
++<p>Kernel</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Kernel#autoload_relative</code> and <code class="language-plaintext highlighter-rouge">Module#autoload_relative</code> are added.
++These methods work like <code class="language-plaintext highlighter-rouge">autoload</code>, but resolve the file path relative
++to the file where the method is called, similar to <code class="language-plaintext highlighter-rouge">require_relative</code>.
++This makes it easier to autoload constants from files in the same
++directory without hardcoding absolute paths or manipulating <code class="language-plaintext highlighter-rouge">$LOAD_PATH</code>.
++[<a href="https://bugs.ruby-lang.org/issues/15330">Feature #15330</a>]</li>
++</ul>
++</li>
++<li>
++<p>MatchData</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">MatchData#integer_at</code> is added. It converts the matched substring to
++integer and return the result. [<a href="https://bugs.ruby-lang.org/issues/21932">Feature #21932</a>]</li>
++</ul>
++</li>
++<li>
++<p>Module</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Module#descendants</code> is added. It returns an array of classes and
++modules that have the receiver in their ancestors. [<a href="https://bugs.ruby-lang.org/issues/9779">Feature #9779</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">Module#ruby2_keywords</code> and top-level <code class="language-plaintext highlighter-rouge">ruby2_keywords</code> are
++deprecated and will be removed in Ruby 4.4. [<a href="https://bugs.ruby-lang.org/issues/22205">Feature #22205</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">Module#method_defined?</code> now accepts a third optional argument to also
++match private methods. [<a href="https://bugs.ruby-lang.org/issues/22297">Feature #22297</a>]</li>
++</ul>
++</li>
++<li>
++<p>ObjectSpace</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">ObjectSpace._id2ref</code> was removed. [<a href="https://bugs.ruby-lang.org/issues/22135">Feature #22135</a>]</li>
++</ul>
++</li>
++<li>
++<p>Proc</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Proc#refined</code> is added. It returns a new <code class="language-plaintext highlighter-rouge">Proc</code> that behaves like the
++receiver but with the refinements activated by the given modules
++in effect inside its body, without affecting the original <code class="language-plaintext highlighter-rouge">Proc</code>.
++[<a href="https://bugs.ruby-lang.org/issues/22097">Feature #22097</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">Proc#ruby2_keywords</code> is deprecated and will be removed in Ruby 4.4.
++[<a href="https://bugs.ruby-lang.org/issues/22205">Feature #22205</a>]</li>
++</ul>
++</li>
++<li>
++<p>Range</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Range#clamp</code> is added. It returns a new <code class="language-plaintext highlighter-rouge">Range</code> instance whose
++begin and end values are clamped to the given bounds. [<a href="https://bugs.ruby-lang.org/issues/22175">Feature #22175</a>]</li>
++</ul>
++</li>
++<li>
++<p>Regexp</p>
++<ul>
++<li>All instances of <code class="language-plaintext highlighter-rouge">Regexp</code> are now frozen, not just literals.
++Subclasses of <code class="language-plaintext highlighter-rouge">Regexp</code> are not frozen for compatibility.
++[<a href="https://bugs.ruby-lang.org/issues/8948">Feature #8948</a>]</li>
++</ul>
++</li>
++<li>
++<p>Set</p>
++<ul>
++<li>A deprecated behavior, <code class="language-plaintext highlighter-rouge">Set#to_set</code>, <code class="language-plaintext highlighter-rouge">Range#to_set</code>, and
++<code class="language-plaintext highlighter-rouge">Enumerable#to_set</code> accepting arguments, was removed. [<a href="https://bugs.ruby-lang.org/issues/21390">Feature #21390</a>]</li>
++</ul>
++</li>
++<li>
++<p>String</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">String#unpack</code> and <code class="language-plaintext highlighter-rouge">String#unpack1</code> accept new formats <code class="language-plaintext highlighter-rouge">R</code> and <code class="language-plaintext highlighter-rouge">r</code>
++for unsigned and signed LEB128 encoded integers. [<a href="https://bugs.ruby-lang.org/issues/21785">Feature #21785</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">String#unpack</code> and <code class="language-plaintext highlighter-rouge">String#unpack1</code> accept a new format <code class="language-plaintext highlighter-rouge">^</code> that
++returns the current offset. Useful when combined with variable
++width formats like LEB128. [<a href="https://bugs.ruby-lang.org/issues/21796">Feature #21796</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">String#unpack</code> and <code class="language-plaintext highlighter-rouge">String#unpack1</code> accept new formats <code class="language-plaintext highlighter-rouge">x!</code> and
++<code class="language-plaintext highlighter-rouge">@!</code> to align the current offset to a byte boundary or to the ABI
++alignment of another directive. [<a href="https://bugs.ruby-lang.org/issues/22185">Feature #22185</a>]</li>
++<li>Basic bit operations are added. <code class="language-plaintext highlighter-rouge">String#bit_get</code>, <code class="language-plaintext highlighter-rouge">String#bit_set?</code>,
++<code class="language-plaintext highlighter-rouge">String#bit_set</code>, <code class="language-plaintext highlighter-rouge">String#bit_clear</code>, <code class="language-plaintext highlighter-rouge">String#bit_flip</code> and
++<code class="language-plaintext highlighter-rouge">String#bit_count</code> handle individual bits, and <code class="language-plaintext highlighter-rouge">String#bitwise_not</code>,
++<code class="language-plaintext highlighter-rouge">String#bitwise_and</code>, <code class="language-plaintext highlighter-rouge">String#bitwise_or</code>, <code class="language-plaintext highlighter-rouge">String#bitwise_xor</code>
++(with their <code class="language-plaintext highlighter-rouge">!</code> variants) handle whole strings. [<a href="https://bugs.ruby-lang.org/issues/22118">Feature #22118</a>]</li>
++<li>
++<code class="language-plaintext highlighter-rouge">String#tr</code> now accept a Hash for multi-character replacement.
++[<a href="https://bugs.ruby-lang.org/issues/22238">Feature #22238</a>]</li>
++</ul>
++</li>
++<li>
++<p>Symbol</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Symbol#to_s</code> now returns a frozen string. [<a href="https://bugs.ruby-lang.org/issues/22137">Feature #22137</a>]</li>
++</ul>
++</li>
++<li>
++<p>Thread</p>
++<ul>
++<li>Assigning <code class="language-plaintext highlighter-rouge">nil</code> with <code class="language-plaintext highlighter-rouge">Thread#thread_variable_set</code> now deletes the
++thread-local variable. [[Feature #19333]]</li>
++</ul>
++</li>
++<li>
++<p>Thread::Backtrace::Location</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Thread::Backtrace::Location#source_range</code> is added. It returns a
++<code class="language-plaintext highlighter-rouge">Ruby::SourceRange</code> for the Ruby expression associated with the frame.</li>
++</ul>
++</li>
++</ul>
++<h2 id="stdlib-updates">Stdlib updates</h2>
++<ul>
++<li>
++<p>Psych</p>
++<ul>
++<li>An experimental libfyaml backend has been added. It is only
++enabled when psych is built with <code class="language-plaintext highlighter-rouge">--enable-libfyaml</code>, and the
++default libyaml backend remains unchanged otherwise. It is not
++supported on Windows. [<a href="https://github.com/ruby/psych/pull/805">GH-psych #805</a>]</li>
++</ul>
++</li>
++<li>
++<p>Ruby::Prism</p>
++<ul>
++<li>
++<code class="language-plaintext highlighter-rouge">Ruby::Prism</code> is added. It is the prism parser built into the
++interpreter, i.e., the very parser that parsed the running program,
++independent of the prism gem. It is autoloaded.
++<code class="language-plaintext highlighter-rouge">Method#syntax_tree</code> and others return its nodes. Its API may change
++between Ruby minor versions; use the <code class="language-plaintext highlighter-rouge">prism</code> gem unless you need the
++parser of the running interpreter. [<a href="https://bugs.ruby-lang.org/issues/22379">Bug #22379</a>]</li>
++</ul>
++</li>
++</ul>
++<h3 id="the-following-bundled-gems-are-added">The following bundled gems are added.</h3>
++<p>We only list stdlib changes that are notable feature changes.</p>
++<p>Other changes are listed in the following sections. We also listed release
++history from the previous bundled version that is Ruby 3.4.0 if it has GitHub
++releases.</p>
++<h3 id="the-following-bundled-gems-are-promoted-from-default-gems">The following bundled gems are promoted from default gems.</h3>
++<ul>
++<li>prism 1.9.0</li>
++<li>tsort 0.2.0</li>
++<li>win32-registry 0.1.2</li>
++</ul>
++<h3 id="the-following-bundled-gems-are-removed">The following bundled gems are removed.</h3>
++<ul>
++<li>net-ftp 0.3.9</li>
++<li>net-pop 0.1.2</li>
++</ul>
++<p>They are still available on rubygems.org and can be installed with
++<code class="language-plaintext highlighter-rouge">gem install</code>. [<a href="https://bugs.ruby-lang.org/issues/21835">Feature #21835</a>]</p>
++<h3 id="the-following-default-gem-is-added">The following default gem is added.</h3>
++<h3 id="the-following-default-gems-are-updated">The following default gems are updated.</h3>
++<ul>
++<li>RubyGems 4.1.0.beta2
++<ul>
+... (1736줄 생략. 전체 텍스트: state/latest/ruby-news.txt)

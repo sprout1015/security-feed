@@ -1,0 +1,342 @@
+--- yesterday
++++ 2026-12-09
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-07T12:00:00+00:00</updated>
++<updated>2026-12-08T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,253 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0659: Vulnerability in serde_json</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0659.html</id>
++<updated>2026-12-08T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0659.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0659: Vulnerability in serde_json"/>
++<published>2026-12-08T12:00:00+00:00</published>
++<summary xml:lang="en">Deserialization of `bool` in a map key can produce non-UTF-8 error message</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/serde_json/RUSTSEC-2026-0659.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/serde_json/RUSTSEC-2026-0659.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0659">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0659
++</h1>
++<span class="subtitle">
++<p>Deserialization of <code>bool</code> in a map key can produce non-UTF-8 error message</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-06">
++December 6, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-08">
++December 8, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/serde_json.html">serde_json</a>
++(<a href="https://crates.io/crates/serde_json">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/undefined-behavior.html">#undefined-behavior</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/serde-rs/json/issues/1364">
++https://github.com/serde-rs/json/issues/1364
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=1.0.156</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;1.0.105</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Code that deserializes directly from JSON text into a strongly typed Rust map
++with a boolean key type (such as <code>HashMap&lt;bool, ...&gt;</code>) will perform undefined
++behavior if one of the JSON object keys in the input data begins with a
++non-ASCII character.</p>
++<pre>
++<code class="language-rust">fn main() {
++let json = &quot;{\&quot;éx\&quot;:1}&quot;;
++let err = serde_json::from_str::&lt;std::collections::HashMap&lt;bool, i32&gt;&gt;(json).unwrap_err().to_string();
++println!(&quot;valid_utf8={}&quot;, std::str::from_utf8(err.as_bytes()).is_ok());
++println!(&quot;{}&quot;, String::from_utf8_lossy(err.as_bytes()));
++}
++</code>
++</pre>
++<p>Deserializing the same input first into <code>serde_json::Value</code> and then from that
++into <code>Map&lt;bool, ...&gt;</code> is not affected by this bug.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0660: Vulnerability in datadog-opentelemetry</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0660.html</id>
++<updated>2026-12-08T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0660.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0660: Vulnerability in datadog-opentelemetry"/>
++<published>2026-12-08T12:00:00+00:00</published>
++<summary xml:lang="en">datadog-opentelemetry: unbounded W3C tracestate parsing allows remote denial of service</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/datadog-opentelemetry/RUSTSEC-2026-0660.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/datadog-opentelemetry/RUSTSEC-2026-0660.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0660">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0660
++</h1>
++<span class="subtitle">
++<p>datadog-opentelemetry: unbounded W3C tracestate parsing allows remote denial of service</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-08-28">
++August 28, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-08">
++December 8, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/datadog-opentelemetry.html">datadog-opentelemetry</a>
++(<a href="https://crates.io/crates/datadog-opentelemetry">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/tracestate.html">#tracestate</a>
++<a href="/keywords/w3c.html">#w3c</a>
++<a href="/keywords/trace-context.html">#trace-context</a>
++<a href="/keywords/unbounded-allocation.html">#unbounded-allocation</a>
++<a href="/keywords/dos.html">#dos</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-54788">CVE-2026-54788</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/DataDog/dd-trace-rs/security/advisories/GHSA-gpwf-4h98-v82q">
++https://github.com/DataDog/dd-trace-rs/security/advisories/GHSA-gpwf-4h98-v82q
++</a>
++</li>
++<li>
++<a href="https://github.com/DataDog/dd-trace-rs/commit/77c5d185c71d0ea8103da0e6cf4cd50677ffacd2">
++https://github.com/DataDog/dd-trace-rs/commit/77c5d185c71d0ea8103da0e6cf4cd50677ffacd2
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.3.3</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.1.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>datadog-opentelemetry</code> implements W3C Trace Context propagation. When it
++extracts an incoming <code>tracestate</code> header, it parses the Datadog vendor entry
++(<code>dd=...</code>) by splitting it on semicolons into <code>key:value</code> pairs and inserting
++each pair into a hash map. No limit is placed on the size of the <code>dd=</code> member
++or on the number of pairs.</p>
++<p>A remote, unauthenticated attacker can therefore send a <code>tracestate</code> header
++with an arbitrarily large Datadog entry and force unbounded CPU and memory
++consumption per request. W3C trace context extraction is enabled by default in
++affected tracers, so any internet-facing service instrumented with the crate
++is exposed to denial of service.</p>
++<p>Versions <code>&gt;= 0.1.0, &lt; 0.3.3</code> are affected. Version <code>0.3.3</code> caps the parsed
++Datadog tracestate entry and fixes the issue. Upstream maintainers published
++this as <code>CVE-2026-54788</code> on 2026-08-28.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0649: Vulnerability in serde_json</title>
+@@ -4731,78 +4980,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0623: wavers is unmaintained</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0623.html</id>
+-<updated>2026-11-30T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0623.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0623: wavers is unmaintained"/>
+-<published>2026-11-30T12:00:00+00:00</published>
+-<summary xml:lang="en">`wavers` is unmaintained</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wavers/RUSTSEC-2026-0623.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wavers/RUSTSEC-2026-0623.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0623">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0623
+-</h1>
+-<span class="subtitle">
+-<p>
+-<code>wavers</code> is unmaintained</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-01-10">
+-January 10, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-11-30">
+-November 30, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/wavers.html">wavers</a>
+-(<a href="https://crates.io/crates/wavers">crates.io</a>)
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-<span class="tag info">INFO</span>
+-Unmaintained
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/jmg049/wavers/commit/1244b391db0be978f618a3a72fce65e5c1f84235">
+-https://github.com/jmg049/wavers/commit/1244b391db0be978f618a3a72fce65e5c1f84235
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-no patched versions
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>The author archived the repository on January 10, 2026, with a notice that the crate has been replaced by the <code>audio_samples</code> set of crates. Version 1.5.1, released on December 29, 2024, is the last release.</p>
+-<h2>Possible alternatives</h2>
+-<ul>
+-<li>
+-<a href="https://crates.io/crates/audio_samples_io">audio_samples_io</a>, named by the author as the successor of <code>wavers</code>
+-</li>
+-</ul>
+-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+-license.
+-</p>
+-</article>
+-</content>
+-</entry>
+ </feed>

@@ -74,9 +74,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Symfony Code Performance Profiling
-Become certified from home
-Put the code quality back at the heart of your project
+Show your Symfony expertise
+Peruse our complete Symfony & PHP solutions catalog for your web development needs.
+No stress: we've got you covered with our 141 automated quality checks of your code
 CLOSE
 Search Symfony Docs
 Search

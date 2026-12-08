@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "finished_at": "2026-12-09T05:48:39+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 5,
+    "noise": 4,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 5
+  },
+  "cve": {
+    "status": "ok",
+    "new": 2306,
+    "hits": 0
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 1
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 5,
+    "new_kev": [
+      "CVE-2026-145693"
+    ],
+    "cve_hits": 0,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": false,
+    "model": "sonnet",
+    "escalate_reasons": [],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}
