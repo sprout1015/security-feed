@@ -116,15 +116,27 @@ def decide(out: Path, src: dict, kev: dict, cve: dict, lib_new: int, new_kev: li
     radar_projects = ((mod_cfg.get("spring-security") or {}).get("projects") or {})
     need, quiet_hits = [], []
     for h in hits:
-        if "inventory" in (h.get("watch_group") or []) and "Spring" in (h.get("watch") or []):
+        groups = h.get("watch_group") or []
+        if "inventory" in groups and "Spring" in (h.get("watch") or []):
             ok, why = _radar_hit_needs_opus(h, radar_projects, dep)
+        elif groups and "inventory" not in groups:
+            # 기반 구성요소(baseline): 지시문 규칙상 L4 참고이고, KEV 등재나 EPSS 0.5 이상일 때만 사람 확인 대상
+            e = (h.get("epss") or {}).get("epss") if isinstance(h.get("epss"), dict) else None
+            if h.get("kev"):
+                ok, why = True, "기반 구성요소 KEV 등재"
+            elif e is None:
+                ok, why = True, "기반 구성요소 EPSS 미확인"
+            elif e >= 0.5:
+                ok, why = True, f"기반 구성요소 EPSS {e:.2f}"
+            else:
+                ok, why = False, f"기반 구성요소, KEV 아님·EPSS {e:.3f}"
         else:
             ok, why = True, ""
         (need if ok else quiet_hits).append(f"{h['cve']}{(' (' + why + ')') if why else ''}")
     if need:
         reasons.append("레이더 기준 통과 CVE: " + ", ".join(need[:5]) + (f" 외 {len(need) - 5}" if len(need) > 5 else ""))
     if quiet_hits:
-        skipped.append(f"레이더 {len(quiet_hits)}건은 미사용 모듈이거나 설치 버전이 영향 범위 밖")
+        skipped.append(f"레이더 {len(quiet_hits)}건은 L4 수준(미사용 모듈·설치 버전 영향 범위 밖·기반 구성요소 KEV 아님·EPSS 0.5 미만): " + ", ".join(quiet_hits[:5]))
 
     # 감시 목록 inventory 제품에 해당하는 새 KEV
     wl = load_json(CONFIG / "watchlist.json", {}) or {}
