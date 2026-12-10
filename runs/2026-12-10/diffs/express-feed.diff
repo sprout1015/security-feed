@@ -1,0 +1,298 @@
+--- yesterday
++++ 2026-12-10
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
++<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <channel>
+ <title>The Express.js Blog</title>
+@@ -14,16 +14,7 @@
+ <a href="https://expressjs.com/en/blog/contributing-to-express/">Contributing to Express in 2026 and beyond: where to start</a>
+ </content:encoded>
+-<author>
+-<name>Efe Karasakal</name>
+-<uri>https://github.com/efekrskl</uri>
+-</author>
+-<author>
+-<name>Sebastian Beltran</name>
+-<uri>https://github.com/bjohansebas</uri>
+-</author>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Efe Karasakal</dc:creator>
++<dc:creator>Sebastian Beltran</dc:creator>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>community</category>
+ </item>
+@@ -37,8 +28,5 @@
+ <a href="https://expressjs.com/en/blog/2026-11-20-joining-the-openjs-cna-end-of-year-break/">Express is joining the OpenJS CNA end-of-year break</a>
+ </content:encoded>
+-<author>
+-<name>Express Security Team</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Security Team</dc:creator>
+ <category>security</category>
+ </item>
+@@ -52,8 +40,5 @@
+ <a href="https://expressjs.com/en/blog/2026-11-17-express-tracing-channels/">Express is now observable by design</a>
+ </content:encoded>
+-<author>
+-<name>Abdelrahman Awad</name>
+-<uri>https://github.com/logaretm</uri>
+-</author>
++<dc:creator>Abdelrahman Awad</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -67,8 +52,5 @@
+ <a href="https://expressjs.com/en/blog/2026-10-31-security-releases/">October 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -82,8 +64,5 @@
+ <a href="https://expressjs.com/en/blog/2026-10-28-cve-2026-111181/">CVE-2026-111181: Denial of service in body-parser</a>
+ </content:encoded>
+-<author>
+-<name>Gavin Stuart</name>
+-<uri>https://github.com/blue2cat</uri>
+-</author>
++<dc:creator>Gavin Stuart</dc:creator>
+ <category>security</category>
+ </item>
+@@ -97,8 +76,5 @@
+ <a href="https://expressjs.com/en/blog/2026-09-30-security-releases/">September 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -112,8 +88,5 @@
+ <a href="https://expressjs.com/en/blog/2026-09-09-joining-the-openjs-cna-security-break/">Express is joining the OpenJS CNA coordinated break</a>
+ </content:encoded>
+-<author>
+-<name>Express Security Team</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Security Team</dc:creator>
+ <category>security</category>
+ </item>
+@@ -127,8 +100,5 @@
+ <a href="https://expressjs.com/en/blog/2026-08-31-security-releases/">August 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -142,8 +112,5 @@
+ <a href="https://expressjs.com/en/blog/2026-07-31-security-releases/">July 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -157,8 +124,5 @@
+ <a href="https://expressjs.com/en/blog/2026-06-30-security-releases/">June 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -172,8 +136,5 @@
+ <a href="https://expressjs.com/en/blog/2026-05-31-security-releases/">May 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -187,8 +148,5 @@
+ <a href="https://expressjs.com/en/blog/2026-05-18-a-new-look-for-express/">A New Look for Express</a>
+ </content:encoded>
+-<author>
+-<name>Sebastian Beltran</name>
+-<uri>https://github.com/bjohansebas</uri>
+-</author>
++<dc:creator>Sebastian Beltran</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -202,8 +160,5 @@
+ <a href="https://expressjs.com/en/blog/2026-03-30-security-releases/">March 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascon</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascon</dc:creator>
+ <category>security</category>
+ </item>
+@@ -217,8 +172,5 @@
+ <a href="https://expressjs.com/en/blog/2026-02-27-security-releases/">February 2026 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -232,8 +184,5 @@
+ <a href="https://expressjs.com/en/blog/2025-12-01-security-releases/">November 2025 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -247,8 +196,5 @@
+ <a href="https://expressjs.com/en/blog/2025-07-31-security-releases/">July 2025 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -262,8 +208,5 @@
+ <a href="https://expressjs.com/en/blog/2025-07-18-security-releases/">June 2025 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -277,8 +220,5 @@
+ <a href="https://expressjs.com/en/blog/2025-06-05-vulnerability-reporting-process-overhaul/">How Express.js Rebuilt Its Vulnerability Reporting Process</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -292,8 +232,5 @@
+ <a href="https://expressjs.com/en/blog/2025-05-19-security-releases/">May 2025 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -307,8 +244,5 @@
+ <a href="https://expressjs.com/en/blog/2025-05-16-express-cleanup-legacy-packages/">Spring Cleaning in Express.js: Deprecations and the Path Ahead</a>
+ </content:encoded>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -322,8 +256,5 @@
+ <a href="https://expressjs.com/en/blog/2025-03-31-v5-1-latest-release/">Express@5.1.0: Now the Default on npm with LTS Timeline</a>
+ </content:encoded>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -337,8 +268,5 @@
+ <a href="https://expressjs.com/en/blog/2025-01-09-rewind-2024-triumphs-and-2025-vision/">A New Chapter for Express.js: Triumphs of 2024 and an ambitious 2025</a>
+ </content:encoded>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -352,8 +280,5 @@
+ <a href="https://expressjs.com/en/blog/2024-10-22-security-audit-milestone-achievement/">Express.js Security Audit: A Milestone Achievement</a>
+ </content:encoded>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>security</category>
+ <category>announcements</category>
+@@ -368,12 +293,6 @@
+ <a href="https://expressjs.com/en/blog/2024-10-15-v5-release/">Introducing Express v5: A New Era for the Node.js Framework</a>
+ </content:encoded>
+-<author>
+-<name>Wes Todd</name>
+-<uri>https://github.com/wesleytodd</uri>
+-</author>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Wes Todd</dc:creator>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -387,8 +306,5 @@
+ <a href="https://expressjs.com/en/blog/2024-10-01-herodevs-partnership-announcement/">Express Never Ending Support Launched by HeroDevs and Express.js</a>
+ </content:encoded>
+-<author>
+-<name>Express Technical Committee</name>
+-<uri>https://github.com/expressjs</uri>
+-</author>
++<dc:creator>Express Technical Committee</dc:creator>
+ <category>announcements</category>
+ </item>
+@@ -402,8 +318,5 @@
+ <a href="https://expressjs.com/en/blog/2024-09-29-security-releases/">September 2024 Security Releases</a>
+ </content:encoded>
+-<author>
+-<name>Ulises Gascón</name>
+-<uri>https://github.com/UlisesGascon</uri>
+-</author>
++<dc:creator>Ulises Gascón</dc:creator>
+ <category>security</category>
+ </item>
+@@ -417,12 +330,6 @@
+ <a href="https://expressjs.com/en/blog/2024-07-16-welcome-post/">Welcome to The Express Blog!</a>
+ </content:encoded>
+-<author>
+-<name>Rand McKinney</name>
+-<uri>https://github.com/crandmck</uri>
+-</author>
+-<author>
+-<name>Chris Del</name>
+-<uri>https://github.com/chrisdel101</uri>
+-</author>
++<dc:creator>Rand McKinney</dc:creator>
++<dc:creator>Chris Del</dc:creator>
+ <category>announcements</category>
+ </item>

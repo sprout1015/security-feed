@@ -1,0 +1,360 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-08T20:43:43.265Z",
+  "until_utc": "2026-12-10T02:24:14.474Z",
+  "new_cves": 1663,
+  "fetch_errors": 0,
+  "watch_matched": 31,
+  "below_threshold": 27,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [
+    {
+      "cve": "CVE-2026-143948",
+      "published": "2026-12-09T11:18:17.301Z",
+      "assigner": "openjs",
+      "affected": [
+        "nodejs / node"
+      ],
+      "affected_versions": [
+        "nodejs/node: 0.0.0 ~ <22.24.0, 23.0.0 ~ <24.24.0, 25.0.0 ~ <26.15.0"
+      ],
+      "watch": [
+        "Node.js"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_0",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Node.js is vulnerable to a denial of service via a PEM public key with encryption headers that makes crypto prompt for a pass phrase",
+      "description": "A denial of service in Node.js crypto lets a remote attacker block the event loop by supplying a PEM public key that carries Proc-Type: 4,ENCRYPTED and DEK-Info headers. When parsing PUBLIC KEY, RSA PUBLIC KEY and CERTIFICATE PEM data, TryParsePublicKeyInner() in deps/ncrypto passed no password callback to OpenSSL, so OpenSSL fell back to PEM_def_callback(), which prints a pass phrase prompt and synchronously reads from the terminal or stdin. Applications that pass untrusted key material to cryp",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143948",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143948.json",
+      "epss": null,
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-143941",
+      "published": "2026-12-09T11:06:34.821Z",
+      "assigner": "openjs",
+      "affected": [
+        "nodejs / node"
+      ],
+      "affected_versions": [
+        "nodejs/node: 0.0.0 ~ <22.24.0, 23.0.0 ~ <24.24.0, 25.0.0 ~ <26.15.0"
+      ],
+      "watch": [
+        "Node.js"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_0",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Node.js is vulnerable to a use-after-free in HTTP/2 respondWithFD() via a stream reset during an in-flight file read",
+      "description": "A use-after-free in Node.js HTTP/2 file responses lets a remote, unauthenticated client crash a server that uses stream.respondWithFD(). FileHandle::ReadStart() hands the in-flight read to the libuv thread pool, but the read only refers to its FileHandle through a raw pointer, and the FileHandle is a weak object kept alive by its JavaScript wrapper. When the client resets the stream with RST_STREAM while that read is still pending, the JavaScript object becomes unreachable and the FileHandle is ",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143941",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143941.json",
+      "epss": null,
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-143942",
+      "published": "2026-12-09T11:07:53.597Z",
+      "assigner": "openjs",
+      "affected": [
+        "nodejs / node"
+      ],
+      "affected_versions": [
+        "nodejs/node: 0.0.0 ~ <22.24.0, 23.0.0 ~ <24.24.0, 25.0.0 ~ <26.15.0"
+      ],
+      "watch": [
+        "Node.js"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_0",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Node.js is vulnerable to mTLS client identity impersonation via TLS 1.2 renegotiation leaving socket.authorized set",
+      "description": "A client certificate validation flaw in Node.js TLS lets a client keep socket.authorized set to true after switching to an untrusted certificate. onServerSocketSecure() in lib/internal/tls/wrap.js runs for every server handshake, including TLS 1.2 renegotiation, and sets authorized to true when the client certificate is valid, but never resets it to false when a later certificate fails verification. On a server configured with requestCert, a ca and rejectUnauthorized set to false, which checks a",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143942",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143942.json",
+      "epss": null,
+      "reasons": [
+        "CVSS 7.5 (인벤토리 제품)"
+      ]
+    },
+    {
+      "cve": "CVE-2026-143943",
+      "published": "2026-12-09T11:09:31.397Z",
+      "assigner": "openjs",
+      "affected": [
+        "nodejs / node"
+      ],
+      "affected_versions": [
+        "nodejs/node: 0.0.0 ~ <22.24.0, 23.0.0 ~ <24.24.0, 25.0.0 ~ <26.15.0"
+      ],
+      "watch": [
+        "Node.js"
+      ],
+      "watch_group": [
+        "inventory"
+      ],
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_0",
+        "severity": "HIGH"
+      },
+      "kev": false,
+      "title": "Node.js is vulnerable to TLS server identity spoofing via a bracketed IPv6 hostname matched against DNS SANs",
+      "description": "An incomplete fix for CVE-2026-106072 in Node.js TLS hostname verification lets a certificate that only carries a DNS name authenticate an IPv6 endpoint. tls.checkServerIdentity() classifies a host as an IP address with net.isIP(), but a bracketed IPv6 literal such as [::1], which is what new URL().hostname returns, is never recognized as an IP, so it is matched against the certificate DNS names instead of its IP address SANs. A certificate containing a DNS name of [::1] and no IP address SAN is",
+      "link": "https://www.cve.org/CVERecord?id=CVE-2026-143943",
+      "record_url": "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143943.json",
+      "epss": null,
+      "reasons": [
+        "CVSS 7.4 (인벤토리 제품)"
+      ]
+    }
+  ],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-129557",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 8.8,
+      "title": "NGINX Gateway Fabric Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-133570",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 8.8,
+      "title": "NGINX Gateway Fabric Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-136269",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 8.1,
+      "title": "NGINX Gateway Fabric Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-137447",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 7.1,
+      "title": "NGINX Gateway Fabric Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-137663",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 6.9,
+      "title": "NGINX ngx_http_core_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-141128",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 6.9,
+      "title": "NGINX ngx_http_core_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-141132",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 6.9,
+      "title": "NGINX ngx_http_core_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-141133",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 6.9,
+      "title": "NGINX ngx_http_core_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-141135",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 6.9,
+      "title": "NGINX ngx_http_core_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-141138",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 4.8,
+      "title": "NGINX ngx_http_mp4_module vulnerability"
+    },
+    {
+      "cve": "CVE-2026-144316",
+      "watch": [
+        "nginx"
+      ],
+      "cvss": 8.8,
+      "title": "NGINX Gateway Fabric Vulnerability"
+    },
+    {
+      "cve": "CVE-2026-143949",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 4.8,
+      "title": "Node.js is vulnerable to a net.Server blockList bypass via transferring the server to a Worker"
+    },
+    {
+      "cve": "CVE-2026-144283",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 5.9,
+      "title": "Node.js is vulnerable to an authorization bypass via HTTPS and HTTP/2 requests dispatched after socket.destroy() in a 'secureConnection' listener"
+    },
+    {
+      "cve": "CVE-2026-123873",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 3.3,
+      "title": "Node.js is vulnerable to a Permission Model bypass via v8.setHeapSnapshotNearHeapLimit() writing heap snapshots outside --allow-fs-write"
+    },
+    {
+      "cve": "CVE-2026-143940",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.8,
+      "title": "Node.js is vulnerable to a client certificate revocation bypass via a certificate-less SNI context that sets only crl"
+    },
+    {
+      "cve": "CVE-2026-143946",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.3,
+      "title": "Node.js is vulnerable to a Permission Model bypass in fs.readFile() and fs.writeFile() via a Buffer path changed between check and use"
+    },
+    {
+      "cve": "CVE-2026-143947",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.8,
+      "title": "Node.js is vulnerable to an mTLS authorization bypass via external TLS session cache resumption across SNI contexts"
+    },
+    {
+      "cve": "CVE-2026-144276",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.8,
+      "title": "Node.js is vulnerable to a certificate pinning bypass via http.request() with an https.Agent reusing connections or TLS sessions"
+    },
+    {
+      "cve": "CVE-2026-144277",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.3,
+      "title": "Node.js is vulnerable to TLS hostname verification bypass via resuming a session from a connection that failed checkServerIdentity"
+    },
+    {
+      "cve": "CVE-2026-143884",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 5.9,
+      "title": "Node.js is vulnerable to HTTP/2 session and socket exhaustion via a peer protocol error after GOAWAY"
+    },
+    {
+      "cve": "CVE-2026-143936",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 5.9,
+      "title": "Node.js is vulnerable to HTTP/2 memory exhaustion via inbound DATA that bypasses maxSessionMemory"
+    },
+    {
+      "cve": "CVE-2026-143937",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.8,
+      "title": "Node.js is vulnerable to a TLS-PSK authentication bypass via session resumption across sockets sharing a SecureContext"
+    },
+    {
+      "cve": "CVE-2026-143938",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.8,
+      "title": "Node.js is vulnerable to a per-host mTLS authorization bypass via an SNI context with an empty ca list falling back to the default CA"
+    },
+    {
+      "cve": "CVE-2026-144275",
+      "watch": [
+        "Node.js"
+      ],
+      "cvss": 6.2,
+      "title": "Node.js is vulnerable to proxy credential disclosure via unparsable proxy URLs in ERR_PROXY_INVALID_CONFIG messages"
+    },
+    {
+      "cve": "CVE-2026-146838",
+      "watch": [
+        "glibc"
+      ],
+      "cvss": 7.4,
+      "title": "Potential buffer overflow in wcrtomb and wcsrtombs with the CP1255 charset"
+    },
+    {
+      "cve": "CVE-2026-146837",
+      "watch": [
+        "glibc"
+      ],
+      "cvss": 7.0,
+      "title": "catopen: Directory traversal via the LANG environment variable"
+    },
+    {
+      "cve": "CVE-2026-145112",
+      "watch": [
+        "glibc"
+      ],
+      "cvss": 3.7,
+      "title": "Double free after allocation failure in regcomp and regexec"
+    }
+  ]
+}

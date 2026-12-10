@@ -1,0 +1,60 @@
+{
+  "status": "ok",
+  "scanned_lockfiles": 4,
+  "total_findings": 1,
+  "services": [
+    {
+      "service": "alpha-match",
+      "lockfiles": [
+        "alpha-match/Backend/Api-Server/gradle.lockfile",
+        "alpha-match/Backend/Batch-Server/gradle.lockfile",
+        "alpha-match/Demo-Python/requirements.txt",
+        "alpha-match/Frontend/Front-Server/package-lock.json"
+      ],
+      "packages": 1014,
+      "findings": [
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.9",
+          "id": "GHSA-3924-r96c-gp9w",
+          "aliases": [
+            "CVE-2026-141514"
+          ],
+          "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+          "severity": "3.7",
+          "fixed": [
+            "11.0.10"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
+        }
+      ],
+      "count": 1,
+      "by_package": [
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.9",
+          "advisories": [
+            "GHSA-3924-r96c-gp9w"
+          ],
+          "cves": [
+            "CVE-2026-141514"
+          ],
+          "max_cvss": 3.7,
+          "fix_to": "11.0.10",
+          "count": 1
+        }
+      ],
+      "high_or_above_packages": 0,
+      "delta": {
+        "since": "2026-12-09",
+        "first_seen": false,
+        "new": [],
+        "new_advisories": {},
+        "resolved": [],
+        "unchanged": 1
+      }
+    }
+  ]
+}

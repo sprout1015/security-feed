@@ -74,9 +74,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Show your Symfony expertise
-Peruse our complete Symfony & PHP solutions catalog for your web development needs.
-No stress: we've got you covered with our 141 automated quality checks of your code
+Code consumes server resources. Blackfire tells you how
+Get your Symfony expertise recognized
+Be trained by SensioLabs experts (2 to 6 day sessions -- French or English).
 CLOSE
 Search Symfony Docs
 Search

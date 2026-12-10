@@ -1,0 +1,239 @@
+{
+  "count": 27,
+  "cves": {
+    "CVE-2026-106165": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-121991": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-124275": {
+      "state": "PUBLISHED",
+      "title": "kube-apiserver remote code execution via data race",
+      "cvss": {
+        "score": 8.0,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Kubernetes/kube-apiserver: 1.37.0 ~ <1.37.4, 1.36.0 ~ <1.36.8, 1.35.0 ~ <1.35.12, 1.11.0 ~ <1.35.0",
+        "Kubernetes/client-go: 0.37.0 ~ <0.37.4, 0.36.0 ~ <0.36.8, 0.35.0 ~ <0.35.12, <0.35.0"
+      ],
+      "description": "A security issue was discovered in Kubernetes where an authenticated user who can create or update a CustomResourceDefinition, and read its custom resources, may be able to execute arbitrary code as the kube-apiserver process. The vulnerable code path is reached only through a CustomResourceDefiniti"
+    },
+    "CVE-2026-126533": {
+      "state": "PUBLISHED",
+      "title": "crafted owner references can disclose the garbage collector's service account token",
+      "cvss": {
+        "score": 8.8,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Kubernetes/kube-controller-manager: 1.37.0 ~ <1.37.4, 1.36.0 ~ <1.36.8, 1.35.0 ~ <1.35.12, 1.12.0 ~ <1.35.0",
+        "Kubernetes/client-go: 0.37.0 ~ <0.37.4, 0.36.0 ~ <0.36.8, 0.35.0 ~ <0.35.12, 0.16.0 ~ <0.35.0"
+      ],
+      "description": "A security issue was discovered in Kubernetes where an authenticated user who can create resources and control Services, Pods, or Nodes may be able to obtain the kube-controller-manager garbage collector's service account token. The garbage collector can get, list, watch, update, patch, and delete a"
+    },
+    "CVE-2026-128881": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-130807": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-130902": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-133289": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133291": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133292": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/Microsoft.AspNetCore.Mvc.NewtonsoftJson: 1.0.0 ~ <10.0.16"
+      ],
+      "description": "Inefficient algorithmic complexity in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-133298": {
+      "state": "PUBLISHED",
+      "title": "ASP.NET Core Denial of Service Vulnerability",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Microsoft/.NET 10.0 installed on Linux: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Mac OS: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 10.0 installed on Windows: 10.0.0 ~ <10.0.16",
+        "Microsoft/.NET 11.0 installed on Linux: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Mac OS: 11.0.0-preview.1 ~ <11.0.1",
+        "Microsoft/.NET 11.0 installed on Windows: 11.0.0-preview.1 ~ <11.0.1"
+      ],
+      "description": "Allocation of resources without limits or throttling in ASP.NET Core allows an unauthorized attacker to deny service over a network."
+    },
+    "CVE-2026-135118": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-136280": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-137663": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_core_module vulnerability",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 0.8.21 ~ <*",
+        "F5/NGINX Plus: 37.1.0 ~ <37.3.2.1, 37.0.0 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "Description\n\nNGINX Plus or NGINX Open Source has a vulnerability when it is configured with a feature that issues subrequests (such as SSI, mirror, auth_request, or addition). A subrequest created while the request body is being discarded inherits the body-discard state. When that subrequest is fina"
+    },
+    "CVE-2026-137827": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-137884": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-138782": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-138785": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-140065": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-141128": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_core_module vulnerability",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 1.13.0 ~ <*",
+        "F5/NGINX Plus: 37.1.0 ~ <37.3.2.1, 37.0.0 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "Description\n\n\nNGINX Plus and NGINX Open Source have a vulnerability when configured with Transport Layer Security (TLS). During a TLS session, SSL_read() may need to write data, notably when processing TLS 1.3 post-handshake messages such as a client-initiated KeyUpdate that requires a server respon"
+    },
+    "CVE-2026-141132": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_core_module vulnerability",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 1.23.0 ~ <*",
+        "F5/NGINX Plus: 37.1.0.1 ~ <37.3.2.1, 37.0.0.1 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "This issue affects NGINX Plus or NGINX Open Source configurations that use the underscores_in_headers directive with proxying to FastCGI, uWsgi, or SCGI backends. With this configuration, a specially crafted request can result in memory buffer overflow. This vulnerability may allow a remote, unauthe"
+    },
+    "CVE-2026-141133": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_core_module vulnerability",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 0.7.44 ~ <*",
+        "F5/NGINX Plus: 37.1.0.1 ~ <37.3.2.1, 37.0.0.1 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "When NGINX Plus or NGINX Open Source has the root or alias directives built from a variable that contains a null character, NGINX copies the resulting path with a routine that stops at the null while preserving the original length, leaving the remainder of the path buffer uninitialized but counted a"
+    },
+    "CVE-2026-141135": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_core_module vulnerability",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 1.25.0 ~ <*",
+        "F5/NGINX Plus: 37.1.0.1 ~ <37.3.2.1, 37.0.0.1 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "This issue affects NGINX Plus and NGINX Open Source configurations that serve HTTP/3 over QUIC and enable Online Certificate Status Protocol (OCSP) stapling (ssl_stapling) or client-certificate OCSP validation (ssl_ocsp). When the Transport Layer Security (TLS) handshake requires an OCSP lookup, NGI"
+    },
+    "CVE-2026-141138": {
+      "state": "PUBLISHED",
+      "title": "NGINX ngx_http_mp4_module vulnerability",
+      "cvss": {
+        "score": 4.8,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "F5/NGINX Open Source: 1.31.0 ~ <1.31.11, 1.30.0 ~ <1.30.9, 1.21.4 ~ <*",
+        "F5/NGINX Plus: 37.1.0.1 ~ <37.3.2.1, 37.0.0.1 ~ <37.0.10.1, R36 ~ <*, R35 ~ <*, R34 ~ <*, R33 ~ <*"
+      ],
+      "description": "When NGINX Plus or NGINX Open Source is configured to serve files with the ngx_http_mp4_module module using the mp4 directive, a specially crafted MP4 file requested with a start or end argument can cause a worker process to write up to 8 bytes past the end of a heap-allocated buffer. The crafted fi"
+    },
+    "CVE-2026-141404": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-18140": {
+      "state": "PUBLISHED",
+      "title": "Uncontrolled recursion in the aws-smithy-json unknown-key skip path allows unauthenticated remote denial of service in smithy-rs generated servers",
+      "cvss": {
+        "score": 8.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "AWS/aws-smithy-json: 0.32.0 ~ <=0.62.6"
+      ],
+      "description": "Uncontrolled recursion in the unknown-key skip path of the aws-smithy-json runtime crate before 0.62.7, which the smithy-rs code generator invokes from every generated struct deserializer, might allow remote unauthenticated users to cause a denial of service (process abort via stack exhaustion) via "
+    },
+    "CVE-2026-58577": {
+      "error": "HTTP 404"
+    }
+  }
+}

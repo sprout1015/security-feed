@@ -1,0 +1,23 @@
+--- yesterday
++++ 2026-12-10
+@@ -11,5 +11,5 @@
+ <description>
+ <p>We are pleased to announce the release of Ruby 4.1.0-preview2.
+-Ruby 4.0 introduces Ractor local GC, Windows support of YJIT, autoload_relative,
++Ruby 4.1 introduces Ractor local GC, Windows support of YJIT, autoload_relative,
+ and adds many improvements.</p>
+ <h2 id="ractor-improvements">Ractor improvements</h2>
+@@ -382,5 +382,5 @@
+ <p>We only list stdlib changes that are notable feature changes.</p>
+ <p>Other changes are listed in the following sections. We also listed release
+-history from the previous bundled version that is Ruby 3.4.0 if it has GitHub
++history from the previous bundled version that is Ruby 4.0.0 if it has GitHub
+ releases.</p>
+ <h3 id="the-following-bundled-gems-are-promoted-from-default-gems">The following bundled gems are promoted from default gems.</h3>
+@@ -676,5 +676,5 @@
+ </ul>
+ <h3 id="rubygems-and-bundler">RubyGems and Bundler</h3>
+-<p>Ruby 4.0 bundled RubyGems and Bundler version 4. see the following links for details.</p>
++<p>Ruby 4.1 bundled RubyGems and Bundler version 4. see the following links for details.</p>
+ <h2 id="supported-platforms">Supported platforms</h2>
+ <ul>

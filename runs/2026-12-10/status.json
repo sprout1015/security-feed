@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-10",
+  "finished_at": "2026-12-10T11:38:44+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 10,
+    "noise": 3,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 5
+  },
+  "cve": {
+    "status": "ok",
+    "new": 1663,
+    "hits": 4
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 1
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 10,
+    "new_kev": [],
+    "cve_hits": 4,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "레이더 기준 통과 CVE: CVE-2026-143948, CVE-2026-143941, CVE-2026-143942, CVE-2026-143943",
+      "nodejs-vuln-rss: 식별자 없는 새 줄 3개(새 공지인지 판단 필요)"
+    ],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}

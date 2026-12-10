@@ -13,7 +13,7 @@
       <title>Ruby 4.1.0-preview2 Released</title>
       <description>
 &lt;p&gt;We are pleased to announce the release of Ruby 4.1.0-preview2.
-Ruby 4.0 introduces Ractor local GC, Windows support of YJIT, autoload_relative,
+Ruby 4.1 introduces Ractor local GC, Windows support of YJIT, autoload_relative,
 and adds many improvements.&lt;/p&gt;
 
 &lt;h2 id=&quot;ractor-improvements&quot;&gt;Ractor improvements&lt;/h2&gt;
@@ -377,7 +377,7 @@ parser of the running interpreter.  [&lt;a href=&quot;https://bugs.ruby-lang.org
 &lt;p&gt;We only list stdlib changes that are notable feature changes.&lt;/p&gt;
 
 &lt;p&gt;Other changes are listed in the following sections. We also listed release
-history from the previous bundled version that is Ruby 3.4.0 if it has GitHub
+history from the previous bundled version that is Ruby 4.0.0 if it has GitHub
 releases.&lt;/p&gt;
 
 &lt;h3 id=&quot;the-following-bundled-gems-are-promoted-from-default-gems&quot;&gt;The following bundled gems are promoted from default gems.&lt;/h3&gt;
@@ -639,7 +639,7 @@ releases.&lt;/p&gt;
 
 &lt;h3 id=&quot;rubygems-and-bundler&quot;&gt;RubyGems and Bundler&lt;/h3&gt;
 
-&lt;p&gt;Ruby 4.0 bundled RubyGems and Bundler version 4. see the following links for details.&lt;/p&gt;
+&lt;p&gt;Ruby 4.1 bundled RubyGems and Bundler version 4. see the following links for details.&lt;/p&gt;
 
 &lt;h2 id=&quot;supported-platforms&quot;&gt;Supported platforms&lt;/h2&gt;
 
