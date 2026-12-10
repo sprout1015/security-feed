@@ -1,0 +1,37 @@
+--- yesterday
++++ 2026-12-11
+@@ -99,5 +99,5 @@
+ The list of changes is recorded in the ChangeLog.
+ 18 Nov 2026
+-Upcoming Critical PHP Security Release
++SecurityUpcoming Critical PHP Security Release
+ The PHP security team announces upcoming security releases
+ scheduled for Thursday, 19 November 2026, between 14:00 and
+@@ -133,5 +133,5 @@
+ Thank you for helping us make PHP better.
+ 26 Oct 2026
+-Updated PHP Windows builds for Brotli security fix
++SecurityUpdated PHP Windows builds for Brotli security fix
+ The PHP team announces updated Windows builds:
+ PHP 8.5.12-1, 8.4.27-1, 8.3.36-1 and 8.2.35-1.
+@@ -149,5 +149,5 @@
+ downloads page.
+ 23 Oct 2026
+-Informational advisory: Session upload progress
++SecurityInformational advisory: Session upload progress
+ We suggest you set session.upload_progress.enabled=0 until the
+ next regular bugfix release, to fully protect from an unlikely RCE vector.
+@@ -167,5 +167,5 @@
+ CVE-2026-115560 with the next release.
+ 21 Oct 2026
+-Security advisory: Critical remote code execution vulnerabilities, update now
++SecuritySecurity advisory: Critical remote code execution vulnerabilities, update now
+ PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 fix two critical vulnerabilities that can allow unauthenticated remote code execution. All PHP users are strongly encouraged to update immediately.
+ Who is at risk: all PHP installations serving web requests, including PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed. We consider the risk highest for mod_php, with a demonstrated exploit where an unauthenticated request can trigger the attack before any application code runs.
+@@ -254,5 +254,5 @@
+ The list of changes is recorded in the ChangeLog.
+ 20 Oct 2026
+-Upcoming Critical PHP Security Release
++SecurityUpcoming Critical PHP Security Release
+ The PHP security team would like to give advance notice of an
+ upcoming security release.

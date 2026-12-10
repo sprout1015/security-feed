@@ -74,9 +74,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Code consumes server resources. Blackfire tells you how
-Get your Symfony expertise recognized
+Online Symfony certification, take it now!
 Be trained by SensioLabs experts (2 to 6 day sessions -- French or English).
+Save your teams and projects before they sink
 CLOSE
 Search Symfony Docs
 Search

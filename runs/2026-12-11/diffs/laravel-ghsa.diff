@@ -1,0 +1,358 @@
+--- yesterday
++++ 2026-12-11
+@@ -31,5 +31,5 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.46.0"
+ }
+ ],
+@@ -58,5 +58,5 @@
+ "patched_versions": ">=12.76.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<12.76.0"
++"vulnerable_version_range": ">=12.0.0, <12.76.0"
+ },
+ {
+@@ -67,5 +67,5 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">=13.0.0, < 13.46.0"
+ }
+ ],
+@@ -103,5 +103,5 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.46.0"
+ }
+ ],
+@@ -139,5 +139,5 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.46.0"
+ }
+ ],
+@@ -175,5 +175,5 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.46.0"
+ }
+ ],
+@@ -189,5 +189,5 @@
+ "CWE-943"
+ ],
+-"description": "### Summary\r\n\r\nIf user input is passed as the second argument of whereRelation('rel', 'col', $input), wherePivot('col', $input) or whereNot('col', $input), the input ends up in the operator slot instead of being treated as the value. With $input = \"<>\" or \"!=\" the condition turns into IS NOT NULL and matches every row. Plain where('col', $input) is not affected, which is why most developers don't expect this from the other helpers.\r\n\r\n### Impact\r\n\r\nThis is a logic bypass in the query, not SQL injection. The value is still bound. Only the operator changes, and only to the operators Laravel already allows.\r\n\r\nFixed in https://github.com/laravel/framework/pull/62807",
++"description": "### Summary\r\n\r\nIf user input is passed as the second argument of whereRelation('rel', 'col', $input), wherePivot('col', $input) or whereNot('col', $input), the input ends up in the operator slot instead of being treated as the value. With $input = \"<>\" or \"!=\" the condition turns into IS NOT NULL and matches every row. Plain where('col', $input) is not affected, which is why most developers don't expect this from the other helpers.\r\n\r\n### Impact\r\n\r\nThis is a logic bypass in the query, not SQL injection. The value is still bound. Only the operator changes, and only to the operators Laravel already allows.\r\n\r\nFixed in \r\n- https://github.com/laravel/framework/pull/62807\r\n- https://github.com/laravel/framework/pull/62883",
+ "ghsa_id": "GHSA-4829-mfp9-g3rr",
+ "html_url": "https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr",
+@@ -195,5 +195,5 @@
+ "severity": "medium",
+ "summary": "Operator injection in the two-argument form of whereRelation(), wherePivot() and whereNot()",
+-"updated_at": "2026-12-09T09:22:01Z",
++"updated_at": "2026-12-10T17:31:23Z",
+ "vulnerabilities": [
+ {
+@@ -204,5 +204,14 @@
+ "patched_versions": ">=13.46.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.46.0"
++"vulnerable_version_range": ">=13.0.0, <13.46.0"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": "12.77.0",
++"vulnerable_functions": [],
++"vulnerable_version_range": "<12.77.0"
+ }
+ ],
+@@ -278,5 +287,5 @@
+ "patched_versions": ">=13.45.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.45.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.45.0"
+ }
+ ],
+@@ -341,5 +350,5 @@
+ "patched_versions": ">=13.45.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.45.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.45.0"
+ }
+ ],
+@@ -377,5 +386,5 @@
+ "patched_versions": ">=13.45.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.45.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.45.0"
+ }
+ ],
+@@ -415,5 +424,5 @@
+ "patched_versions": ">=13.44.1",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.44.1"
++"vulnerable_version_range": ">= 13.0.0, < 13.44.1"
+ }
+ ],
+@@ -442,5 +451,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -478,5 +487,5 @@
+ "patched_versions": ">=13.38.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.38.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.38.0"
+ },
+ {
+@@ -543,5 +552,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -581,5 +590,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -628,5 +637,5 @@
+ "patched_versions": ">=13.26.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.26.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.26.0"
+ }
+ ],
+@@ -658,5 +667,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -696,5 +705,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -744,5 +753,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ }
+ ],
+@@ -773,5 +782,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -809,5 +818,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -845,5 +854,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -881,5 +890,5 @@
+ "patched_versions": ">=13.26.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.26.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.26.0"
+ },
+ {
+@@ -928,5 +937,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ }
+ ],
+@@ -955,5 +964,5 @@
+ "patched_versions": ">=13.24.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.24.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.24.0"
+ },
+ {
+@@ -993,5 +1002,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -1029,5 +1038,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -1065,5 +1074,5 @@
+ "patched_versions": ">=13.43.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.43.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.43.0"
+ },
+ {
+@@ -1193,5 +1202,5 @@
+ "severity": "low",
+ "summary": "Task Output Injection - Concurrency Process ",
+-"updated_at": "2026-11-13T18:42:16Z",
++"updated_at": "2026-12-10T18:15:16Z",
+ "vulnerabilities": [
+ {
+@@ -1202,5 +1211,5 @@
+ "patched_versions": ">=v13.40.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<v13.40.0"
++"vulnerable_version_range": ">= 13.0.0, <v13.40.0"
+ }
+ ],
+@@ -1227,16 +1236,16 @@
+ "name": "laravel/framework"
+ },
+-"patched_versions": ">= 12.68.0",
+-"vulnerable_functions": [],
+-"vulnerable_version_range": ">= 12.45.0"
+-},
+-{
+-"package": {
+-"ecosystem": "composer",
+-"name": "laravel/framework"
+-},
+-"patched_versions": ">= 13.27.0",
+-"vulnerable_functions": [],
+-"vulnerable_version_range": "< 13.27.0"
++"patched_versions": "12.68.0",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">= 12.45.0, < 12.68.0"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": "13.27.0",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">= 13.0.0, < 13.27.0"
+ }
+ ],
+@@ -1265,5 +1274,5 @@
+ "patched_versions": ">=13.29.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.29.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.29.0"
+ },
+ {
+@@ -1274,5 +1283,14 @@
+ "patched_versions": ">=12.68.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<12.68.0"
++"vulnerable_version_range": ">= 12.0.0, < 12.68.0"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": ">=11.56.1",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">= 11.0.0, < 11.56.1"
+ },
+ {
+@@ -1283,5 +1301,5 @@
+ "patched_versions": ">=10.50.4",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": ">=10.0.0, <10.50.4 "
++"vulnerable_version_range": "< 10.50.4"
+ }
+ ],
+@@ -1321,5 +1339,5 @@
+ "patched_versions": ">=v13.30.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<v13.30.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.30.0"
+ }
+ ],
+@@ -1350,5 +1368,5 @@
+ "patched_versions": ">=13.12.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<13.12.0"
++"vulnerable_version_range": ">= 13.0.0, < 13.12.0"
+ },
+ {
+@@ -1379,5 +1397,5 @@
+ "severity": "high",
+ "summary": "CRLF injection in default email rule ",
+-"updated_at": "2026-06-01T08:23:09Z",
++"updated_at": "2026-12-10T18:21:06Z",
+ "vulnerabilities": [
+ {
+@@ -1388,5 +1406,5 @@
+ "patched_versions": ">= 13.10.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "<= 13.9.0"
++"vulnerable_version_range": ">= 13.0.0, <= 13.9.0"
+ },
+ {
+@@ -1397,5 +1415,5 @@
+ "patched_versions": ">= 12.60.0",
+ "vulnerable_functions": [],
+-"vulnerable_version_range": "< 12.60.0"
++"vulnerable_version_range": ">= 12.0.0, < 12.60.0"
+ }
+ ],
+@@ -1422,7 +1440,25 @@
+ "name": "laravel/framework"
+ },
+-"patched_versions": "12.1.1,11.44.1",
+-"vulnerable_functions": [],
+-"vulnerable_version_range": "<11.44.1,>=12,<12.1.1"
++"patched_versions": "12.1.1",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">= 12.0.0, < 12.1.1"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": "11.44.1",
++"vulnerable_functions": [],
++"vulnerable_version_range": ">= 11.0.0, < 11.44.1"
++},
++{
++"package": {
++"ecosystem": "composer",
++"name": "laravel/framework"
++},
++"patched_versions": "10.48.29",
++"vulnerable_functions": [],
++"vulnerable_version_range": "< 10.48.29"
+ }
+ ],

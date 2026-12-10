@@ -1,0 +1,16 @@
+--- yesterday
++++ 2026-12-11
+@@ -99,4 +99,6 @@
+ | Critical Security Patch Update
+ | Latest Version/Date
++| </security-alerts/cspudec2026.html> Critical Security Patch Update - December 2026 - Pre-Release Announcement
++| Pre-Release
+ | </security-alerts/cspunov2026.html> Critical Security Patch Update - November 2026
+ | Rev 2, 4 December 2026
+@@ -138,5 +140,5 @@
+ | Latest Version/Date
+ | </security-alerts/bulletinoct2026.html> Solaris Third Party Bulletin - October 2026
+-| Rev 1, 20 October 2026
++| Rev 2, 8 December 2026
+ | </security-alerts/bulletinjul2026.html> Solaris Third Party Bulletin - July 2026
+ | Rev 2, 21 September 2026

@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-10T02:24:14.474Z",
+  "until_utc": "2026-12-10T20:41:23.144Z",
+  "new_cves": 766,
+  "fetch_errors": 0,
+  "watch_matched": 7,
+  "below_threshold": 7,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-149763",
+      "watch": [
+        "sudo"
+      ],
+      "cvss": 8.7,
+      "title": "Sudo 1.9.8 through 1.9.17p2 NULL Pointer Dereference in sudo_logsrvd via RestartMessage"
+    },
+    {
+      "cve": "CVE-2026-145928",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "fbdev: smscufx: allocate the size advertised in smem_len"
+    },
+    {
+      "cve": "CVE-2026-145927",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xen/blkback: avoid freeing xenbus-device before end of use"
+    },
+    {
+      "cve": "CVE-2026-145923",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xen/events: take xenbus device reference for events"
+    },
+    {
+      "cve": "CVE-2026-145924",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xen/pciback: fix config space access validation"
+    },
+    {
+      "cve": "CVE-2026-145925",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xen-netback: serialise multicast filter list updates across queues"
+    },
+    {
+      "cve": "CVE-2026-145926",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "xen-netback: reset the hash configuration when the control ring goes away"
+    }
+  ]
+}

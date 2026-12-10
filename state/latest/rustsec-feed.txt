@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-12-09T12:00:00+00:00</updated>
+<updated>2026-12-10T12:00:00+00:00</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,1079 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/>
 <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2026-0663: Vulnerability in gotatun</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0663.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0663.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0663: Vulnerability in gotatun"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">gotatun: oversized UDP datagram stops inbound processing on Windows</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/gotatun/RUSTSEC-2026-0663.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/gotatun/RUSTSEC-2026-0663.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0663">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0663
+</h1>
+<span class="subtitle">
+<p>gotatun: oversized UDP datagram stops inbound processing on Windows</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-04">
+December 4, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/gotatun.html">gotatun</a>
+(<a href="https://crates.io/crates/gotatun">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/udp.html">#udp</a>
+<a href="/keywords/wireguard.html">#wireguard</a>
+<a href="/keywords/windows.html">#windows</a>
+<a href="/keywords/datagram.html">#datagram</a>
+<a href="/keywords/dos.html">#dos</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-144412">CVE-2026-144412</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w">
+https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w
+</a>
+</li>
+<li>
+<a href="https://github.com/mullvad/gotatun/pull/200">
+https://github.com/mullvad/gotatun/pull/200
+</a>
+</li>
+<li>
+<a href="https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c">
+https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>7.5 <span class="tag high">
+HIGH
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.10.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<code>gotatun</code> is the WireGuard tunnel implementation used by Mullvad. On Windows,
+the default transport feeds incoming datagrams into a 4096-byte packet buffer.</p>
+<p>When a datagram exceeds that buffer, Windows reports <code>WSAEMSGSIZE</code>. The receive
+worker propagates this error instead of dropping the datagram, so the producer
+task exits. After queued packets drain, the closed channel becomes a consumer
+error, and the device receive loop ends successfully before the offending
+input reaches packet verification. That exit bypasses fatal-error handling and
+does not restart reception.</p>
+<p>The result is that an unauthenticated sender able to deliver one oversized UDP
+datagram can stop inbound processing for every peer on the device. Reception
+only resumes when the application rebuilds the connection. The optional
+<code>windows-gro</code> path uses a larger batch buffer and is not affected; Linux uses
+a different receive implementation. Network filtering that blocks oversized
+datagrams prevents delivery.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0664: Vulnerability in ark-crypto-primitives</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0664.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0664.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0664: Vulnerability in ark-crypto-primitives"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">`MultiPath::verify` accepts Merkle multi-proofs in which only the first opening is valid</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ark-crypto-primitives/RUSTSEC-2026-0664.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ark-crypto-primitives/RUSTSEC-2026-0664.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0664">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0664
+</h1>
+<span class="subtitle">
+<p>
+<code>MultiPath::verify</code> accepts Merkle multi-proofs in which only the first opening is valid</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/ark-crypto-primitives.html">ark-crypto-primitives</a>
+(<a href="https://crates.io/crates/ark-crypto-primitives">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/merkle-tree.html">#merkle-tree</a>
+<a href="/keywords/multi-proof.html">#multi-proof</a>
+<a href="/keywords/forgery.html">#forgery</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-h586-79f8-86p4">GHSA-h586-79f8-86p4</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/arkworks-rs/crypto-primitives/pull/185">
+https://github.com/arkworks-rs/crypto-primitives/pull/185
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>7.5 <span class="tag high">
+HIGH
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>^0.5.1</code>
+</li>
+<li>
+<code>&#62;=0.6.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.5.0-alpha.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>ark_crypto_primitives::merkle_tree::MultiPath::verify</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.5.0-alpha.0, &#60;0.5.1</code>
+</li>
+<li>
+<code>&#62;=0.6.0, &#60;0.6.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<code>ark_crypto_primitives::merkle_tree::MultiPath::verify</code> checks several Merkle
+openings at once. To avoid recomputing the part of an authentication path that
+is shared with a previous path, it keeps a lookup table of the inner-node hashes
+it has already computed.</p>
+<p>When the lookup table already contained an entry for a node, <code>verify</code> used the
+cached hash and never compared it with the hash derived from the current leaf
+and its siblings. All paths of a multi-proof share at least the root node, so
+once the first opening had been verified, every later opening in the same
+<code>MultiPath</code> was accepted regardless of the leaf it claimed.</p>
+<p>As a result, an attacker who knows a single valid opening can build a
+<code>MultiPath</code> that makes the verifier accept arbitrary leaves at arbitrary other
+indexes. This breaks the soundness of Merkle multi-proofs.</p>
+<p>Only <code>MultiPath::verify</code> is affected. Single-path proofs (<code>Path::verify</code>) and
+the R1CS gadgets are not affected.</p>
+<p>The issue is fixed in versions 0.5.1 and 0.6.1. Users who cannot upgrade should
+verify each opening separately with <code>Path::verify</code>.</p>
+<p>This issue was found by <a href="https://github.com/tremblaythibaultl">@tremblaythibaultl</a>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0666: Vulnerability in lettre</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0666.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0666.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0666: Vulnerability in lettre"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">Quadratic conversion of line endings allows denial of service</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0666.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0666.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0666">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0666
+</h1>
+<span class="subtitle">
+<p>Quadratic conversion of line endings allows denial of service</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/lettre.html">lettre</a>
+(<a href="https://crates.io/crates/lettre">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/email.html">#email</a>
+<a href="/keywords/cpu.html">#cpu</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-gmj6-vvh3-fc3j">GHSA-gmj6-vvh3-fc3j</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/lettre/lettre/commit/77556cb3c355b15e0b85bc34a5dd257540aed738">
+https://github.com/lettre/lettre/commit/77556cb3c355b15e0b85bc34a5dd257540aed738
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.26</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.10.0-beta.4</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Converting the LF line endings of a <code>String</code> body to CRLF takes a time that
+grows with the square of the number of lines. An attacker who can choose the
+text of a message, like the one of a contact form, can keep a CPU core busy for
+about 13 seconds with 1 MB of line feeds.</p>
+<p>Bodies given as bytes are not affected.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0668: Vulnerability in lettre</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0668.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0668.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0668: Vulnerability in lettre"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">CR and LF in custom header names allow header injection</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0668.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0668.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0668">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0668
+</h1>
+<span class="subtitle">
+<p>CR and LF in custom header names allow header injection</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/lettre.html">lettre</a>
+(<a href="https://crates.io/crates/lettre">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/email.html">#email</a>
+<a href="/keywords/header.html">#header</a>
+<a href="/keywords/injection.html">#injection</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-78ph-rwjq-v9cp">GHSA-78ph-rwjq-v9cp</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/lettre/lettre/commit/5d9518476d5e8eb78bda82db7fad71302562d1eb">
+https://github.com/lettre/lettre/commit/5d9518476d5e8eb78bda82db7fad71302562d1eb
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.26</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.10.0-beta.4</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<code>HeaderName::new_from_ascii</code> accepts a name with a CR or LF in it. An attacker
+who can choose the name of a header can have its value sent under another header
+of their choice, or end the headers there and put text of their own at the start
+of the body.</p>
+<p>Applications that don't take header names from untrusted input are not
+exposed.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0665: Vulnerability in lettre</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0665.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="file-disclosure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0665.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0665: Vulnerability in lettre"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">Path traversal in `FileTransport::read` allows reading emails outside of its directory</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0665.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0665.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0665">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0665
+</h1>
+<span class="subtitle">
+<p>Path traversal in <code>FileTransport::read</code> allows reading emails outside of its directory</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/lettre.html">lettre</a>
+(<a href="https://crates.io/crates/lettre">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/file-disclosure.html">file-disclosure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/file.html">#file</a>
+<a href="/keywords/path-traversal.html">#path-traversal</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9">
+https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.26</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.10.0-beta.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>An attacker who can choose the id given to <code>FileTransport::read</code> or
+<code>AsyncFileTransport::read</code> can have it read the <code>.eml</code> and <code>.json</code> files of that
+name anywhere on the file system, like the emails and envelopes that another
+file transport wrote to another directory.</p>
+<p>Applications that don't pass ids from untrusted input to <code>read</code> are not
+exposed. <code>read</code> is only available with the <code>file-transport-envelope</code> feature.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0667: Vulnerability in lettre</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0667.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0667.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0667: Vulnerability in lettre"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0667.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0667.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0667">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0667
+</h1>
+<span class="subtitle">
+<p>Predictable MIME boundaries on <code>wasm32-unknown-unknown</code> allow MIME part injection</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/lettre.html">lettre</a>
+(<a href="https://crates.io/crates/lettre">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/email.html">#email</a>
+<a href="/keywords/mime.html">#mime</a>
+<a href="/keywords/wasm.html">#wasm</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-8wxc-r622-4fhx">GHSA-8wxc-r622-4fhx</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/lettre/lettre/commit/5fe0d818c17b0680139969720bfa40ec0885b8e8">
+https://github.com/lettre/lettre/commit/5fe0d818c17b0680139969720bfa40ec0885b8e8
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.26</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>On <code>wasm32-unknown-unknown</code> and <code>wasm64-unknown-unknown</code> the boundaries of
+multipart messages are the same in every run. An attacker who can choose the
+text of one part, like the plain text of a <code>multipart/alternative</code>, can end it
+with the boundary and add parts of their own, like an HTML part that mail
+clients show in place of the real one. Generated <code>Message-ID</code>s are the same in
+every run too.</p>
+<p>Applications built for other targets, or that enable the <code>js</code> feature of
+<code>fastrand</code> themselves, are not exposed.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0669: Vulnerability in lettre</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0669.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="format-injection"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0669.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0669: Vulnerability in lettre"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">Line breaks in SMTP command arguments allow SMTP command injection</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0669.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0669.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0669">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0669
+</h1>
+<span class="subtitle">
+<p>Line breaks in SMTP command arguments allow SMTP command injection</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/lettre.html">lettre</a>
+(<a href="https://crates.io/crates/lettre">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/smtp.html">#smtp</a>
+<a href="/keywords/injection.html">#injection</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82">
+https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.26</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>An attacker who controls text that an application passes to an SMTP command,
+like the argument of <code>VRFY</code>, <code>EXPN</code> or <code>HELP</code>, the <code>hello_name</code> of a transport
+or the keyword of a custom <code>MAIL FROM</code> or <code>RCPT TO</code> parameter, can end the
+command with a line break. What follows is read by the server as SMTP commands,
+which can be used to send other messages over the same connection.</p>
+<p>Applications that don't pass untrusted text to these are not exposed.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0670: Unsoundness in ordered_hash_map</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0670.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0670.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0670: Unsoundness in ordered_hash_map"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">`OrderedHashMap::into_iter` moves the map after dropping its inner `HashMap` in place</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ordered_hash_map/RUSTSEC-2026-0670.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ordered_hash_map/RUSTSEC-2026-0670.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0670">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0670
+</h1>
+<span class="subtitle">
+<p>
+<code>OrderedHashMap::into_iter</code> moves the map after dropping its inner <code>HashMap</code> in place</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-11-21">
+November 21, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/ordered_hash_map.html">ordered_hash_map</a>
+(<a href="https://crates.io/crates/ordered_hash_map">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/invalid-value.html">#invalid-value</a>
+<a href="/keywords/dangling-box.html">#dangling-box</a>
+<a href="/keywords/into_iter.html">#into_iter</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://codeberg.org/Kelderon/rs-collections/issues/10">
+https://codeberg.org/Kelderon/rs-collections/issues/10
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.6.2</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>ordered_hash_map::OrderedHashMap::into_iter</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.6.2</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>ordered_hash_map::OrderedHashMap::into_keys</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.6.2</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>ordered_hash_map::OrderedHashMap::into_values</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.6.2</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>ordered_hash_map::OrderedHashSet::into_iter</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.6.2</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>In affected versions, <code>IntoIterator for OrderedHashMap&lt;K, V, S&gt;</code> (also used by <code>into_keys</code>,
+<code>into_values</code> and <code>IntoIterator for OrderedHashSet&lt;T, S&gt;</code>) called <code>ptr::drop_in_place(&amp;mut self.base)</code> and then passed <code>self</code> by
+value to <code>mem::forget</code>. That is a typed move of the whole map, including the already
+dropped <code>base</code> field.</p>
+<p>If the hasher builder <code>S</code> owns a <code>Box</code>, the box has been freed at that point, and moving a
+dangling <code>Box</code> produces an invalid value, which is undefined behaviour even though nothing
+reads through it. Safe code can trigger this with <code>OrderedHashMap::with_hasher</code> (or
+<code>OrderedHashSet::with_hasher</code>) and a <code>BuildHasher</code> that contains a <code>Box</code>. With the default <code>RandomState</code>, or any hasher builder
+that owns no <code>Box</code>, no invalid value is produced.</p>
+<p>Miri reports &quot;constructing invalid value ... encountered a dangling box (use-after-free)&quot; at
+the <code>mem::forget(self)</code> call, under both Stacked Borrows and Tree Borrows. No misbehaviour of
+compiled code has been observed.</p>
+<p>The flaw was corrected in version 0.6.2 by wrapping <code>self</code> in <code>ManuallyDrop</code> instead of
+calling <code>mem::forget</code>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0671: Vulnerability in static-alloc</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0671.html</id>
+<updated>2026-12-10T12:00:00+00:00</updated>
+<category term="memory-corruption"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0671.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0671: Vulnerability in static-alloc"/>
+<published>2026-12-10T12:00:00+00:00</published>
+<summary xml:lang="en">Bump as Allocator::shrink discards increased alignment requirement</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/static-alloc/RUSTSEC-2026-0671.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/static-alloc/RUSTSEC-2026-0671.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0671">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0671
+</h1>
+<span class="subtitle">
+<p>Bump as Allocator::shrink discards increased alignment requirement</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-02">
+December 2, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-10">
+December 10, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/static-alloc.html">static-alloc</a>
+(<a href="https://crates.io/crates/static-alloc">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/memory-corruption.html">memory-corruption</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/use-after-free.html">#use-after-free</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://example.com/">
+https://example.com/
+</a>
+</li>
+<li>
+<a href="https://github.com/197g/static-alloc/issues/96">
+https://github.com/197g/static-alloc/issues/96
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.4.1</code>
+</li>
+<li>
+<code>&#62;=0.3.4, &#60;0.4.0</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;=0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When shrink also requests an alignment greater than the allocation has, i.e.
+<code>ptr.align_offset(alignment) != 0</code>, and the offset would allow for the new
+block to be contained in the old allocation, the implementation would fail to
+return the correct pointer, and instead return a pointer to the start of the
+old allocation. It would, however, still copy the memory to the new offset.</p>
+<p>This can result in memory corruption (consequence of the bug), for instance
+when an invalid representation is created as a result of the copy and general
+undefined behavior due to alignment requirements not being met.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0661: Vulnerability in aws-smithy-json</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0661.html</id>
@@ -145,6 +1218,155 @@ deeply nested JSON to a smithy-rs generated server and exhaust the stack,
 aborting the process. No authentication and no large payload are required.</p>
 <p>The recursion is unbounded, so a small payload is enough. Upgrading to the
 patched release is the only remedy; there is no configuration workaround.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0662: Vulnerability in p521</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0662.html</id>
+<updated>2026-12-09T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0662.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0662: Vulnerability in p521"/>
+<published>2026-12-09T12:00:00+00:00</published>
+<summary xml:lang="en">`p521` can potentially leak private keys used with digest/prehash signing APIs</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/p521/RUSTSEC-2026-0662.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/p521/RUSTSEC-2026-0662.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0662">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0662
+</h1>
+<span class="subtitle">
+<p>
+<code>p521</code> can potentially leak private keys used with digest/prehash signing APIs</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/p521.html">p521</a>
+(<a href="https://crates.io/crates/p521">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/ecdsa.html">#ecdsa</a>
+<a href="/keywords/nonce-reuse.html">#nonce-reuse</a>
+<a href="/keywords/key-recovery.html">#key-recovery</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/RustCrypto/elliptic-curves/pull/2010">
+https://github.com/RustCrypto/elliptic-curves/pull/2010
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/signatures/issues/1450">
+https://github.com/RustCrypto/signatures/issues/1450
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/signatures/pull/1451">
+https://github.com/RustCrypto/signatures/pull/1451
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/signatures/pull/1532">
+https://github.com/RustCrypto/signatures/pull/1532
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.14.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.14.0-rc.15</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<strong>Rotate a P-521 ECDSA key before signing again if any signer used it with
+<code>ecdsa</code> 0.17.0-rc.23 or 0.17.0 to deterministically sign a prehash of 66 bytes
+or more, or if you cannot rule out that use.</strong> Stop all signers sharing the key,
+including older replicas. Upgrade to <code>p521</code> 0.14.1 or later, generate a fresh
+key, and replace or revoke the old signing credential wherever it is trusted.
+Resume signing with the new key only on updated instances.</p>
+<p>
+<strong>Keys used exclusively for ordinary P-521/SHA-512 signing can stay in use.</strong>
+<code>Signer::sign</code> hashes messages of any length to 64 bytes. The same guidance
+applies if every prehash signed deterministically with the key was at most
+65 bytes. Pass the original 64-byte SHA-512 digest to <code>sign_prehash</code>.
+Left-padding it to 66 bytes takes the affected path.</p>
+<p>
+<code>p521</code> 0.14.0-rc.15 and 0.14.0 are affected when their ECDSA signer uses one
+of the two vulnerable <code>ecdsa</code> versions. Check the resolved <code>ecdsa</code> version in
+current and historical <code>Cargo.lock</code> files for every signer that shared the key.
+<code>p521</code> 0.14.1 requires <code>ecdsa</code> 0.17.1 or later. On <code>p521</code> 0.14.0,
+<code>cargo update -p ecdsa --precise 0.17.1</code> also selects the fix. Earlier signing
+history still determines whether the key needs rotation.</p>
+<h2>How the key can be recovered</h2>
+<p>On an affected release, an attacker who obtains signatures on two specially
+chosen long prehashes can force the same RFC 6979 nonce to be used with two
+different ECDSA message scalars. The signatures and known prehashes reveal the
+private key, allowing the attacker to forge signatures. <code>PrehashSigner::sign_prehash</code>
+and <code>SigningKey::sign_prehash_recoverable</code> both take this path. For <code>DigestSigner</code>
+with a fixed cryptographic hash, constructing such a pair by choosing messages
+would require two distinct digest outputs that map to the same nonce input.</p>
+<p>Across the upgrade, signing the same long prehash with the same key can
+produce the same nonce and different message scalars. Anyone who knows the
+prehash and has both signatures can recover the key. This was reproduced using
+only <code>DigestSigner</code> by signing the same message on both versions with SHAKE256
+configured for 66 bytes of output. An old signature on a specially chosen long
+prehash can also share a nonce with an ordinary SHA-512 signature under the
+same key.</p>
+<p>Fresh per-signature randomness avoids this deterministic nonce reuse. ECDH-only
+keys and verification-only deployments do not require key rotation for this issue.
+Existing signatures over long prehashes, including randomized signatures, can
+fail verification after the upgrade. If a key needs rotation, use its replacement
+to re-sign any records.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>
@@ -4486,153 +5708,6 @@ range start index 2147483647 out of range for slice of length 37
 <h2>Remediation</h2>
 <p>Validate record and field lengths before reading, bound offsets against the stream/record size, cap allocations derived from file-supplied counts, and bound parser recursion - ideally by making the read_* helpers return Result instead of unwrap().</p>
 <p>Reported by Copperfault LLC (source review + benign unit-test validation).</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2025-0174: cargo-component is unmaintained</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2025-0174.html</id>
-<updated>2026-12-02T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2025-0174.html" rel="alternate" type="text/html" title="RUSTSEC-2025-0174: cargo-component is unmaintained"/>
-<published>2026-12-02T12:00:00+00:00</published>
-<summary xml:lang="en">cargo-component is unmaintained</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/cargo-component/RUSTSEC-2025-0174.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/cargo-component/RUSTSEC-2025-0174.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2025-0174">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2025-0174
-</h1>
-<span class="subtitle">
-<p>cargo-component is unmaintained</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2025-08-26">
-August 26, 2025
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-02">
-December 2, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/cargo-component.html">cargo-component</a>
-(<a href="https://crates.io/crates/cargo-component">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-<span class="tag info">INFO</span>
-Unmaintained
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/cargo-component/issues/410">
-https://github.com/bytecodealliance/cargo-component/issues/410
-</a>
-</li>
-<li>
-<a href="https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#536298124">
-https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#536298124
-</a>
-</li>
-<li>
-<a href="https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#641391584">
-https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#641391584
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The maintainers of <code>cargo-component</code> no longer have the resources to support the project.
-In the August 26, 2025 discussion about archiving it, Calvin Prewitt confirmed the lack of resources,
-and multiple maintainers supported archiving the repository.
-Pat Hickey reaffirmed the plan to follow through on archiving on November 17, 2026.</p>
-<p>For Rust components targeting WASI, use <code>cargo build --target wasm32-wasip2</code>,
-with the <code>wasi</code> crate for WASI interfaces or <code>wit-bindgen</code> for custom WIT interfaces.
-For other targets, use <code>wit-bindgen</code> to generate bindings and <code>wasm-tools component new</code>
-to convert the resulting core WebAssembly module into a component.
-See the linked maintainer discussion for migration details and differences from <code>cargo-component</code>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0627: cap-async-std is unmaintained</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0627.html</id>
-<updated>2026-12-02T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0627.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0627: cap-async-std is unmaintained"/>
-<published>2026-12-02T12:00:00+00:00</published>
-<summary xml:lang="en">`cap-async-std` has been discontinued</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/cap-async-std/RUSTSEC-2026-0627.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/cap-async-std/RUSTSEC-2026-0627.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0627">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0627
-</h1>
-<span class="subtitle">
-<p>
-<code>cap-async-std</code> has been discontinued</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-01">
-December 1, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-02">
-December 2, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/cap-async-std.html">cap-async-std</a>
-(<a href="https://crates.io/crates/cap-async-std">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-<span class="tag info">INFO</span>
-Unmaintained
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>
-<code>cap-async-std</code> has been discontinued, as it is based on <code>async-std</code> which was
-previously discontinued.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>

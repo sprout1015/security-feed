@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-11
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-09T12:00:00+00:00</updated>
++<updated>2026-12-10T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,1077 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0663: Vulnerability in gotatun</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0663.html</id>
++<updated>2026-12-10T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0663.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0663: Vulnerability in gotatun"/>
++<published>2026-12-10T12:00:00+00:00</published>
++<summary xml:lang="en">gotatun: oversized UDP datagram stops inbound processing on Windows</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/gotatun/RUSTSEC-2026-0663.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/gotatun/RUSTSEC-2026-0663.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0663">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0663
++</h1>
++<span class="subtitle">
++<p>gotatun: oversized UDP datagram stops inbound processing on Windows</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-04">
++December 4, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-10">
++December 10, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/gotatun.html">gotatun</a>
++(<a href="https://crates.io/crates/gotatun">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/udp.html">#udp</a>
++<a href="/keywords/wireguard.html">#wireguard</a>
++<a href="/keywords/windows.html">#windows</a>
++<a href="/keywords/datagram.html">#datagram</a>
++<a href="/keywords/dos.html">#dos</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-144412">CVE-2026-144412</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w">
++https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w
++</a>
++</li>
++<li>
++<a href="https://github.com/mullvad/gotatun/pull/200">
++https://github.com/mullvad/gotatun/pull/200
++</a>
++</li>
++<li>
++<a href="https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c">
++https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.10.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>gotatun</code> is the WireGuard tunnel implementation used by Mullvad. On Windows,
++the default transport feeds incoming datagrams into a 4096-byte packet buffer.</p>
++<p>When a datagram exceeds that buffer, Windows reports <code>WSAEMSGSIZE</code>. The receive
++worker propagates this error instead of dropping the datagram, so the producer
++task exits. After queued packets drain, the closed channel becomes a consumer
++error, and the device receive loop ends successfully before the offending
++input reaches packet verification. That exit bypasses fatal-error handling and
++does not restart reception.</p>
++<p>The result is that an unauthenticated sender able to deliver one oversized UDP
++datagram can stop inbound processing for every peer on the device. Reception
++only resumes when the application rebuilds the connection. The optional
++<code>windows-gro</code> path uses a larger batch buffer and is not affected; Linux uses
++a different receive implementation. Network filtering that blocks oversized
++datagrams prevents delivery.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0664: Vulnerability in ark-crypto-primitives</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0664.html</id>
++<updated>2026-12-10T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0664.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0664: Vulnerability in ark-crypto-primitives"/>
++<published>2026-12-10T12:00:00+00:00</published>
++<summary xml:lang="en">`MultiPath::verify` accepts Merkle multi-proofs in which only the first opening is valid</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ark-crypto-primitives/RUSTSEC-2026-0664.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ark-crypto-primitives/RUSTSEC-2026-0664.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0664">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0664
++</h1>
++<span class="subtitle">
++<p>
++<code>MultiPath::verify</code> accepts Merkle multi-proofs in which only the first opening is valid</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-09">
++December 9, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-10">
++December 10, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/ark-crypto-primitives.html">ark-crypto-primitives</a>
++(<a href="https://crates.io/crates/ark-crypto-primitives">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/merkle-tree.html">#merkle-tree</a>
++<a href="/keywords/multi-proof.html">#multi-proof</a>
++<a href="/keywords/forgery.html">#forgery</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-h586-79f8-86p4">GHSA-h586-79f8-86p4</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/arkworks-rs/crypto-primitives/pull/185">
++https://github.com/arkworks-rs/crypto-primitives/pull/185
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>^0.5.1</code>
++</li>
++<li>
++<code>&#62;=0.6.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.5.0-alpha.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>ark_crypto_primitives::merkle_tree::MultiPath::verify</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.5.0-alpha.0, &#60;0.5.1</code>
++</li>
++<li>
++<code>&#62;=0.6.0, &#60;0.6.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>ark_crypto_primitives::merkle_tree::MultiPath::verify</code> checks several Merkle
++openings at once. To avoid recomputing the part of an authentication path that
++is shared with a previous path, it keeps a lookup table of the inner-node hashes
++it has already computed.</p>
++<p>When the lookup table already contained an entry for a node, <code>verify</code> used the
++cached hash and never compared it with the hash derived from the current leaf
++and its siblings. All paths of a multi-proof share at least the root node, so
++once the first opening had been verified, every later opening in the same
++<code>MultiPath</code> was accepted regardless of the leaf it claimed.</p>
++<p>As a result, an attacker who knows a single valid opening can build a
++<code>MultiPath</code> that makes the verifier accept arbitrary leaves at arbitrary other
++indexes. This breaks the soundness of Merkle multi-proofs.</p>
++<p>Only <code>MultiPath::verify</code> is affected. Single-path proofs (<code>Path::verify</code>) and
++the R1CS gadgets are not affected.</p>
++<p>The issue is fixed in versions 0.5.1 and 0.6.1. Users who cannot upgrade should
++verify each opening separately with <code>Path::verify</code>.</p>
++<p>This issue was found by <a href="https://github.com/tremblaythibaultl">@tremblaythibaultl</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0666: Vulnerability in lettre</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0666.html</id>
++<updated>2026-12-10T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0666.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0666: Vulnerability in lettre"/>
++<published>2026-12-10T12:00:00+00:00</published>
++<summary xml:lang="en">Quadratic conversion of line endings allows denial of service</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/lettre/RUSTSEC-2026-0666.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/lettre/RUSTSEC-2026-0666.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0666">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0666
++</h1>
++<span class="subtitle">
++<p>Quadratic conversion of line endings allows denial of service</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-09">
++December 9, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-10">
++December 10, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/lettre.html">lettre</a>
++(<a href="https://crates.io/crates/lettre">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/email.html">#email</a>
++<a href="/keywords/cpu.html">#cpu</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-gmj6-vvh3-fc3j">GHSA-gmj6-vvh3-fc3j</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
+... (992줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

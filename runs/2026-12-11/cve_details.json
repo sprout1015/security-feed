@@ -1,0 +1,21 @@
+{
+  "count": 2,
+  "cves": {
+    "CVE-2026-144412": {
+      "state": "PUBLISHED",
+      "title": "GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "mullvad/gotatun: < 0.10.0"
+      ],
+      "description": "GotaTun is a userspace WireGuard implementation in Rust. Prior to 0.10.0, an unauthenticated sender can deliver a UDP datagram larger than the default 4096-byte PacketBufPool to a Windows Device using the built-in non-windows-gro transport. In gotatun/src/device/mod.rs, Connection::set_up passes tha"
+    },
+    "CVE-2026-48041": {
+      "error": "HTTP 404"
+    }
+  }
+}

@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-11
+@@ -3,13 +3,127 @@
+ laravel/framework
+ Security Advisories
+-(53)
+-[HIGH] <https://github.com/advisories/GHSA-c25c-x5r7-2v5m> Laravel: Numeric validation can exhaust resources via extreme exponent input
++(63)
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr> Operator injection in the two-argument form of whereRelation(), wherePivot() and whereNot()
++</security-advisories/PKSA-t3j2-z489-s8s7> PKSA-t3j2-z489-s8s7
++<https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr> GHSA-4829-mfp9-g3rr
++Affected version: >=13.0.0,<13.46.0|<12.77.0
++Reported by:
++Maintainer (via GitHub)
++Reported:
++2026-12-09 09:22 UTC
++Last updated:
++2026-12-10 17:31 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-mgcq-m6gm-6rf9> TrustProxies accepts non-path X-Forwarded-Prefix values, allowing generated URLs and password reset links to point to another host
++</security-advisories/PKSA-3hwq-8887-7jyg> PKSA-3hwq-8887-7jyg
++<https://github.com/laravel/framework/security/advisories/GHSA-mgcq-m6gm-6rf9> GHSA-mgcq-m6gm-6rf9
++Affected version: <12.76.0|>=13.0.0,<13.46.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-09 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-95r9-r7qm-3h5q> Memory exhaustion in validation message formatting via placeholders in wildcard array keys
++</security-advisories/PKSA-5dj2-fd25-jhbd> PKSA-5dj2-fd25-jhbd
++<https://github.com/laravel/framework/security/advisories/GHSA-95r9-r7qm-3h5q> GHSA-95r9-r7qm-3h5q
++Affected version: <12.76.0|>=13.0.0,<13.46.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-09 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf> Unvalidated X-Forwarded-Prefix from trusted proxies allows URL injection into generated URLs and password-reset mail
++</security-advisories/PKSA-wc5q-4dzj-9kcd> PKSA-wc5q-4dzj-9kcd
++<https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf> GHSA-584h-q53v-xhgf
++Affected version: <12.76.0|>=13.0.0,<13.46.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-09 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-ghf7-h74p-xxrm> Unescaped Vite asset tag attributes with trusted X-Forwarded-Prefix allow HTML injection in framework
++</security-advisories/PKSA-xdzw-wz88-g4fr> PKSA-xdzw-wz88-g4fr
++<https://github.com/laravel/framework/security/advisories/GHSA-ghf7-h74p-xxrm> GHSA-ghf7-h74p-xxrm
++Affected version: <12.76.0|>=13.0.0,<13.46.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-09 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-fm9p-5jp3-v552> Open redirect bypass in RedirectResponse::enforceSameOrigin() via backslash URL parser mismatch
++</security-advisories/PKSA-h3t8-9js4-fnmt> PKSA-h3t8-9js4-fnmt
++<https://github.com/laravel/framework/security/advisories/GHSA-fm9p-5jp3-v552> GHSA-fm9p-5jp3-v552
++Affected version: <12.76.0|>=13.0.0,<13.46.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-09 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[LOW] <https://github.com/laravel/framework/security/advisories/GHSA-58jq-583v-r2jw> HTML attribute injection in Markdown mail when Markdown::withSecuredEncoding() is enabled
++</security-advisories/PKSA-831d-m9yh-dqkh> PKSA-831d-m9yh-dqkh
++<https://github.com/laravel/framework/security/advisories/GHSA-58jq-583v-r2jw> GHSA-58jq-583v-r2jw
++Affected version: >=13.0.0,<13.44.1|>=12.14.1,<12.74.0
++Reported by:
++Maintainer (via GitHub)
++Reported:
++2026-12-02 09:56 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-hr84-34m6-4g4j> IP spoofing
++</security-advisories/PKSA-d6ry-5qks-bts3> PKSA-d6ry-5qks-bts3
++<https://github.com/laravel/framework/security/advisories/GHSA-hr84-34m6-4g4j> GHSA-hr84-34m6-4g4j
++Affected version: >13.19.0,<13.45.0
++Reported by:
++Maintainer (via GitHub)
++Reported:
++2026-12-02 09:36 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-c7rh-m4h3-jw44> Distinct validation rule bypass with invalid UTF-8 array keys
++</security-advisories/PKSA-8xww-thk8-8pd2> PKSA-8xww-thk8-8pd2
++<https://github.com/laravel/framework/security/advisories/GHSA-c7rh-m4h3-jw44> GHSA-c7rh-m4h3-jw44
++Affected version: <12.75.0|>=13.0.0,<13.45.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-02 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-jrc9-gpx2-4p3r> Denial of Service using the `distinct` validation rule
++</security-advisories/PKSA-72qz-99bg-gc1h> PKSA-72qz-99bg-gc1h
++<https://github.com/laravel/framework/security/advisories/GHSA-jrc9-gpx2-4p3r> GHSA-jrc9-gpx2-4p3r
++Affected version: <12.75.0|>=13.0.0,<13.45.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-02 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-w89r-9vfr-qfrm> Input validation bypass using `distinct` empty keys
++</security-advisories/PKSA-9k58-88tz-n56v> PKSA-9k58-88tz-n56v
++<https://github.com/laravel/framework/security/advisories/GHSA-w89r-9vfr-qfrm> GHSA-w89r-9vfr-qfrm
++Affected version: <12.75.0|>=13.0.0,<13.45.0
++Reported by:
++Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-12-02 00:00 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[HIGH] <https://github.com/laravel/framework/security/advisories/GHSA-c25c-x5r7-2v5m> Numeric validation can exhaust resources via extreme exponent input
+ </security-advisories/PKSA-7567-ypy7-f3yn> PKSA-7567-ypy7-f3yn
+ <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142610> CVE-2026-142610
+ <https://github.com/advisories/GHSA-c25c-x5r7-2v5m> GHSA-c25c-x5r7-2v5m
+-Affected version: >=13.0.0,<13.44.1|<12.74.0
+-Reported by:
+-GitHub
+-[LOW] <https://github.com/advisories/GHSA-ww2c-pqp9-rvrq> Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback
++Affected version: <12.74.0|>=13.0.0,<13.44.1
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-24 16:11 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[LOW] <https://github.com/laravel/framework/security/advisories/GHSA-ww2c-pqp9-rvrq> Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback
+ </security-advisories/PKSA-sgm8-1xcp-bj7c> PKSA-sgm8-1xcp-bj7c
+ <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142622> CVE-2026-142622
+@@ -17,6 +131,43 @@
+ Affected version: <12.53.0
+ Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-ch34-gjmh-c4hp> Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values
++GitHub, Maintainer (via GitHub)
++Reported:
++2026-11-18 13:25 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-vfxr-r8f8-gfmp> Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition
++</security-advisories/PKSA-ckqv-7yzv-gvdp> PKSA-ckqv-7yzv-gvdp
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142636> CVE-2026-142636
++<https://github.com/advisories/GHSA-vfxr-r8f8-gfmp> GHSA-vfxr-r8f8-gfmp
++Affected version: <12.73.0
++Reported by:
++GitHub, Maintainer (via GitHub)
++Reported:
++2026-11-18 12:40 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-hxc4-wvjf-r59p> File validation bypass via empty input field colliding with an upload in Request::all()
++</security-advisories/PKSA-4zx3-v5y3-4kd2> PKSA-4zx3-v5y3-4kd2
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142641> CVE-2026-142641
++<https://github.com/advisories/GHSA-hxc4-wvjf-r59p> GHSA-hxc4-wvjf-r59p
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-9966-43cq-4mpr> Unescaped bound attributes on Blade dynamic components that resolve to class-based components
++</security-advisories/PKSA-3x2y-3rbt-8qtd> PKSA-3x2y-3rbt-8qtd
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142638> CVE-2026-142638
++<https://github.com/advisories/GHSA-9966-43cq-4mpr> GHSA-9966-43cq-4mpr
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-ch34-gjmh-c4hp> Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values
+ </security-advisories/PKSA-sr9t-nhyt-2gqs> PKSA-sr9t-nhyt-2gqs
+ <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142637> CVE-2026-142637
+@@ -24,6 +175,76 @@
+ Affected version: <12.73.0|>=13.0.0,<13.43.0
+ Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-h84h-g58v-xg2h> Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-559m-v249-7qw2> IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection
++</security-advisories/PKSA-2jm5-zg8t-gmsk> PKSA-2jm5-zg8t-gmsk
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142635> CVE-2026-142635
++<https://github.com/advisories/GHSA-559m-v249-7qw2> GHSA-559m-v249-7qw2
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-6pxv-c29g-cc5h> Eloquent mass-assignment guard bypass via attribute-name normalization mismatch
++</security-advisories/PKSA-qvhs-ry2j-51w5> PKSA-qvhs-ry2j-51w5
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142634> CVE-2026-142634
++<https://github.com/advisories/GHSA-6pxv-c29g-cc5h> GHSA-6pxv-c29g-cc5h
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[LOW] <https://github.com/laravel/framework/security/advisories/GHSA-5xc4-gpwg-p8wq> Markdown secured encoding bypassed when Blade views are cached
++</security-advisories/PKSA-zz6c-99qn-3hnd> PKSA-zz6c-99qn-3hnd
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142626> CVE-2026-142626
++<https://github.com/advisories/GHSA-5xc4-gpwg-p8wq> GHSA-5xc4-gpwg-p8wq
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-cgwv-q695-mj8g> Unbounded $ref chain resolution in Illuminate\JsonSchema\Deserializer allows denial of service
++</security-advisories/PKSA-zqv1-wb2k-m778> PKSA-zqv1-wb2k-m778
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142623> CVE-2026-142623
++<https://github.com/advisories/GHSA-cgwv-q695-mj8g> GHSA-cgwv-q695-mj8g
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-cq3g-fj94-c8p3> Empty array key validation bypass
++</security-advisories/PKSA-nbbk-znnv-3y2b> PKSA-nbbk-znnv-3y2b
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142611> CVE-2026-142611
++<https://github.com/advisories/GHSA-cq3g-fj94-c8p3> GHSA-cq3g-fj94-c8p3
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-wwq3-m3j5-wv66> Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB
++</security-advisories/PKSA-nrwf-drgv-dtyn> PKSA-nrwf-drgv-dtyn
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142643> CVE-2026-142643
++<https://github.com/advisories/GHSA-wwq3-m3j5-wv66> GHSA-wwq3-m3j5-wv66
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-h84h-g58v-xg2h> Quadratic regex backtracking in the decimal validation rule can cause denial of service
+ </security-advisories/PKSA-16fm-tg19-kz9f> PKSA-16fm-tg19-kz9f
+ <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142644> CVE-2026-142644
+@@ -31,20 +252,54 @@
+ Affected version: <12.73.0|>=13.0.0,<13.43.0
+ Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-h2hg-mfj4-rg7q> Laravel: `in` / `Rule::in` validation rule bypass via loose comparison
+-</security-advisories/PKSA-7fhc-d1t3-wccc> PKSA-7fhc-d1t3-wccc
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142649> CVE-2026-142649
+-<https://github.com/advisories/GHSA-h2hg-mfj4-rg7q> GHSA-h2hg-mfj4-rg7q
+-Affected version: >=13.0.0,<13.26.0|<12.67.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-wwq3-m3j5-wv66> Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB
+-</security-advisories/PKSA-nrwf-drgv-dtyn> PKSA-nrwf-drgv-dtyn
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142643> CVE-2026-142643
+-<https://github.com/advisories/GHSA-wwq3-m3j5-wv66> GHSA-wwq3-m3j5-wv66
+-Affected version: <12.73.0|>=13.0.0,<13.43.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-f3ph-5p6j-34xr> Laravel: Nested sometimes validation rules skipped when value is __missing__
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-hv67-wfqj-w9xv> XSS via unescaped Stringable values in Blade component attribute bag
++</security-advisories/PKSA-c3qv-pyjx-rn63> PKSA-c3qv-pyjx-rn63
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142642> CVE-2026-142642
++<https://github.com/advisories/GHSA-hv67-wfqj-w9xv> GHSA-hv67-wfqj-w9xv
++Affected version: <12.73.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-17 14:56 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-v5ch-g375-82r6> Temporary signed URL expiration bypass
++</security-advisories/PKSA-ttj4-387d-f4dg> PKSA-ttj4-387d-f4dg
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142645> CVE-2026-142645
++<https://github.com/advisories/GHSA-v5ch-g375-82r6> GHSA-v5ch-g375-82r6
++Affected version: <12.72.0|>=13.0.0,<13.41.0
++Reported by:
++GitHub, Maintainer (via GitHub)
++Reported:
++2026-11-11 13:52 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-6rv8-qj5v-p8ch> Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters
++</security-advisories/PKSA-z7tc-rpn4-1cc2> PKSA-z7tc-rpn4-1cc2
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142647> CVE-2026-142647
++<https://github.com/advisories/GHSA-6rv8-qj5v-p8ch> GHSA-6rv8-qj5v-p8ch
++Affected version: <12.72.0|>=13.0.0,<13.41.0
++Reported by:
++GitHub, Maintainer (via GitHub)
++Reported:
++2026-11-11 13:51 UTC
++Last updated:
++2026-12-10 14:55 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-cvfq-f547-rv2g> Denial of service in email validation via oversized Unicode domains
++</security-advisories/PKSA-xggw-63vc-6cjz> PKSA-xggw-63vc-6cjz
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142625> CVE-2026-142625
++<https://github.com/advisories/GHSA-cvfq-f547-rv2g> GHSA-cvfq-f547-rv2g
++Affected version: <12.72.0|>=13.0.0,<13.43.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-10 15:47 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[MEDIUM] <https://github.com/laravel/framework/security/advisories/GHSA-f3ph-5p6j-34xr> Nested sometimes validation rules skipped when value is __missing__
+ </security-advisories/PKSA-6gnv-zb3x-x4nv> PKSA-6gnv-zb3x-x4nv
+ <http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142624> CVE-2026-142624
+@@ -52,34 +307,65 @@
+ Affected version: <12.72.0|>=13.0.0,<13.43.0
+ Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-cgwv-q695-mj8g> Laravel: Unbounded $ref chain resolution in Illuminate\JsonSchema\Deserializer allows denial of service
+-</security-advisories/PKSA-zqv1-wb2k-m778> PKSA-zqv1-wb2k-m778
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142623> CVE-2026-142623
+-<https://github.com/advisories/GHSA-cgwv-q695-mj8g> GHSA-cgwv-q695-mj8g
+-Affected version: >=13.0.0,<13.43.0|<12.73.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-hv67-wfqj-w9xv> Laravel: XSS via unescaped Stringable values in Blade component attribute bag
+-</security-advisories/PKSA-c3qv-pyjx-rn63> PKSA-c3qv-pyjx-rn63
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142642> CVE-2026-142642
+-<https://github.com/advisories/GHSA-hv67-wfqj-w9xv> GHSA-hv67-wfqj-w9xv
+-Affected version: <12.73.0|>=13.0.0,<13.43.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-hxc4-wvjf-r59p> Laravel: File validation bypass via empty input field colliding with an upload in Request::all()
+-</security-advisories/PKSA-4zx3-v5y3-4kd2> PKSA-4zx3-v5y3-4kd2
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142641> CVE-2026-142641
+-<https://github.com/advisories/GHSA-hxc4-wvjf-r59p> GHSA-hxc4-wvjf-r59p
+-Affected version: <12.73.0|>=13.0.0,<13.43.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-9966-43cq-4mpr> Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components
+-</security-advisories/PKSA-3x2y-3rbt-8qtd> PKSA-3x2y-3rbt-8qtd
+-<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142638> CVE-2026-142638
+-<https://github.com/advisories/GHSA-9966-43cq-4mpr> GHSA-9966-43cq-4mpr
+-Affected version: <12.73.0|>=13.0.0,<13.43.0
+-Reported by:
+-GitHub
+-[MEDIUM] <https://github.com/advisories/GHSA-gvpq-g4gw-8p4x> Laravel: Storage Signed URL Mode Confusion
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-10 15:47 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[LOW] <https://github.com/laravel/framework/security/advisories/GHSA-63hm-g96r-2m2q> Task Output Injection - Concurrency Process
++</security-advisories/PKSA-yxbx-3c9s-cjt9> PKSA-yxbx-3c9s-cjt9
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-128083> CVE-2026-128083
++<https://github.com/advisories/GHSA-63hm-g96r-2m2q> GHSA-63hm-g96r-2m2q
++Affected version: <12.71.0|>=13.0.0,<13.40.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-11-03 15:08 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[HIGH] <https://github.com/laravel/framework/security/advisories/GHSA-8h64-cpq2-9h2g> Denial of service via crafted JSON request body
++</security-advisories/PKSA-273f-gxck-7gpy> PKSA-273f-gxck-7gpy
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-142612> CVE-2026-142612
++<https://github.com/advisories/GHSA-8h64-cpq2-9h2g> GHSA-8h64-cpq2-9h2g
++Affected version: <12.74.0|>=13.0.0,<13.38.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
++2026-10-20 10:47 UTC
++Last updated:
++2026-12-10 16:35 UTC
++[LOW] <https://github.com/laravel/framework/security/advisories/GHSA-jh5r-qr3c-85q8> XSS in Debug Page Information
++</security-advisories/PKSA-d5tc-s1qs-h781> PKSA-d5tc-s1qs-h781
++<http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102279> CVE-2026-102279
++<https://github.com/advisories/GHSA-jh5r-qr3c-85q8> GHSA-jh5r-qr3c-85q8
++Affected version: <12.69.0|>=13.0.0,<13.30.0
++Reported by:
++GitHub, Maintainer (via GitHub), FriendsOfPHP/security-advisories
++Reported:
+... (417줄 생략. 전체 텍스트: state/latest/laravel-packagist.txt)

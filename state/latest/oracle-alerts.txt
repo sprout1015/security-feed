@@ -98,6 +98,8 @@ Critical Security Patch Updates provide security patches for supported Oracle on
 A pre-release announcement will be published on the Thursday preceding each Critical Security Patch Update release beginning in June 2026.
 | Critical Security Patch Update
 | Latest Version/Date
+| </security-alerts/cspudec2026.html> Critical Security Patch Update - December 2026 - Pre-Release Announcement
+| Pre-Release
 | </security-alerts/cspunov2026.html> Critical Security Patch Update - November 2026
 | Rev 2, 4 December 2026
 | </security-alerts/cspusep2026.html> Critical Security Patch Update - September 2026
@@ -137,7 +139,7 @@ Solaris Third Party Bulletins are used to announce security patches for third pa
 | Solaris Third Party Bulletin
 | Latest Version/Date
 | </security-alerts/bulletinoct2026.html> Solaris Third Party Bulletin - October 2026
-| Rev 1, 20 October 2026
+| Rev 2, 8 December 2026
 | </security-alerts/bulletinjul2026.html> Solaris Third Party Bulletin - July 2026
 | Rev 2, 21 September 2026
 | </security-alerts/bulletinapr2026.html> Solaris Third Party Bulletin - April 2026

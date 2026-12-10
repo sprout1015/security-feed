@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "finished_at": "2026-12-11T05:49:49+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 6,
+    "noise": 5,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 10
+  },
+  "cve": {
+    "status": "ok",
+    "new": 766,
+    "hits": 0
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 1
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 6,
+    "new_kev": [
+      "CVE-2026-23871",
+      "CVE-2026-52910",
+      "CVE-2026-142748",
+      "CVE-2026-145717",
+      "CVE-2026-144435",
+      "CVE-2026-131530"
+    ],
+    "cve_hits": 0,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "oracle-alerts: 식별자 없는 새 줄 3개(새 공지인지 판단 필요)"
+    ],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}
