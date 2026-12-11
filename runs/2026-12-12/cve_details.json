@@ -1,0 +1,528 @@
+{
+  "count": 41,
+  "cves": {
+    "CVE-2026-102748": {
+      "state": "PUBLISHED",
+      "title": "Dgraph: Zero Unauthenticated HTTP Admin removeNode Denial of Service",
+      "cvss": {
+        "score": 9.2,
+        "version": "cvssV4_0",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "dgraph-io/dgraph: < 25.4.0"
+      ],
+      "description": "Dgraph is an open source distributed GraphQL database. Prior to 25.4.0, Dgraph Zero registers administrative HTTP routes on port 6080 without authentication when the administrative interface is enabled. The /removeNode route accepts attacker-controlled id and group values and passes them to Server.R"
+    },
+    "CVE-2026-102941": {
+      "state": "PUBLISHED",
+      "title": "gomarkdown/markdown IsSafeURL panics on short URLs",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "gomarkdown/markdown: < 0.0.0-20260724235538-61af6e1e6971"
+      ],
+      "description": "The package github.com/gomarkdown/markdown is a Go library for parsing Markdown text and rendering as HTML. Prior to 0.0.0-20260724235538-61af6e1e6971, parser.IsSafeURL in parser/parser.go slices url[:nPath] before the len(url) >= nPath guard. A short destination causes a slice-bounds panic when the"
+    },
+    "CVE-2026-135388": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation",
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 3.0.0, < 3.1.13, >= 2.0.0, <= 2.2.12"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.0.0 until 3.1.13, the implementation selected signature verification based on the certificate public key while deriving the digest from the peer-controlled signature scheme without validating that the scheme, key type, and"
+    },
+    "CVE-2026-135389": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: Client authentication bypass through premature DTLS 1.2 session caching",
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 2.1.0, <= 2.2.12, >= 3.0.0, < 3.1.14"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.0 until 3.1.14, a server with a SessionStore saved the session ID and master secret after ClientKeyExchange, before receiving a valid Finished message and before enforcing the configured client-authentication checks. A r"
+    },
+    "CVE-2026-135390": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: Client authentication bypass when client and server connections share a session store",
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 2.1.0, <= 2.2.12, >= 3.0.0, < 3.1.14"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.0 until 3.1.14, a listener performing DTLS 1.2 resumption accepted a session created by an outbound client connection without checking which role created it. A malicious server previously contacted by the application can"
+    },
+    "CVE-2026-135391": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: Oversized peer RSA keys allow excessive CPU consumption during DTLS handshakes",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 3.0.0, < 3.1.13, >= 2.0.0, <= 2.2.12"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.0.0 until 3.1.13, peer certificates were parsed and their RSA public keys were passed to handshake signature and certificate-chain verification without an explicit modulus-size limit. A remote peer can provide a certificat"
+    },
+    "CVE-2026-135392": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: Unbounded handshake cache allows remote memory exhaustion",
+      "cvss": {
+        "score": 8.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 3.0.0, < 3.1.13, >= 2.1.4, <= 2.2.12"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 2.1.4 until 3.1.13, the handshake cache copied and retained submitted messages without deduplicating entries, limiting the entry count, limiting total payload bytes, or stopping new insertions after handshake completion. A r"
+    },
+    "CVE-2026-135393": {
+      "state": "PUBLISHED",
+      "title": "Pion DTLS: Repeated client certificate verification allows excessive CPU consumption during DTLS handshakes",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "pion/dtls: >= 1.2.2, <= 1.5.4, >= 2.0.0, <= 2.2.12, >= 3.0.0, < 3.1.13"
+      ],
+      "description": "Pion DTLS is a Go implementation of Datagram Transport Layer Security. From 1.2.2 until 3.1.13, the server state machine did not distinguish successful processing of the client certificate flight from completion of the handshake, so later traffic could revisit the same cached Certificate, ClientKeyE"
+    },
+    "CVE-2026-137181": {
+      "state": "PUBLISHED",
+      "title": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+      "cvss": {
+        "score": 7.1,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "openfga/openfga: >= 1.10.3, < 1.23.0"
+      ],
+      "description": "OpenFGA is an authorization and permission engine built for developers. From 1.10.3 until 1.23.0, Check and BatchCheck requests, and ListObjects and StreamedListObjects requests when --listObjects-pipeline-enabled=false, can return incorrect authorization results when the model uses relations that d"
+    },
+    "CVE-2026-142651": {
+      "state": "PUBLISHED",
+      "title": "WhoDB: Unauthenticated host file read through forged profile trust",
+      "cvss": {
+        "score": 8.6,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "clidey/whodb: >= 0.47.0, < 0.134.0"
+      ],
+      "description": "WhoDB is an open source database management tool. From 0.47.0 until 0.134.0, legacy Bearer and Token cookie credentials decode attacker-controlled data into Credentials.IsProfile, allowing an unauthenticated requester to forge profile trust and pass allowAllFiles through the shared GORM connection p"
+    },
+    "CVE-2026-144418": {
+      "state": "PUBLISHED",
+      "title": "Istio: BackendTLSPolicy fails open to plaintext on sidecars when its CA reference is unresolved",
+      "cvss": {
+        "score": 6.8,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.29.0, < 1.29.7, >= 1.30.0, < 1.30.4, >= 1.31.0, < 1.31.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.29.0 until 1.29.7, 1.30.4, and 1.31.1, BackendTLSPolicy handling in sidecar proxies fails open when caCertificateRefs cannot be resolved: the upstream TLS transport socket is omitted and traffic is sent in plaintext rathe"
+    },
+    "CVE-2026-144419": {
+      "state": "PUBLISHED",
+      "title": "Istio: AuthorizationPolicy method rules are bypassed over HTTP/2 by changing the method case",
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.29.0, < 1.29.9, >= 1.30.0, < 1.30.6, >= 1.31.0, < 1.31.2"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.29.0 until 1.29.9, 1.30.6, and 1.31.2, AuthorizationPolicy rules using methods in DENY policies or notMethods in ALLOW policies compile to a case-sensitive :method matcher. An HTTP/2 request can change only the method cas"
+    },
+    "CVE-2026-144420": {
+      "state": "PUBLISHED",
+      "title": "Istio: istiod crash (DoS) when a ServiceEntry claims an IP-addressed waypoint's address",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.29.0, < 1.29.9, >= 1.30.0, < 1.30.6, >= 1.31.0, < 1.31.2"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.29.0 until 1.29.9, 1.30.6, and 1.31.2, in ambient mode, RegisterEdsShim uses krt.FetchOne on the ServicesByAddress index to resolve an IP-addressed waypoint owner. A tenant-controlled ServiceEntry.spec.addresses value equ"
+    },
+    "CVE-2026-144421": {
+      "state": "PUBLISHED",
+      "title": "Istio: istiod crash via AuthorizationPolicy with empty to or from entry in ambient mode",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, in ambient mode, handleRule in pilot/pkg/serviceregistry/ambient/authorization.go dereferences missing to.operation or from.source values while converting an AuthorizationPolicy for ztunnel. "
+    },
+    "CVE-2026-145236": {
+      "state": "PUBLISHED",
+      "title": "Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "cvss": {
+        "score": 6.5,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, AuthorizationPolicy conditions using request.headers[:authority] or request.headers[host] pass through a case-sensitive generic header matcher while Envoy routes hosts case-insensitively. A r"
+    },
+    "CVE-2026-145237": {
+      "state": "PUBLISHED",
+      "title": "Istio: Cross-cluster secret disclosure via spoofed CLUSTER_ID in multicluster istiod",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, istiod validates a proxy's Kubernetes token against the cluster named by the clusterid gRPC header but previously trusted the separate node-metadata CLUSTER_ID for cluster-scoped SDS authoriz"
+    },
+    "CVE-2026-145238": {
+      "state": "PUBLISHED",
+      "title": "Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, parseAndValidateDebugRequest in pilot/pkg/xds/debuggen.go ignored errors from url.Parse for an istio.io/debug XDS resource name and dereferenced a nil URL. A malformed name such as %zz sent o"
+    },
+    "CVE-2026-145239": {
+      "state": "PUBLISHED",
+      "title": "Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "cvss": {
+        "score": 5.6,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, AuthorizationPolicy fields source.ipBlocks, source.notIpBlocks, and the source.ip condition compile to direct_remote_ip on the main_internal listener used by ambient waypoints and sidecar HBO"
+    },
+    "CVE-2026-145240": {
+      "state": "PUBLISHED",
+      "title": "Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "cvss": {
+        "score": 7.4,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.8, >= 1.31.0, < 1.31.4"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, sidecar TPROXY mode placed the RELATED,ESTABLISHED conntrack fast path in ISTIO_INBOUND before redirection to Envoy port 15006. Reusing the same source IP and port for a new connection to the"
+    },
+    "CVE-2026-145364": {
+      "state": "PUBLISHED",
+      "title": "Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "cvss": {
+        "score": 8.2,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.31.0, < 1.31.4, >= 1.30.0, < 1.30.8"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, an operator-precedence error in convertPeerAuthentication() in pilot/pkg/serviceregistry/ambient/authorization.go omitted the workload-policy-unset guard from the mesh-level STRICT check. Whe"
+    },
+    "CVE-2026-145366": {
+      "state": "PUBLISHED",
+      "title": "Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "cvss": {
+        "score": 8.2,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, ExtractIDsFromSAN in security/pkg/pki/util/san.go matched GeneralName tag number 6 without checking the ASN.1 class or constructed bit and treated unmapped tags as DNS identities. Wi"
+    },
+    "CVE-2026-145367": {
+      "state": "PUBLISHED",
+      "title": "Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, in ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry attached to a waypoint can resolve to no endpoints. buildCluster then returns nil for the resulting STRICT_DNS or LOGICAL_DNS c"
+    },
+    "CVE-2026-145368": {
+      "state": "PUBLISHED",
+      "title": "Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, an xDS NACK with error_detail for a resource type that the stream never subscribed to causes Proxy.UpdateWatchedResource to invoke its update closure with a nil WatchedResource. The "
+    },
+    "CVE-2026-145369": {
+      "state": "PUBLISHED",
+      "title": "Istio Gateway can bypass strict gateway merging via internal annotations",
+      "cvss": {
+        "score": 6.4,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, the strict gateway merging protection (PILOT_ENABLE_STRICT_GATEWAY_MERGING, enabled by default) identified Kubernetes Gateway API-managed gateways solely by the internal.istio.io/gat"
+    },
+    "CVE-2026-145370": {
+      "state": "PUBLISHED",
+      "title": "Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. Prior to 1.30.9, 1.31.5, and 1.32.1, getRemoteContentWithRetry in pilot/pkg/model/jwks_resolver.go used unbounded io.ReadAll before HTTP status or JWKS validation for remote JWKS and OpenID discovery responses. A principal able "
+    },
+    "CVE-2026-145371": {
+      "state": "PUBLISHED",
+      "title": "Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, in ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry attached to a waypoint can resolve to no endpoints. buildCluster then returns nil for the resulting STRICT_DNS or LOGICAL_DNS c"
+    },
+    "CVE-2026-145372": {
+      "state": "PUBLISHED",
+      "title": "istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "istio/istio: >= 1.30.0, < 1.30.9, >= 1.31.0, < 1.31.5, >= 1.32.0, < 1.32.1"
+      ],
+      "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.9, 1.31.5, and 1.32.1, when Kubernetes Gateway API support is disabled (PILOT_ENABLE_GATEWAY_API=false), istiod calls methods on an uninitialized Gateway API controller without a nil check, causing a nil p"
+    },
+    "CVE-2026-147483": {
+      "state": "PUBLISHED",
+      "title": "http.client accepts responses with conflicting Content-Lengths, enabling response splitting",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Python Software Foundation/CPython: <3.16.0"
+      ],
+      "description": "When http.client parsed a server response with multiple Content-Length headers, it arbitrarily chose one to accept. This could enable response splitting attacks if the client is behind a proxy or similarly deployed."
+    },
+    "CVE-2026-58250": {
+      "state": "PUBLISHED",
+      "title": "NATS Server: Pre-auth server crash via double INFO in leafnode handshake",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "nats-io/nats-server: < 2.11.17, >= 2.12.0-preview.1, < 2.12.8"
+      ],
+      "description": "NATS Server is a high-performance server for NATS.io, the cloud and edge native messaging system. Prior to 2.12.8 and 2.11.17, an unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake by sendin"
+    },
+    "CVE-2026-64858": {
+      "state": "PUBLISHED",
+      "title": "vulnerability-operator: IDOR exposing vulnerability reports via unauthenticated Report Handler",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "ckotzbauer/vulnerability-operator: < 0.28.16"
+      ],
+      "description": "vulnerability-operator scans SBOMs and Images for vulnerabilities. Prior to version 0.28.16, an unauthenticated information-disclosure vulnerability exposes all vulnerability scan reports served by the operator. The /report/ HTTP endpoint mounts a raw http.FileServer over the reports directory (defa"
+    },
+    "CVE-2026-65840": {
+      "state": "PUBLISHED",
+      "title": "Fider: Cross-Tenant Authentication Bypass via Missing tenant_id Filter in getVerificationByKey",
+      "cvss": {
+        "score": 9.6,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "getfider/fider: < 0.36.0"
+      ],
+      "description": "Fider is a feedback portal for feature requests and suggestions. Prior to version 0.36.0, in multi-tenant mode (HOST_MODE=multi), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allo"
+    },
+    "CVE-2026-68548": {
+      "state": "PUBLISHED",
+      "title": "Algernon: Case-insensitive filesystem lets unauthenticated requests bypass /admin,/repo,/data permission-prefix gate",
+      "cvss": {
+        "score": 9.4,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "xyproto/algernon: < 1.17.10"
+      ],
+      "description": "Algernon is a small self-contained pure-Go web server. Prior to version 1.17.10, Algernon's URL-prefix authorization gate matches its protected prefixes (/admin, /repo, /data) with case-sensitive strings.HasPrefix, while the exact same raw req.URL.Path is later resolved against the filesystem. On ca"
+    },
+    "CVE-2026-81193": {
+      "state": "PUBLISHED",
+      "title": "phonenumbers: Remote panic in Parse() via crafted RFC3966 input with `tel:` after `;phone-context=`",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "nyaruka/phonenumbers: < 1.8.1, >= 2.0.0, < 2.0.4"
+      ],
+      "description": "phonenumbers is a Go port of Google's libphonenumber library. Prior to 1.8.1 and 2.0.4, Parse and related entry points can panic when an RFC3966-style input places tel: after a valid ;phone-context= parameter. In buildNationalNumberForParsing in phonenumberutil.go, the independent marker searches ca"
+    },
+    "CVE-2026-81492": {
+      "state": "PUBLISHED",
+      "title": "phonenumbers: Unbounded allocation in Format()/IsValidNumber() via untrusted PhoneNumber.NumberOfLeadingZeros",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "nyaruka/phonenumbers: < 1.8.1, >= 2.0.0, < 2.0.4"
+      ],
+      "description": "phonenumbers is a Go port of Google's libphonenumber library. Prior to 1.8.1 and 2.0.4, GetNationalSignificantNumber in phonenumberutil.go allocates memory using the unbounded PhoneNumber.NumberOfLeadingZeros value when ItalianLeadingZero is true. An attacker who supplies a serialized PhoneNumber th"
+    },
+    "CVE-2026-92542": {
+      "state": "PUBLISHED",
+      "title": "Blind VXLAN injection into encrypted overlay networks from cluster peer",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Docker/Docker Engine: <25.0.19, 26.0.0 ~ <29.8.2",
+        "Docker/Docker Engine overlay network driver: <v25.0.19, v26.0.0 ~ <*",
+        "Moby/Moby overlay network driver: v2.0.0-beta.0 ~ <v2.0.0-beta.25"
+      ],
+      "description": "The firewall rules which mark VXLAN datagrams for encryption indiscriminately match both authentic VXLAN datagrams sent from the kernel and forged datagrams sent by user processes. Any packet sent from the host network namespace of a Linux Swarm node is encrypted with the overlay-network IPsec param"
+    },
+    "CVE-2026-97044": {
+      "state": "PUBLISHED",
+      "title": "Excessive CPU consumption in IDNA processing in net/http",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/net/http: <1.26.12",
+        "Go standard library/net/http/internal/httpcommon: <1.26.12",
+        "Go standard library/net/http: 1.27.0-0 ~ <1.27.5",
+        "Go standard library/net/http/internal/http2: 1.27.0-0 ~ <1.27.5",
+        "Go standard library/net/http/internal/httpcommon: 1.27.0-0 ~ <1.27.5",
+        "golang.org/x/net/golang.org/x/net/idna: <0.64.0"
+      ],
+      "description": "Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion."
+    },
+    "CVE-2026-97047": {
+      "state": "PUBLISHED",
+      "title": "Excessive CPU usage in ReverseProxy when forwarding many trailers in net/http/httputil",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/net/http: <1.26.12",
+        "Go standard library/net/http/httputil: <1.26.12",
+        "Go standard library/net/http/httputil: 1.27.0-0 ~ <1.27.5",
+        "Go standard library/net/http/internal/http2: 1.27.0-0 ~ <1.27.5",
+        "golang.org/x/net/golang.org/x/net/http2: <0.64.0"
+      ],
+      "description": "A malicious backend returning a very large number of trailers could cause excessive consumption in ReverseProxy, due to inefficient trailer deduplication in the net/http server. The server now handles deduplication of large numbers of trailers more efficiently."
+    },
+    "CVE-2026-97048": {
+      "state": "PUBLISHED",
+      "title": "Excessive allocations in media type parsing in net/http, net/http/httputil, and mime/multipart",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/mime/multipart: <1.26.12, 1.27.0-0 ~ <1.27.5",
+        "Go standard library/net/http: <1.26.12, 1.27.0-0 ~ <1.27.5",
+        "Go standard library/net/http/httputil: <1.26.12, 1.27.0-0 ~ <1.27.5"
+      ],
+      "description": "A maliciously-crafted Content-Type or Content-Disposition header could cause excessive allocations in parsing, by including large numbers of unused RFC 2231 continuation parameters. This affects net/http.Request form parsing, net/http/httputil.ReverseProxy, and mime/multipart.Reader."
+    },
+    "CVE-2026-97049": {
+      "state": "PUBLISHED",
+      "title": "Small field names can pin large Content-Disposition headers in memory in mime/multipart",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/mime/multipart: <1.26.12, 1.27.0-0 ~ <1.27.5"
+      ],
+      "description": "A Content-Disposition header containing a small field and/or file name in a long header value (filled with spaces or other parameters) pinned the entire header in memory while only counting the field and file name against parsing limits."
+    },
+    "CVE-2026-97050": {
+      "state": "PUBLISHED",
+      "title": "Excessive memory consumption from unused JSON errors in decoding in encoding/json",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/encoding/json: 1.27.0-0 ~ <1.27.5",
+        "Go standard library/encoding/json/v2: 1.25.0-0 ~ <1.27.5"
+      ],
+      "description": "When using the ReportErrorsWithLegacySemantics(true) option (always set by encoding/json, off by default in encoding/json/v2), a malicious input could cause decoding to construct a large number of error values, leading to CPU and/or memory consumption disproportionate to the input size."
+    },
+    "CVE-2026-97053": {
+      "state": "PUBLISHED",
+      "title": "HTTPS proxy HTTP/2 connection pooled under target authority in net/http",
+      "cvss": {},
+      "affected_versions": [
+        "Go standard library/net/http: <1.26.12, 1.27.0-0 ~ <1.27.5"
+      ],
+      "description": "Under certain circumstances, an HTTPS proxy could observe the content of HTTPS requests sent by a net/http client. If the client is configured to use an https:// proxy, and the client sends an unencrypted HTTP request to some target host via the proxy, the encrypted connection to the proxy was impro"
+    }
+  }
+}

@@ -1,8 +1,36 @@
 {
-  "catalogVersion": "2026.12.09",
-  "dateReleased": "2026-12-09T20:16:27.4496Z",
-  "count": 1821,
+  "catalogVersion": "2026.12.10",
+  "dateReleased": "2026-12-10T20:48:33.5411Z",
+  "count": 1825,
   "cves": {
+    "CVE-2026-136858": {
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "vendor": "JetBrains",
+      "product": "TeamCity",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-147577": {
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "vendor": "Fortinet",
+      "product": "FortiAnalyzer and FortiManager",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-0342": {
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-24",
+      "vendor": "Palo Alto Networks",
+      "product": "PAN-OS",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-105519": {
+      "dateAdded": "2026-12-10",
+      "dueDate": "2026-12-13",
+      "vendor": "Microsoft",
+      "product": "Windows",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-23871": {
       "dateAdded": "2026-12-09",
       "dueDate": "2026-12-23",
@@ -22,7 +50,7 @@
       "dueDate": "2026-12-12",
       "vendor": "Microsoft",
       "product": ".NET Framework",
-      "ransomware": "Unknown"
+      "ransomware": "Known"
     },
     "CVE-2026-145717": {
       "dateAdded": "2026-12-09",

@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Security-announce</title><link>https://mail.python.org/archives/list/security-announce@python.org/</link><description>Mailing list for security advisories affecting Python or pip</description><atom:link href="https://mail.python.org/archives/list/security-announce@python.org/feed/" rel="self"/><language>en</language><lastBuildDate>Mon, 23 Nov 2026 12:40:09 +0000</lastBuildDate><item><title>[Security-announce][CVE-2026-107784] tarfile extraction filters accept drive-relative paths on Windows</title><link>https://mail.python.org/archives/list/security-announce@python.org/message/ANUOLPP6MFFJ45RT6XG2BRGZPFHMGDAS/</link><description>There is a MEDIUM severity vulnerability affecting CPython.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Security-announce</title><link>https://mail.python.org/archives/list/security-announce@python.org/</link><description>Mailing list for security advisories affecting Python or pip</description><atom:link href="https://mail.python.org/archives/list/security-announce@python.org/feed/" rel="self"/><language>en</language><lastBuildDate>Fri, 11 Dec 2026 14:51:15 +0000</lastBuildDate><item><title>[Security-announce][CVE-2026-147483] http.client accepts responses with conflicting Content-Lengths, enabling response splitting</title><link>https://mail.python.org/archives/list/security-announce@python.org/message/X3R3LMCLLUDSVPKLENUMK3S27M2NHJ3L/</link><description>There is a MEDIUM severity vulnerability affecting CPython.
+
+When http.client parsed a server response with multiple Content-Length 
+headers, it arbitrarily chose one to accept. This could enable response 
+splitting attacks if the client is behind a proxy or similarly deployed.
+
+Please see the linked CVE ID for the latest information on affected 
+versions:
+
+* &lt;https://www.cve.org/CVERecord?id=CVE-2026-147483&gt;
+* &lt;https://github.com/python/cpython/issues/163335&gt;
+* &lt;https://github.com/python/cpython/pull/163346&gt;
+
+</description><author>brett.smith＠python.org (Brett Smith)</author><pubDate>Fri, 11 Dec 2026 14:51:15 +0000</pubDate><guid>https://mail.python.org/archives/list/security-announce@python.org/message/X3R3LMCLLUDSVPKLENUMK3S27M2NHJ3L/</guid></item><item><title>[Security-announce][CVE-2026-107784] tarfile extraction filters accept drive-relative paths on Windows</title><link>https://mail.python.org/archives/list/security-announce@python.org/message/ANUOLPP6MFFJ45RT6XG2BRGZPFHMGDAS/</link><description>There is a MEDIUM severity vulnerability affecting CPython.
 
 On Windows, the tarfile "tar" and "data" extraction filters did not reject
 member names or link targets that have a drive but no root, such as "C:foo".
@@ -478,23 +491,4 @@ versions:
 * https://github.com/python/cpython/pull/143929
 
 
-</description><author>seth＠python.org (Seth Larson)</author><pubDate>Tue, 23 Jun 2026 17:40:15 +0000</pubDate><guid>https://mail.python.org/archives/list/security-announce@python.org/message/CV4NE6AFCRJL7XQOHX7J5TSDHUWVWGJS/</guid></item><item><title>[Security-announce][CVE-2026-11940] tarfile extraction filter bypass allows escaping the destination directory</title><link>https://mail.python.org/archives/list/security-announce@python.org/message/LD6QIISNQFQYOIEPJNEUIPV7S3V76FZH/</link><description>There is a HIGH severity vulnerability affecting CPython.
-
-tarfile.extractall() with the 'data' or 'tar' filter could be bypassed by a
-crafted archive where a hardlink references a symlink stored at a deeper
-name than the hardlink itself.  The extraction fallback validated the
-symlink at it's archived location but recreated it at the hardlink's
-shallower
-path, letting a relative target the filter judged contained escape the
-destination directory.  This allowed a malicious tar archive to create a
-symlink pointing outside the destination, enabling out-of-destination file
-reads or writes. This was an incomplete fix of CVE-2025-4330.
-
-Please see the linked CVE ID for the latest information on affected
-versions:
-
-* https://www.cve.org/CVERecord?id=CVE-2026-11940
-* https://github.com/python/cpython/pull/151559
-
-
-</description><author>stanulbrych＠gmail.com (Stan Ulbrych)</author><pubDate>Tue, 23 Jun 2026 15:55:19 +0000</pubDate><guid>https://mail.python.org/archives/list/security-announce@python.org/message/LD6QIISNQFQYOIEPJNEUIPV7S3V76FZH/</guid></item></channel></rss>
+</description><author>seth＠python.org (Seth Larson)</author><pubDate>Tue, 23 Jun 2026 17:40:15 +0000</pubDate><guid>https://mail.python.org/archives/list/security-announce@python.org/message/CV4NE6AFCRJL7XQOHX7J5TSDHUWVWGJS/</guid></item></channel></rss>
