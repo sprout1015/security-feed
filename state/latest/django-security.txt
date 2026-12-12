@@ -1175,7 +1175,7 @@ Django 0.95 (patch)
 Back to Top
 Additional Information
 Support Django!
-Fedor Borshev donated to the Django Software Foundation to support Django development. Donate today!
+Audodus donated to the Django Software Foundation to support Django development. Donate today!
 Contents
 Archive of security issues
 <#issues-under-django-s-security-process> Issues under Django’s security process

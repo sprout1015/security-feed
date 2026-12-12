@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-11T20:44:48.511Z",
+  "until_utc": "2026-12-12T20:31:36.685Z",
+  "new_cves": 254,
+  "fetch_errors": 0,
+  "watch_matched": 1,
+  "below_threshold": 1,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-148716",
+      "watch": [
+        "glibc"
+      ],
+      "cvss": 3.1,
+      "title": "Potential buffer overread with crafted DNS response and RES_NOAAAA"
+    }
+  ]
+}

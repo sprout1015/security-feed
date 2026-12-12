@@ -107,5 +107,5 @@ dotnet/announcements#530 · Filter by author bribrothers opened on Dec 8, 2026
 Microsoft Security Advisory CVE-2026-133285 | .NET Denial of Service Vulnerability
 .NET 10.0.NET 11.0Patch-TuesdaySecurity
 dotnet/announcements#529 · Filter by author bribrothers opened on Dec 8, 2026
-ProTip! What’s not been updated in a month: updated:<2026-11-11.
+ProTip! What’s not been updated in a month: updated:<2026-11-12.
 You can’t perform that action at this time.
