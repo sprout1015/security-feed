@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-12-11T12:00:00+00:00</updated>
+<updated>2026-12-14T12:00:00+00:00</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,647 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/>
 <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2026-0673: Vulnerability in slack-morphism</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0673.html</id>
+<updated>2026-12-14T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0673.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0673: Vulnerability in slack-morphism"/>
+<published>2026-12-14T12:00:00+00:00</published>
+<summary xml:lang="en">Signature verification errors disclose the valid request HMAC</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/slack-morphism/RUSTSEC-2026-0673.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/slack-morphism/RUSTSEC-2026-0673.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0673">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0673
+</h1>
+<span class="subtitle">
+<p>Signature verification errors disclose the valid request HMAC</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-09-19">
+September 19, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-14">
+December 14, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/slack-morphism.html">slack-morphism</a>
+(<a href="https://crates.io/crates/slack-morphism">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/hmac.html">#hmac</a>
+<a href="/keywords/signature.html">#signature</a>
+<a href="/keywords/information-disclosure.html">#information-disclosure</a>
+<a href="/keywords/logging.html">#logging</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-113799">CVE-2026-113799</a>
+</li>
+<li>
+<a href="https://github.com/advisories/GHSA-26w4-8w32-4x3v">GHSA-26w4-8w32-4x3v</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/abdolence/slack-morphism-rust/pull/387">
+https://github.com/abdolence/slack-morphism-rust/pull/387
+</a>
+</li>
+<li>
+<a href="https://github.com/abdolence/slack-morphism-rust/security/advisories/GHSA-26w4-8w32-4x3v">
+https://github.com/abdolence/slack-morphism-rust/security/advisories/GHSA-26w4-8w32-4x3v
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.3 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.28.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>When a Slack request failed signature verification, <code>SlackEventSignatureVerifier::verify</code>
+stored the correct signature for the attacker-supplied timestamp and body in the
+public <code>generated_hash</code> field of <code>SlackEventWrongSignatureError</code>. The error's
+<code>Debug</code> and <code>Display</code> output included that value, and the default Axum listener
+error handler logged it at error level.</p>
+<p>An attacker who can reach the Slack callback endpoint and read the application's
+logs can send a request with an invalid signature, read the correct signature from
+the log, and replay the same request within the five-minute freshness window. The
+replayed request passes verification without knowledge of the signing secret.</p>
+<p>The fix removes the expected signature from the error and was released in 2.28.0.
+Users whose logs may have exposed <code>generated_hash</code> values to untrusted readers
+should rotate their Slack signing secret.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0674: Vulnerability in uu_split</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0674.html</id>
+<updated>2026-12-14T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0674.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0674: Vulnerability in uu_split"/>
+<published>2026-12-14T12:00:00+00:00</published>
+<summary xml:lang="en">`split` can truncate a file swapped in after its input/output check</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/uu_split/RUSTSEC-2026-0674.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/uu_split/RUSTSEC-2026-0674.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0674">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0674
+</h1>
+<span class="subtitle">
+<p>
+<code>split</code> can truncate a file swapped in after its input/output check</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-08-07">
+August 7, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-14">
+December 14, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/uu_split.html">uu_split</a>
+(<a href="https://crates.io/crates/uu_split">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/toctou.html">#toctou</a>
+<a href="/keywords/race-condition.html">#race-condition</a>
+<a href="/keywords/symlink.html">#symlink</a>
+<a href="/keywords/truncation.html">#truncation</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-35374">CVE-2026-35374</a>
+</li>
+<li>
+<a href="https://github.com/advisories/GHSA-fjjq-8hw5-cf9f">GHSA-fjjq-8hw5-cf9f</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/uutils/coreutils/pull/12565">
+https://github.com/uutils/coreutils/pull/12565
+</a>
+</li>
+<li>
+<a href="https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f">
+https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f
+</a>
+</li>
+<li>
+<a href="https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81">
+https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>6.3 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H">CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.10.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>
+<code>split</code> checked by path that an output file is not the input file, and then
+opened the output with truncation. A local attacker who controls a path
+component can swap the target between the check and the open, so <code>split</code>
+truncates and writes a different file than the one it validated, including the
+input file or any other file the process can write.</p>
+<p>The flaw was fixed in commit
+<a href="https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81">
+<code>58040fe</code>
+</a>,
+which opens the output first and compares the opened file against the input
+before truncating. The fix was released in 0.10.0.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0676: Vulnerability in s2n-quic</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0676.html</id>
+<updated>2026-12-14T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0676.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0676: Vulnerability in s2n-quic"/>
+<published>2026-12-14T12:00:00+00:00</published>
+<summary xml:lang="en">Resource exhaustion via crafted QUIC frames</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/s2n-quic/RUSTSEC-2026-0676.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/s2n-quic/RUSTSEC-2026-0676.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0676">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0676
+</h1>
+<span class="subtitle">
+<p>Resource exhaustion via crafted QUIC frames</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-11">
+December 11, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-14">
+December 14, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/s2n-quic.html">s2n-quic</a>
+(<a href="https://crates.io/crates/s2n-quic">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/quic.html">#quic</a>
+<a href="/keywords/resource-exhaustion.html">#resource-exhaustion</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-150127">CVE-2026-150127</a>
+</li>
+<li>
+<a href="https://github.com/advisories/GHSA-9g5v-63jp-xm85">GHSA-9g5v-63jp-xm85</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/aws/s2n-quic/commit/724647c8bf5e3cc19bc30040c9928ca48bf6b722">
+https://github.com/aws/s2n-quic/commit/724647c8bf5e3cc19bc30040c9928ca48bf6b722
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>7.5 <span class="tag high">
+HIGH
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=1.93.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>A remote, unauthenticated peer can send crafted QUIC frames that make an s2n-quic
+endpoint track an excessive number of data fragments, exhausting memory and CPU.
+This causes a denial of service for all connections the endpoint serves. Both
+servers and clients are affected.</p>
+<p>There is no workaround. The issue is fixed in s2n-quic 1.93.0.</p>
+<p>Thanks to Kun-Ta Chu and Furkan Özkan for reporting this issue.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0675: Vulnerability in ecdsa</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0675.html</id>
+<updated>2026-12-14T12:00:00+00:00</updated>
+<category term="crypto-failure"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0675.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0675: Vulnerability in ecdsa"/>
+<published>2026-12-14T12:00:00+00:00</published>
+<summary xml:lang="en">P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ecdsa/RUSTSEC-2026-0675.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ecdsa/RUSTSEC-2026-0675.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0675">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0675
+</h1>
+<span class="subtitle">
+<p>P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-09">
+December 9, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-14">
+December 14, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/ecdsa.html">ecdsa</a>
+(<a href="https://crates.io/crates/ecdsa">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/crypto-failure.html">crypto-failure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/ecdsa.html">#ecdsa</a>
+<a href="/keywords/p521.html">#p521</a>
+<a href="/keywords/prehash.html">#prehash</a>
+<a href="/keywords/nonce-reuse.html">#nonce-reuse</a>
+<a href="/keywords/key-recovery.html">#key-recovery</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/RustCrypto/signatures/issues/1450">
+https://github.com/RustCrypto/signatures/issues/1450
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/signatures/pull/1451">
+https://github.com/RustCrypto/signatures/pull/1451
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/elliptic-curves/pull/2010">
+https://github.com/RustCrypto/elliptic-curves/pull/2010
+</a>
+</li>
+<li>
+<a href="https://github.com/RustCrypto/signatures/security/advisories/GHSA-q4jv-mw9p-7hvp">
+https://github.com/RustCrypto/signatures/security/advisories/GHSA-q4jv-mw9p-7hvp
+</a>
+</li>
+</ul>
+</dd>
+<dt id="related">Related</dt>
+<dd>
+<ul>
+<li>
+<a href="https://rustsec.org/advisories/RUSTSEC-2026-0662">RUSTSEC-2026-0662</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>7.4 <span class="tag high">
+HIGH
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>High</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.17.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.17.0-rc.23</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<h2>Summary</h2>
+<p>
+<code>ecdsa</code> 0.17.0 converts a prehash to the message scalar $z$ with the wrong bit
+window. For a curve whose order is not a whole number of bytes — in practice
+only NIST P-521, with a 521-bit order over 66-byte field elements — the
+conversion <code>bytes2scalar</code> keeps the <strong>low</strong> 521 bits of the first 66 bytes of
+the prehash:</p>
+<pre>
+<code class="language-rust">// ecdsa 0.17.0, src/hazmat.rs, bytes2scalar
+let n_bits = C::ORDER.bits(); // 521
+let n_bytes = usize::try_from(n_bits.div_ceil(8)).unwrap(); // 66
+if bytes.len() &gt; n_bytes { bytes = &amp;bytes[..n_bytes]; }
+&lt;Scalar&lt;C&gt; as Reduce&lt;C::Uint&gt;&gt;::reduce(
+&amp;C::Uint::from_be_slice_truncated(bytes, n_bits), // keeps the low 521 bits
+)
+</code>
+</pre>
+<p>FIPS 186-5 / SEC1 4.1.3 / RFC 6979 <code>bits2int</code> keep the <strong>leftmost</strong> 521 bits,
+i.e. the top 521 bits of the 528-bit value. The <code>rfc6979</code> crate itself
+implements <code>bits2int</code> correctly, so within one signature the nonce $k$ is
+derived from the leftmost 521 bits while the signed scalar $z$ comes from the
+low 521 bits.</p>
+<p>The two windows agree on bits 7..520 and differ on bits 0..6 and 521..527.
+Consequently, two distinct 66-byte prehashes that agree in their leftmost 521
+bits (they differ only in the low 7 bits of the 528-bit value, i.e. the low
+seven bits of the last byte) produce the <strong>same</strong> deterministic nonce $k$ but
+<strong>different</strong> message scalars $z_1 \neq z_2$:</p>
+<p>$$r = (kG)_x, \qquad s_i = k^{-1}(z_i + r d)$$</p>
+<p>Two such signatures share $r$ and differ in $s$, so</p>
+<p>$$k = \frac{z_1 - z_2}{s_1 - s_2}, \qquad d = \frac{s_1 k - z_1}{r} \pmod n$$</p>
+<p>recovers the private key.</p>
+<h2>Impact</h2>
+<p>An attacker who can get one 66-byte (or longer) prehash of their choosing
+signed under a P-521 key, and who knows any earlier signature by the same key
+over a 66-byte prehash, can choose the new prehash to match the earlier one's
+leftmost 521 bits and differ in the low seven bits of the last byte. The nonce
+repeats, $z$ differs, and the private key is recovered from the two public
+signatures. No search is needed when the prehash is supplied directly; if only
+the message is chosen, the attacker grinds the last byte (1 in 128).</p>
+<p>The same defect breaks interoperability: signatures over such prehashes do not
+verify in conforming implementations (and vice versa), because they sign a
+different integer than the one the standard specifies.</p>
+<h2>Who is affected</h2>
+<p>All uses of <code>ecdsa</code>
+<code>0.17.0-rc.23</code> through <code>0.17.0</code> (both yanked) with a curve
+whose order has <code>order.bits() % 8 != 0</code>, and a prehash of 66 bytes or more.
+In practice that is <code>p521</code> 0.14.0, which depends on <code>ecdsa ^0.17</code>.</p>
+<p>Not affected:</p>
+<ul>
+<li>prehashes of 65 bytes or fewer, including an ordinary SHA-512 digest
+(64 bytes) and P-521/SHA-512 <code>Signer::sign</code>, so keys used only for ordinary
+SHA-512 signing can stay in use;</li>
+<li>curves with byte-aligned orders (P-256, P-384, secp256k1, ...), where both
+windows coincide;</li>
+<li>randomized signing, which does not derive $k$ from the prehash deterministically
+(though its signatures over long prehashes still sign the wrong integer).</li>
+</ul>
+<h2>Workarounds</h2>
+<ul>
+<li>Upgrade to <code>ecdsa</code> 0.17.1 (or <code>p521</code> 0.14.1, which requires it). <code>p521</code>
+0.14.0 allows <code>ecdsa ^0.17</code>, so a <code>cargo update</code> is enough to pick up the
+fix; <code>p521</code> 0.14.1 exists to document the key-rotation requirement.</li>
+<li>Rotate any P-521 key that was used with <code>0.17.0-rc.23</code>/<code>0.17.0</code> to
+deterministically sign a prehash of 66 bytes or more (or whose use cannot be
+ruled out) before signing again with it.</li>
+<li>Do not re-sign the same long prehash with the same key across the upgrade.
+The nonce derivation is unchanged by the fix, but $z$ changes, so the two
+signatures again share $k$ and expose the key.</li>
+</ul>
+<h2>References</h2>
+<p>
+<code>p521</code> 0.14.0 is covered by
+<a href="https://rustsec.org/advisories/RUSTSEC-2026-0662.html">RUSTSEC-2026-0662</a>;
+this advisory records the crate that contains the defect, which also reaches
+third-party <code>EcdsaCurve</code> implementations with a non-byte-aligned order.</p>
+<ul>
+<li>RustCrypto/signatures#1450 — public report of the truncation and the
+interoperability failure.</li>
+<li>RustCrypto/signatures#1451 — fix: a separate <code>bits2scalar</code> that takes the
+leftmost <code>n_bits</code> (shifting a 66-byte prehash right by 7 bits).</li>
+<li>RustCrypto/elliptic-curves#2010 — <code>p521</code> 0.14.1, mandatory key rotation and
+the security warning in the crate README.</li>
+<li>
+<code>ecdsa</code> 0.17.1 changelog, &quot;Security&quot;: &quot;Fix P-521 prehash conversion in
+signing, verification, and public key recovery.&quot;</li>
+</ul>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0672: Vulnerability in oxml</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0672.html</id>
@@ -3205,2502 +3846,6 @@ no patched versions
 <p>
 <code>detached_sign_ctx</code> with such a context returns an empty signature without an error; it does not expose memory.</p>
 <p>The crate is unmaintained and its repository is archived, so no fixed release is expected. Callers should reject contexts longer than 255 bytes before calling <code>sign_ctx</code>, or move to a maintained ML-DSA crate.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0629: Vulnerability in wasmtime-wasi-http</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0629.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0629.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0629: Vulnerability in wasmtime-wasi-http"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">wasi-http p2: body writes past Content-Length fail but are still sent</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0629.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0629.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0629">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0629
-</h1>
-<span class="subtitle">
-<p>wasi-http p2: body writes past Content-Length fail but are still sent</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
-(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-w2v8-7333-jx5p">GHSA-w2v8-7333-jx5p</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15573">
-https://github.com/bytecodealliance/wasmtime/pull/15573
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>5.3 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>Low</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0630: Vulnerability in wasmtime-wasi-http</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0630.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0630.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0630: Vulnerability in wasmtime-wasi-http"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">wasi-http p3: guest can overflow host stack via nested BodyWithPrefix</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0630.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0630.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0630">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0630
-</h1>
-<span class="subtitle">
-<p>wasi-http p3: guest can overflow host stack via nested BodyWithPrefix</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
-(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-jhrw-5vg6-wjrr">GHSA-jhrw-5vg6-wjrr</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15578">
-https://github.com/bytecodealliance/wasmtime/pull/15578
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>5.3 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;51.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jhrw-5vg6-wjrr
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0632: Vulnerability in wasmtime-wasi-http</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0632.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0632.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0632: Vulnerability in wasmtime-wasi-http"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">wasi-http p3: guest body shorter than content-length can end without error</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0632.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0632.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0632">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0632
-</h1>
-<span class="subtitle">
-<p>wasi-http p3: guest body shorter than content-length can end without error</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
-(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-hp5q-cm98-8mcj">GHSA-hp5q-cm98-8mcj</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15580">
-https://github.com/bytecodealliance/wasmtime/pull/15580
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>3.7 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>Low</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;46.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hp5q-cm98-8mcj
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0631: Vulnerability in wasmtime-wasi-http</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0631.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0631.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0631: Vulnerability in wasmtime-wasi-http"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0631.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime-wasi-http/RUSTSEC-2026-0631.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0631">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0631
-</h1>
-<span class="subtitle">
-<p>wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime-wasi-http.html">wasmtime-wasi-http</a>
-(<a href="https://crates.io/crates/wasmtime-wasi-http">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-gwgc-gc57-mv5f">GHSA-gwgc-gc57-mv5f</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15575">
-https://github.com/bytecodealliance/wasmtime/pull/15575
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>3.7 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gwgc-gc57-mv5f
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0647: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0647.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0647.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0647: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Panic from reusing subtask id from canceled task</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0647.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0647.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0647">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0647
-</h1>
-<span class="subtitle">
-<p>Panic from reusing subtask id from canceled task</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-5gh2-8r5m-vwxm">GHSA-5gh2-8r5m-vwxm</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15562">
-https://github.com/bytecodealliance/wasmtime/pull/15562
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>5.3 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;46.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5gh2-8r5m-vwxm
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0642: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0642.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0642.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0642: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Stale stack limit on cross-thread re-entry allows guest to overflow stack</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0642.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0642.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0642">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0642
-</h1>
-<span class="subtitle">
-<p>Stale stack limit on cross-thread re-entry allows guest to overflow stack</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-6f38-8qp3-g7gf">GHSA-6f38-8qp3-g7gf</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15581">
-https://github.com/bytecodealliance/wasmtime/pull/15581
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>3.7 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6f38-8qp3-g7gf
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0640: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0640.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0640.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0640: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0640.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0640.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0640">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0640
-</h1>
-<span class="subtitle">
-<p>Invalid roots returned from struct/array downcasts on <code>OwnedRooted</code>/<code>ManuallyRooted</code>
-</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-5465-gf7f-ghgp">GHSA-5465-gf7f-ghgp</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15568">
-https://github.com/bytecodealliance/wasmtime/pull/15568
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>3.3 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Local</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>Required</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L">CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5465-gf7f-ghgp
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0636: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0636.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0636.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0636: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Call hook error in table.grow: null in non-nullable table segfaults host</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0636.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0636.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0636">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0636
-</h1>
-<span class="subtitle">
-<p>Call hook error in table.grow: null in non-nullable table segfaults host</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-3w86-2w25-m799">GHSA-3w86-2w25-m799</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15579">
-https://github.com/bytecodealliance/wasmtime/pull/15579
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>2.3 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;47.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3w86-2w25-m799
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0646: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0646.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0646.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0646: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Component self-instantiation with resources may lead to runtime panics</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0646.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0646.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0646">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0646
-</h1>
-<span class="subtitle">
-<p>Component self-instantiation with resources may lead to runtime panics</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-6gh3-x826-qmwh">GHSA-6gh3-x826-qmwh</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15565">
-https://github.com/bytecodealliance/wasmtime/pull/15565
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6gh3-x826-qmwh
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0641: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0641.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0641.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0641: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Stale exit FP in resource.drop lets guest segfault host via call hooks</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0641.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0641.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0641">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0641
-</h1>
-<span class="subtitle">
-<p>Stale exit FP in resource.drop lets guest segfault host via call hooks</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-ww46-ggg6-p7m4">GHSA-ww46-ggg6-p7m4</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15569">
-https://github.com/bytecodealliance/wasmtime/pull/15569
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;47.0.2</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-ww46-ggg6-p7m4
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0639: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0639.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0639.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0639: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Wasm bulk memory operations (`memory.copy`, `memory.fill`) lack Spectre guards</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0639.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0639.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0639">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0639
-</h1>
-<span class="subtitle">
-<p>Wasm bulk memory operations (<code>memory.copy</code>, <code>memory.fill</code>) lack Spectre guards</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-2w65-gj86-pqc2">GHSA-2w65-gj86-pqc2</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15577">
-https://github.com/bytecodealliance/wasmtime/pull/15577
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.5 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>High</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2w65-gj86-pqc2
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0633: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0633.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0633.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0633: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Memory corruption when a non-exported module from a component is instantiated</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0633.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0633.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0633">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0633
-</h1>
-<span class="subtitle">
-<p>Memory corruption when a non-exported module from a component is instantiated</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-m52w-cccm-qw7c">GHSA-m52w-cccm-qw7c</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15570">
-https://github.com/bytecodealliance/wasmtime/pull/15570
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6.1 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m52w-cccm-qw7c
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0643: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0643.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0643.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0643: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Guest can panic host after a host resource destructor swallows a trap</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0643.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0643.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0643">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0643
-</h1>
-<span class="subtitle">
-<p>Guest can panic host after a host resource destructor swallows a trap</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-68w3-gjjh-vrrc">GHSA-68w3-gjjh-vrrc</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15574">
-https://github.com/bytecodealliance/wasmtime/pull/15574
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>2.3 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;47.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-68w3-gjjh-vrrc
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0644: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0644.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0644.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0644: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Guest-triggered host abort from component-model async internal errors</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0644.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0644.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0644">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0644
-</h1>
-<span class="subtitle">
-<p>Guest-triggered host abort from component-model async internal errors</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-2r66-xccj-ch65">GHSA-2r66-xccj-ch65</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15562">
-https://github.com/bytecodealliance/wasmtime/pull/15562
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=50.0.4</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;50.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2r66-xccj-ch65
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0648: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0648.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0648.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0648: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Lists of zero-sized types consume no hostcall fuel; guest can stall host</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0648.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0648.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0648">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0648
-</h1>
-<span class="subtitle">
-<p>Lists of zero-sized types consume no hostcall fuel; guest can stall host</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-fc7q-w4mv-833p">GHSA-fc7q-w4mv-833p</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15576">
-https://github.com/bytecodealliance/wasmtime/pull/15576
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>2.3 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fc7q-w4mv-833p
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0645: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0645.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0645.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0645: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Dangling TLS store pointer when unknown async import stub drops a resource</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0645.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0645.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0645">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0645
-</h1>
-<span class="subtitle">
-<p>Dangling TLS store pointer when unknown async import stub drops a resource</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-52vg-7v39-w5jm">GHSA-52vg-7v39-w5jm</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15572">
-https://github.com/bytecodealliance/wasmtime/pull/15572
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>2.1 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>High</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>Low</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;51.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-52vg-7v39-w5jm
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0635: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0635.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0635.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0635: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Incorrect state on partial writes and cancellation can lead to a host-side panic</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0635.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0635.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0635">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0635
-</h1>
-<span class="subtitle">
-<p>Incorrect state on partial writes and cancellation can lead to a host-side panic</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-f3r3-8j58-f227">GHSA-f3r3-8j58-f227</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15562">
-https://github.com/bytecodealliance/wasmtime/pull/15562
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;46.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f3r3-8j58-f227
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0634: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0634.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0634.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0634: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Cranelift spillslot offsets wrap for very large function frames</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0634.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0634.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0634">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0634
-</h1>
-<span class="subtitle">
-<p>Cranelift spillslot offsets wrap for very large function frames</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-grwg-pjfq-cww7">GHSA-grwg-pjfq-cww7</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15567">
-https://github.com/bytecodealliance/wasmtime/pull/15567
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>9.8 <span class="tag critical">
-CRITICAL
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>High</dd>
-<dt>Integrity Impact</dt>
-<dd>High</dd>
-<dt>Availability Impact</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0637: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0637.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0637.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0637: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Cranelift: various jump offsets could overflow at extreme ends of ranges.</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0637.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0637.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0637">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0637
-</h1>
-<span class="subtitle">
-<p>Cranelift: various jump offsets could overflow at extreme ends of ranges.</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-wpp4-fx5c-2pjv">GHSA-wpp4-fx5c-2pjv</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15566">
-https://github.com/bytecodealliance/wasmtime/pull/15566
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>9.8 <span class="tag critical">
-CRITICAL
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>High</dd>
-<dt>Integrity Impact</dt>
-<dd>High</dd>
-<dt>Availability Impact</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wpp4-fx5c-2pjv
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0638: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0638.html</id>
-<updated>2026-12-05T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0638.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0638: Vulnerability in wasmtime"/>
-<published>2026-12-05T12:00:00+00:00</published>
-<summary xml:lang="en">Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0638.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0638.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0638">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0638
-</h1>
-<span class="subtitle">
-<p>Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-04">
-December 4, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-05">
-December 5, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-pv4f-cfmc-gph7">GHSA-pv4f-cfmc-gph7</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15571">
-https://github.com/bytecodealliance/wasmtime/pull/15571
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.5 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.24, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.11, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.4, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pv4f-cfmc-gph7
-For more information see the GitHub-hosted security advisory.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>

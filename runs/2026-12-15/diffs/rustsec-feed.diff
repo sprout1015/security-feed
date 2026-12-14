@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-15
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-11T12:00:00+00:00</updated>
++<updated>2026-12-14T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,645 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0673: Vulnerability in slack-morphism</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0673.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0673.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0673: Vulnerability in slack-morphism"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">Signature verification errors disclose the valid request HMAC</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/slack-morphism/RUSTSEC-2026-0673.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/slack-morphism/RUSTSEC-2026-0673.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0673">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0673
++</h1>
++<span class="subtitle">
++<p>Signature verification errors disclose the valid request HMAC</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-09-19">
++September 19, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/slack-morphism.html">slack-morphism</a>
++(<a href="https://crates.io/crates/slack-morphism">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/hmac.html">#hmac</a>
++<a href="/keywords/signature.html">#signature</a>
++<a href="/keywords/information-disclosure.html">#information-disclosure</a>
++<a href="/keywords/logging.html">#logging</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-113799">CVE-2026-113799</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-26w4-8w32-4x3v">GHSA-26w4-8w32-4x3v</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/abdolence/slack-morphism-rust/pull/387">
++https://github.com/abdolence/slack-morphism-rust/pull/387
++</a>
++</li>
++<li>
++<a href="https://github.com/abdolence/slack-morphism-rust/security/advisories/GHSA-26w4-8w32-4x3v">
++https://github.com/abdolence/slack-morphism-rust/security/advisories/GHSA-26w4-8w32-4x3v
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=2.28.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>When a Slack request failed signature verification, <code>SlackEventSignatureVerifier::verify</code>
++stored the correct signature for the attacker-supplied timestamp and body in the
++public <code>generated_hash</code> field of <code>SlackEventWrongSignatureError</code>. The error's
++<code>Debug</code> and <code>Display</code> output included that value, and the default Axum listener
++error handler logged it at error level.</p>
++<p>An attacker who can reach the Slack callback endpoint and read the application's
++logs can send a request with an invalid signature, read the correct signature from
++the log, and replay the same request within the five-minute freshness window. The
++replayed request passes verification without knowledge of the signing secret.</p>
++<p>The fix removes the expected signature from the error and was released in 2.28.0.
++Users whose logs may have exposed <code>generated_hash</code> values to untrusted readers
++should rotate their Slack signing secret.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0674: Vulnerability in uu_split</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0674.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0674.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0674: Vulnerability in uu_split"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`split` can truncate a file swapped in after its input/output check</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/uu_split/RUSTSEC-2026-0674.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/uu_split/RUSTSEC-2026-0674.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0674">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0674
++</h1>
++<span class="subtitle">
++<p>
++<code>split</code> can truncate a file swapped in after its input/output check</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-08-07">
++August 7, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/uu_split.html">uu_split</a>
++(<a href="https://crates.io/crates/uu_split">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/toctou.html">#toctou</a>
++<a href="/keywords/race-condition.html">#race-condition</a>
++<a href="/keywords/symlink.html">#symlink</a>
++<a href="/keywords/truncation.html">#truncation</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-35374">CVE-2026-35374</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-fjjq-8hw5-cf9f">GHSA-fjjq-8hw5-cf9f</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/uutils/coreutils/pull/12565">
++https://github.com/uutils/coreutils/pull/12565
++</a>
++</li>
++<li>
++<a href="https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f">
++https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f
++</a>
++</li>
++<li>
++<a href="https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81">
++https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H">CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.10.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>split</code> checked by path that an output file is not the input file, and then
++opened the output with truncation. A local attacker who controls a path
++component can swap the target between the check and the open, so <code>split</code>
++truncates and writes a different file than the one it validated, including the
++input file or any other file the process can write.</p>
++<p>The flaw was fixed in commit
++<a href="https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81">
++<code>58040fe</code>
++</a>,
++which opens the output first and compares the opened file against the input
++before truncating. The fix was released in 0.10.0.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0676: Vulnerability in s2n-quic</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0676.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0676.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0676: Vulnerability in s2n-quic"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">Resource exhaustion via crafted QUIC frames</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/s2n-quic/RUSTSEC-2026-0676.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/s2n-quic/RUSTSEC-2026-0676.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0676">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0676
++</h1>
++<span class="subtitle">
++<p>Resource exhaustion via crafted QUIC frames</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-11">
++December 11, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/s2n-quic.html">s2n-quic</a>
++(<a href="https://crates.io/crates/s2n-quic">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/quic.html">#quic</a>
++<a href="/keywords/resource-exhaustion.html">#resource-exhaustion</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-150127">CVE-2026-150127</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-9g5v-63jp-xm85">GHSA-9g5v-63jp-xm85</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/aws/s2n-quic/commit/724647c8bf5e3cc19bc30040c9928ca48bf6b722">
++https://github.com/aws/s2n-quic/commit/724647c8bf5e3cc19bc30040c9928ca48bf6b722
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
+... (2755줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

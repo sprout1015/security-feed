@@ -1,0 +1,44 @@
+{
+  "count": 3,
+  "cves": {
+    "CVE-2026-113799": {
+      "state": "PUBLISHED",
+      "title": "Slack Morphism verifier errors disclose valid HMACs in the logs",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "abdolence/slack-morphism-rust: >= 1.0.0, < 2.28.0"
+      ],
+      "description": "Slack Morphism is a client library for Slack Web/Events API/Socket Mode and Block Kit. Versions 1.0.0 through 2.27.0 expose the correct Slack request HMAC when signature verification fails. For an invalid request, `slack-morphism` computes the correct signature for the attacker-controlled timestamp "
+    },
+    "CVE-2026-150127": {
+      "state": "PUBLISHED",
+      "title": "Resource exhaustion via crafted QUIC frames in s2n-quic",
+      "cvss": {
+        "score": 8.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "AWS/s2n-quic: <1.93.0"
+      ],
+      "description": "Missing limit on tracked data fragments in the frame reassembler in AWS s2n-quic before v1.93.0 might allow a remote unauthenticated actor to exhaust memory and CPU on a QUIC endpoint by sending crafted QUIC frames, causing a denial of service for all connections on that endpoint.\n\n\n\nTo remediate th"
+    },
+    "CVE-2026-35374": {
+      "state": "PUBLISHED",
+      "title": "uutils coreutils split Arbitrary File Truncation via Time-of-Check to Time-of-Use (TOCTOU) Race Condition",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Uutils/coreutils: 전 버전(기본값 affected)"
+      ],
+      "description": "A Time-of-Check to Time-of-Use (TOCTOU) vulnerability exists in the split utility of uutils coreutils. The program attempts to prevent data loss by checking for identity between input and output files using their file paths before initiating the split operation. However, the utility subsequently ope"
+    }
+  }
+}
