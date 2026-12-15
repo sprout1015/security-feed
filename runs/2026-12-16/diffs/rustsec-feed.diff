@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-16
+@@ -147,4 +147,149 @@
+ </entry>
+ <entry>
++<title>RUSTSEC-2026-0677: bsr58 contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0677.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0677.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0677: bsr58 contained malicious code"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`bsr58` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/bsr58/RUSTSEC-2026-0677.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/bsr58/RUSTSEC-2026-0677.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0677">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0677
++</h1>
++<span class="subtitle">
++<p>
++<code>bsr58</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-18">
++November 18, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/bsr58.html">bsr58</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>bsr58</code> attempted to provide a veneer of utility while simultaneously spawning
++a <code>hesk</code> task to exfiltrate browser state and Exodus wallets.</p>
++<p>The malicious crate had 1 malicious version published on 2026-11-18,
++approximately 6 hours before removal, and had no evidence of actual usage.
++approximately <em>time period</em> before removal and had no evidence of actual usage.
++This crate had one dependency on crates.io, which was also part of this
++campaign.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0678: hesk contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0678.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0678.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0678: hesk contained malicious code"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`hesk` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/hesk/RUSTSEC-2026-0678.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/hesk/RUSTSEC-2026-0678.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0678">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0678
++</h1>
++<span class="subtitle">
++<p>
++<code>hesk</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-18">
++November 18, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/hesk.html">hesk</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>hesk</code> attempted to exfiltrate browser state and Exodus wallets.</p>
++<p>The malicious crate had 1 version published on 2026-11-18, approximately 6
++hours before removal, and had no evidence of actual usage. This crate had two
++dependencies on crates.io, both also part of this campaign.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
+ <title>RUSTSEC-2026-0674: Vulnerability in uu_split</title>
+ <id>https://rustsec.org/advisories/RUSTSEC-2026-0674.html</id>
+@@ -288,4 +433,148 @@
+ </entry>
+ <entry>
++<title>RUSTSEC-2026-0679: basek contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0679.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0679.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0679: basek contained malicious code"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`basek` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/basek/RUSTSEC-2026-0679.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/basek/RUSTSEC-2026-0679.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0679">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0679
++</h1>
++<span class="subtitle">
++<p>
++<code>basek</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-18">
++November 18, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/basek.html">basek</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>basek</code> attempted to install a keylogger on Windows machines.</p>
++<p>The malicious crate had 1 version published on 2026-11-18, approximately 6
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io. (Fortunately, it was also buggy.)</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0680: pathfold contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0680.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0680.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0680: pathfold contained malicious code"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`pathfold` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/pathfold/RUSTSEC-2026-0680.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/pathfold/RUSTSEC-2026-0680.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0680">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0680
++</h1>
++<span class="subtitle">
++<p>
++<code>pathfold</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/pathfold.html">pathfold</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>pathfold</code> attempted to download a payload and execute it in the background
++when its API was invoked.</p>
++<p>A version was published one week ago with only the download component; two new
++versions were published today (2026-12-14), with the executor, approximately 15
++minutes before removal. The crate had no evidence of actual usage, and no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
+ <title>RUSTSEC-2026-0676: Vulnerability in s2n-quic</title>
+ <id>https://rustsec.org/advisories/RUSTSEC-2026-0676.html</id>
+@@ -412,4 +701,78 @@
+ <p>There is no workaround. The issue is fixed in s2n-quic 1.93.0.</p>
+ <p>Thanks to Kun-Ta Chu and Furkan Özkan for reporting this issue.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0681: toxid contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0681.html</id>
++<updated>2026-12-14T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0681.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0681: toxid contained malicious code"/>
++<published>2026-12-14T12:00:00+00:00</published>
++<summary xml:lang="en">`toxid` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/toxid/RUSTSEC-2026-0681.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/toxid/RUSTSEC-2026-0681.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0681">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0681
++</h1>
++<span class="subtitle">
++<p>
++<code>toxid</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-11-18">
++November 18, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-14">
++December 14, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/toxid.html">toxid</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>toxid</code> attempted to provide a veneer of utility while simultaneously using
++<code>bsr58</code> to indirectly spawn a <code>hesk</code> task to exfiltrate browser state and
++Exodus wallets.</p>
++<p>The malicious crate had 1 malicious version published on 2026-11-18,
++approximately 6 hours before removal, and had no evidence of actual usage.
++approximately <em>time period</em> before removal and had no evidence of actual usage.
++This crate had no dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
+ <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+ license.
+@@ -2391,1465 +2754,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0649: Vulnerability in serde_json</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0649.html</id>
+-<updated>2026-12-07T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0649.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0649: Vulnerability in serde_json"/>
+-<published>2026-12-07T12:00:00+00:00</published>
+-<summary xml:lang="en">Deserializing RawValue from Map skips JSON validation</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/serde_json/RUSTSEC-2026-0649.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/serde_json/RUSTSEC-2026-0649.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0649">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0649
+... (1446줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
