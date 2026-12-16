@@ -1,0 +1,309 @@
+{
+  "count": 28,
+  "cves": {
+    "CVE-2026-118580": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: LockOutRealm bypass via leading and/or trailing space",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100, 7.0.0 ~ <=7.0.109"
+      ],
+      "description": "Improper neutralization of whitespace vulnerability in Apache Tomcat allowed the LockoutRealm to be bypassed.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at the time the CVE was"
+    },
+    "CVE-2026-132614": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: HTTP/2 sendfile write timeout leaves the connection open",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.19 ~ <=9.0.124"
+      ],
+      "description": "Missing release of resource after effective lifetime vulnerability in Apache Tomcat enables DoS via connection exhaustion when HTTP/2 sendfile is used.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.19 through 9.0.124. \n\n\n\nUsers are reco"
+    },
+    "CVE-2026-133868": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: HTTP/2 stream error during async processing leaks the StreamProcessor leading to DoS",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M26 ~ <=11.0.29, 10.1.30 ~ <=10.1.62, 9.0.95 ~ <=9.0.124"
+      ],
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M26 through 11.0.29, from 10.1.30 through 10.1.62, 9.0.95 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125 which fix the issu"
+    },
+    "CVE-2026-135103": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: No timeout while waiting for h2c connection preface leads to DoS",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.20 ~ <=9.0.124"
+      ],
+      "description": "Uncontrolled Resource Consumption vulnerability in Apache Tomcat during parsing of h2c connection preface can lead to a DoS.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.20 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to versio"
+    },
+    "CVE-2026-135281": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: AJP response mix-up",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100"
+      ],
+      "description": "Buffer under-read vulnerability in Apache Tomcat meant that a large non-blocking write could result in the response body being split between the current request and the next request received on that connection leading most likely to failure of the second request and possibly leakage of data from the"
+    },
+    "CVE-2026-135329": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: AJP request smuggling",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100, 7.0.55 ~ <=7.0.109"
+      ],
+      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat's AJP connector.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.2.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe following versions were EOL at t"
+    },
+    "CVE-2026-135902": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: Remote*Valve invalidAuthenticationWhenDeny no longer triggers authentication",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M5 ~ <=10.1.62, 8.5.71 ~ <=8.5.100, 9.0.0.M1 ~ <=9.0.124"
+      ],
+      "description": "Incorrect implementation of authentication algorithm vulnerability in Apache Tomcat allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M5 through 10.1.62, from 9.0"
+    },
+    "CVE-2026-136450": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: WebDAV special paths not fully protected for COPY or MOVE",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100, 7.0.0 ~ <=7.0.109"
+      ],
+      "description": "Insertion of sensitive information into Externally-Accessible file or directory vulnerability in Apache Tomcat due to missing checks in WebDAV COPY and MOVE.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124.\n\n\n\nThe fol"
+    },
+    "CVE-2026-136767": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: HTTP request smuggling due to processing of bare LF",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M20 ~ <=11.0.29, 10.1.24 ~ <=10.1.62, 9.0.89 ~ <=9.0.124"
+      ],
+      "description": "Inconsistent interpretation of HTTP requests ('HTTP Request/Response smuggling') vulnerability in Apache Tomcat due to processing a bare LF.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M20 through 11.0.29, from 10.1.24 through 10.1.62, from 9.0.89 through 9.0.124.\n\n\n\nUsers are recommended to up"
+    },
+    "CVE-2026-136824": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: WebSocket permessage-deflate LZ77 window de-sync",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100, 7.0.56 ~ <=7.0.109"
+      ],
+      "description": "(Incomplete Internal State Distinction) vulnerability in Apache Tomcat when processing WebSocket messages using permessage-deflate and a message is received for which the application has not configured a handler.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 thr"
+    },
+    "CVE-2026-136989": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: HTTP/2 stream close during async processing can lead to request/response mix-up",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M23 ~ <=11.0.29, 10.1.27 ~ <=10.1.62, 9.0.92 ~ <=9.0.124"
+      ],
+      "description": "Incorrect object recycling and re-use vulnerability in Apache Tomcat when an HTTP/2 stream is closed during async processing can lead to request/response mix-up.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M23 through 11.0.29, from 10.1.27 through 10.1.62, from 9.0.92 through 9.0.124.\n\n\n\nUsers "
+    },
+    "CVE-2026-137115": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: AsyncContext.dispatch() connection leak",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M22 ~ <=9.0.124, 8.5.16 ~ <=8.5.100, 7.0.0 ~ <=7.0.109"
+      ],
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat caused by incorrect processing of the request URL during an asynchronous dispatch.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M22 through 9.0.124.\n\n\n"
+    },
+    "CVE-2026-137599": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: Context path normalization cubic CPU consumption",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0.M1 ~ <=9.0.124, 8.5.0 ~ <=8.5.100, 7.0.58 ~ <=7.0.109"
+      ],
+      "description": "Inefficient Algorithmic Complexity vulnerability in Apache Tomact when normalizing the context path after a call to AsyncContext.dispatch() could trigger a DoS.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0.M1 through 9.0.124,.\n\n\n\nThe"
+    },
+    "CVE-2026-137918": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: HTTP/2 streams reset while queued for execution are never dequeued",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.0-M1 ~ <=11.0.29, 10.1.0-M1 ~ <=10.1.62, 9.0.0-M14 ~ <=9.0.124, 8.5.9 ~ <=8.5.100"
+      ],
+      "description": "Missing release of memory after effective lifetime vulnerability in Apache Tomcat.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.29, from 10.1.0-M1 through 10.1.62, from 9.0.0-M14 through 9.0.124, from 8.5.9 through 8.5.100.\n\n\n\nUsers are recommended to upgrade to version 11.0.30. "
+    },
+    "CVE-2026-138046": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: Trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.1 ~ <=11.0.29, 10.1.32 ~ <=10.1.62, 9.0.97 ~ <=9.0.124"
+      ],
+      "description": "Authentication bypass using an alternate path or channel vulnerability in Apache Tomcat processing requests with a trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.1 through 11.0.29, from 10.1.32 through 10.1."
+    },
+    "CVE-2026-140028": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: TLS-mode cluster accepts unauthenticated channel messages over UDP",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.28 ~ <=11.0.29, 10.1.62, 9.0.124"
+      ],
+      "description": "Improper enforcement of message integrity during transmission in a communication channel vulnerability in Apache Tomcat allowed unencrypted cluster messages to be processed when TLS encryption and multicast membership was configured.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.28 through 11.0.29,"
+    },
+    "CVE-2026-152710": {
+      "state": "PUBLISHED",
+      "title": "Bypass of Field Size and Type Limits in symfony/ux-upload via Live Upload Targets",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-upload: 3.8.0 ~ <3.9.1"
+      ],
+      "description": "A Live Component property marked #[UploadTarget] accepted any completed upload of its uploader. The max_size and allowed_types options of the UploadType field reach the server only in the signed policy token of the field. A client can leave this token out of an upload request, and the server then ap"
+    },
+    "CVE-2026-152718": {
+      "state": "PUBLISHED",
+      "title": "File Write Outside the Project in symfony/ux-toolkit via Existing Symbolic Links: Incomplete Fix for CVE-2026-55878",
+      "cvss": {
+        "score": 1.8,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-toolkit: 2.32.0 ~ <2.36.5, 3.0.0 ~ <3.9.1"
+      ],
+      "description": "The fix for CVE-2026-55878 (GHSA-p9xj-fpr2-jf2q) makes the ux:install command check that each file of a recipe stays in the destination directory. The check compared paths as strings, but writing a file follows the symbolic links on its path. A kit could then write files outside the project, through"
+    },
+    "CVE-2026-152723": {
+      "state": "PUBLISHED",
+      "title": "Signature Bypass in symfony/ux-upload via a NUL Byte in Upload Tokens",
+      "cvss": {
+        "score": 7.2,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-upload: 3.8.0 ~ <3.9.1"
+      ],
+      "description": "A user who is allowed to upload files can change the values of their own upload tokens without knowing the secret that signs them. With the default local storage, one request can delete the completed uploads of all users. A form can also be made to accept the upload of another user whose path is kno"
+    },
+    "CVE-2026-152724": {
+      "state": "PUBLISHED",
+      "title": "Storage Exhaustion in symfony/ux-upload via Failed Completions That Keep the Assembled File",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-upload: 3.8.0 ~ <3.9.1"
+      ],
+      "description": "A user who is allowed to upload files can send a file once. Then each completion request makes the server store a new full copy of the file. One upload of 100 MiB adds 100 MiB to the storage with every request, at up to one request per second. A configured rate_limiter doesn't count these requests. "
+    },
+    "CVE-2026-152725": {
+      "state": "PUBLISHED",
+      "title": "Temporary Directory Exhaustion in symfony/ux-upload via the Same Upload Submitted Many Times in One Form",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-upload: 3.8.0 ~ <3.9.1"
+      ],
+      "description": "A user who is allowed to upload files can complete one upload, then submit the token of this upload thousands of times in one form. Each entry makes a local copy of the upload in the temporary directory. Submitting the token of a 1 MB upload 3300 times, in a 1.3 MB request, made 3.3 GB of copies. Th"
+    },
+    "CVE-2026-152729": {
+      "state": "PUBLISHED",
+      "title": "XSS in symfony/ux-icons via DTD Entities That Hide JavaScript URLs: Incomplete Fix for CVE-2026-55877",
+      "cvss": {
+        "score": 5.1,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-icons: 2.36.1 ~ <2.36.5, 3.2.0 ~ <3.9.1"
+      ],
+      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. An icon file can declare entities in its DOCTYPE. The sanitizer checked attribute values with these entities replaced, but wrote their references out as they were. Browsers then read the refe"
+    },
+    "CVE-2026-152730": {
+      "state": "PUBLISHED",
+      "title": "XSS in symfony/ux-icons via Non-SVG Elements That Pages Turn Into HTML: Incomplete Fix for CVE-2026-55877",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-icons: 2.36.1 ~ <2.36.5, 3.2.0 ~ <3.9.1"
+      ],
+      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. The sanitizer removed a list of dangerous elements, like <script> or <foreignObject>, and kept any other element. Elements like <frame src=\"javascript:...\">, <base> or <noscript> do nothing i"
+    },
+    "CVE-2026-152731": {
+      "state": "PUBLISHED",
+      "title": "XSS in symfony/ux-icons via a NUL Byte in Iconify Icon Bodies: Incomplete Fix for CVE-2026-55877",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-icons: 2.36.1 ~ <2.36.5, 3.2.0 ~ <3.9.1"
+      ],
+      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the body of Iconify icons before they are rendered inline. IconFactory::fromBody() wraps the body in an <svg> element and parses it. When the parsed tree had nothing to remove, it returned the body as it came. But libxml versions before 2.12"
+    },
+    "CVE-2026-152732": {
+      "state": "PUBLISHED",
+      "title": "XSS in symfony/ux-icons via data-* Attributes That Start Stimulus Controllers: Incomplete Fix for CVE-2026-55877",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-icons: 2.36.1 ~ <2.36.5, 3.2.0 ~ <3.9.1"
+      ],
+      "description": "The fix for CVE-2026-55877 (GHSA-6v8j-33hc-mv84) sanitizes the SVG of icons before they are rendered inline. The sanitizer removed on* attributes, but kept data-* attributes. Stimulus, Turbo and LiveComponent attach behavior to elements through these attributes, like data-controller or data-action. "
+    },
+    "CVE-2026-153407": {
+      "state": "PUBLISHED",
+      "title": "Information Disclosure in symfony/ux-live-component via the Fingerprint of Child Components",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Symfony/symfony/ux-live-component: 2.5.0 ~ <2.36.5, 3.0.0 ~ <3.9.1"
+      ],
+      "description": "A parent live component can pass props to a child component. The parent computes a fingerprint of these props, to decide whether the child needs to be rendered again. The fingerprint was an HMAC of serialize() of the props. For a Doctrine entity, this covered its associations, and it changed dependi"
+    },
+    "CVE-2026-55878": {
+      "state": "PUBLISHED",
+      "title": "Symfony: Path Traversal in symfony/ux-toolkit Allows Arbitrary File Write and Read via Crafted Recipe Manifest",
+      "cvss": {
+        "score": 7.8,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "symfony/ux: >= 2.32.0, < 2.36.1, >= 3.0.0, < 3.2.0"
+      ],
+      "description": "Symfony UX is a JavaScript ecosystem for Symfony. From 2.32.0 before 2.36.1 and from 3.0.0 before 3.2.0, the ux:install console command installs files from a recipe kit by copying paths listed in a copy-files map, and because Path::isRelative() accepts paths like ../../../etc, a crafted or compromis"
+    },
+    "CVE-2026-94232": {
+      "state": "PUBLISHED",
+      "title": "Apache Tomcat: Absolute domain name bypass of strict SNI validation",
+      "cvss": {},
+      "affected_versions": [
+        "Apache Software Foundation/Apache Tomcat: 11.0.25 ~ <=11.0.29, 10.1.58 ~ <=10.1.62, 9.0.121 ~ <=9.0.124"
+      ],
+      "description": "Improper input validation vulnerability in Apache Tomcat due to incomplete fix for CVE-2026-65637.\n\n\n\nThis issue affects Apache Tomcat: from 11.0.25 through 11.0.29, from 10.1.58 through 10.1.62, from 9.0.121 through 9.0.124.\n\n\n\nUsers are recommended to upgrade to version 11.0.30, 10.1.63 or 9.0.125"
+    }
+  }
+}

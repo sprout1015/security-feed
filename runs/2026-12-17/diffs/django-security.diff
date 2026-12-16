@@ -1,0 +1,22 @@
+--- yesterday
++++ 2026-12-17
+@@ -4,10 +4,10 @@
+ The web framework for perfectionists with deadlines.
+ Menu
+-Search
+-Search
+ Toggle theme (current theme: auto)
+ Toggle theme (current theme: light)
+ Toggle theme (current theme: dark)
+ Toggle Light / Dark / Auto color theme
++Search
++Search
+ Documentation
+ Getting Help
+@@ -1176,5 +1176,5 @@
+ Additional Information
+ Support Django!
+-Saqibur Rahman donated to the Django Software Foundation to support Django development. Donate today!
++Audodus donated to the Django Software Foundation to support Django development. Donate today!
+ Contents
+ Archive of security issues

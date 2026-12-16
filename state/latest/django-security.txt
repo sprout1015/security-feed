@@ -3,12 +3,12 @@ Skip to main content
 Django
 The web framework for perfectionists with deadlines.
 Menu
-Search
-Search
 Toggle theme (current theme: auto)
 Toggle theme (current theme: light)
 Toggle theme (current theme: dark)
 Toggle Light / Dark / Auto color theme
+Search
+Search
 Documentation
 Getting Help
 Language: en
@@ -1175,7 +1175,7 @@ Django 0.95 (patch)
 Back to Top
 Additional Information
 Support Django!
-Saqibur Rahman donated to the Django Software Foundation to support Django development. Donate today!
+Audodus donated to the Django Software Foundation to support Django development. Donate today!
 Contents
 Archive of security issues
 <#issues-under-django-s-security-process> Issues under Django’s security process

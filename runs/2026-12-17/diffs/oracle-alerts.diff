@@ -1,0 +1,19 @@
+--- yesterday
++++ 2026-12-17
+@@ -92,13 +92,13 @@
+ Critical Security Patch Updates
+ Critical Security Patch Updates provide security patches for supported Oracle on-premises products. A Critical Security Patch Update provides targeted, high-priority security fixes in a smaller, more focused format, making them easier to apply with minimal disruption. Critical Security Patch Updates complement Oracle’s existing quarterly cumulative Critical Patch Updates (CPUs). They are available to customers with valid support contracts. The first Critical Security Patch Update was released on May 28, 2026. Critical Security Patch Updates will be released on the third Tuesday of February, March, May, June, August, September, November, and December. The next four dates are:
+-15 December 2026
+ 16 February 2027
+ 16 March 2027
+ 18 May 2027
++16 June 2027
+ A pre-release announcement will be published on the Thursday preceding each Critical Security Patch Update release beginning in June 2026.
+ | Critical Security Patch Update
+ | Latest Version/Date
+-| </security-alerts/cspudec2026.html> Critical Security Patch Update - December 2026 - Pre-Release Announcement
+-| Pre-Release
++| </security-alerts/cspudec2026.html> Critical Security Patch Update - December 2026
++| Rev 1, 15 December 2026
+ | </security-alerts/cspunov2026.html> Critical Security Patch Update - November 2026
+ | Rev 2, 4 December 2026

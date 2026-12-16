@@ -9,8 +9,17 @@
         <language>en</language>
         <copyright>Copyright 2026 Oracle. All Rights Reserved.</copyright>
         <managingEditor>secalert_us@oracle.com (SecAlerts_us)</managingEditor>
-        <pubDate>Tue, 17 Nov 2026 13:00:00 -0700</pubDate>
- 	<lastBuildDate>Tue, 17 Nov 2026 13:00:00 -0700</lastBuildDate>
+        <pubDate>Tue, 15 Dec 2026 13:00:00 -0700</pubDate>
+ 	<lastBuildDate>Tue, 15 Dec 2026 13:00:00 -0700</lastBuildDate>
+
+	<item>
+	  <title>Oracle Critical Security Patch Update Advisory - December 2026
+          </title>
+          <link>https://www.oracle.com/security-alerts/cspunov2026.html
+	  </link>
+	  <pubDate>Tue, 15 Dec 2026 13:00:00 -0700</pubDate>
+          <guid isPermaLink="false">CSPUDec2026</guid>
+	</item>
 
 	<item>
 	  <title>Oracle Critical Security Patch Update Advisory - November 2026

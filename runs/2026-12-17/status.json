@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-17",
+  "finished_at": "2026-12-17T05:49:51+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 11,
+    "noise": 3,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 28
+  },
+  "cve": {
+    "status": "ok",
+    "new": 1672,
+    "hits": 1
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 3
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 11,
+    "new_kev": [
+      "CVE-2022-32793",
+      "CVE-2022-26771",
+      "CVE-2024-3157",
+      "CVE-2026-120017",
+      "CVE-2025-29927",
+      "CVE-2026-86934",
+      "CVE-2026-58072",
+      "CVE-2026-58073",
+      "CVE-2026-41225",
+      "CVE-2025-54249",
+      "CVE-2025-4576",
+      "CVE-2025-4123",
+      "CVE-2025-4388",
+      "CVE-2025-46337",
+      "CVE-2024-38474",
+      "CVE-2024-25608",
+      "CVE-2024-37152",
+      "CVE-2023-45648",
+      "CVE-2022-0342",
+      "CVE-2026-142383",
+      "CVE-2026-131524",
+      "CVE-2026-142119",
+      "CVE-2026-123903"
+    ],
+    "cve_hits": 1,
+    "library_new": 2,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "라이브러리 새 항목·새 권고 2건",
+      "레이더 기준 통과 CVE: CVE-2026-149818",
+      "인벤토리 제품 새 KEV: CVE-2025-29927 (Vercel Next.js)",
+      "oracle-alerts: 식별자 없는 새 줄 3개(새 공지인지 판단 필요)",
+      "oracle-rss: 식별자 없는 새 줄 10개(새 공지인지 판단 필요)",
+      "nextjs-ghsa: 새 식별자 GHSA-4f2j-f7g9-g3gf, GHSA-7v27-pfr2-q832, GHSA-8887-pcm3-cj28, GHSA-88fg-wmqf-r2vf, GHSA-ccxq-p9j9-rxm5"
+    ],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}

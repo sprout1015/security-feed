@@ -1,5 +1,309 @@
 [
 {
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-295"
+],
+"description": "## Impact\r\n\r\nNext.js applications using `next/font/google` with Turbopack may be affected by continued trust in compromised eMudhra certificate authorities during development or production builds.\r\n\r\nAn attacker able to intercept outbound font requests and present a certificate accepted for the requested hostname could replace downloaded stylesheets or font files. Modified CSS may be included in the application’s generated output and affect users after deployment. A modified stylesheet can also cause the build process to request attacker-chosen URLs, including internal endpoints reachable from the build environment.\r\n\r\n## Workaround \r\n\r\nReplace `next/font/google` usage with `next/font/local` and trusted, locally stored font files if you cannot upgrade.",
+"ghsa_id": "GHSA-ccxq-p9j9-rxm5",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5",
+"published_at": "2026-12-15T21:24:17Z",
+"severity": "medium",
+"summary": "Turbopack font fetching trusts compromised certificate authorities",
+"updated_at": "2026-12-15T21:24:17Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.0.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-863"
+],
+"description": "## Impact\n\nNext.js applications that enforce authorization in middleware (proxy) using conditional query matchers can have that authorization bypassed by requests that repeat the same query parameter with different values. This can lead to unauthorized access to resources the middleware was configured to protect, in applications whose route handlers rely on the conditional guard having run.\n\nThe issue requires a matcher with query conditions and a destination that reads a different value of the repeated parameter than the one the matcher tested. Applications that enforce authorization in the destination are not affected.\n\n## Workaround\n\nEnforce authorization in the destination route instead of relying only on the conditional matcher.\n",
+"ghsa_id": "GHSA-v3w4-h9c5-whmh",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh",
+"published_at": "2026-12-15T21:24:15Z",
+"severity": "medium",
+"summary": "Authorization bypass in Next.js middleware (proxy) via duplicate query parameters",
+"updated_at": "2026-12-15T21:24:15Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.5.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-79"
+],
+"description": "## Impact\n\nNext.js applications using the App Router are affected by a cross-site scripting vulnerability: when a page renders a link whose target can be influenced by attacker-controlled input, the client-side router can be made to load and execute attacker-controlled script in the application's origin without any user interaction. This can let an attacker read authenticated user data, such as session-backed API responses.\n\nThe issue requires the application to render a `<Link>` whose `href` is influenced by attacker-controlled input. A victim only needs to view the page; no click is required. Cross-origin resource sharing and Content Security Policy settings can affect exploitability. On Next.js 15, only applications that enable `experimental.clientSegmentCache` are affected.\n\n## Workaround\n\nDo not pass attacker-influenced values to the `href` of a `<Link>` without validating them against the application's own routes.\n",
+"ghsa_id": "GHSA-v7pf-f7p7-pj9g",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g",
+"published_at": "2026-12-15T21:24:14Z",
+"severity": "medium",
+"summary": "Cross-site scripting via cross-origin link prefetch in Next.js App Router",
+"updated_at": "2026-12-15T21:24:14Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.2.1, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-770"
+],
+"description": "## Impact\n\nSelf-hosted Next.js applications that allow remote images from an attacker-controlled host via `images.remotePatterns` can be crashed with a single unauthenticated request to the image optimization endpoint (`/_next/image`, used by `next/image`). Processing the request for PNG images exhausts the server's memory and kills the process, causing a denial of service until it is restarted.\n\nThe issue requires attacker-controlled image bytes at a source that the optimizer accepts. Patched versions return the original PNG when either of its dimensions exceeds 65,535 pixels.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
+"ghsa_id": "GHSA-7v27-pfr2-q832",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832",
+"published_at": "2026-12-15T21:24:12Z",
+"severity": "high",
+"summary": "Denial of service in self-hosted Next.js image optimization",
+"updated_at": "2026-12-15T21:24:12Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.5.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-770"
+],
+"description": "## Impact\n\nAn unauthenticated remote attacker can terminate a self-hosted Next.js server with a single small request to the Image Optimization endpoint (`/_next/image`) carrying a crafted TIFF image, causing a denial of service (the server process is killed by the operating system's out-of-memory killer and serves nothing until restarted). Applications are affected when they serve attacker-controlled bytes from a same-origin route, such as an avatar or file-upload endpoint, which is required because remote image URLs are refused by default configuration.\n\nPatched versions return TIFF images unchanged instead of optimizing them.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
+"ghsa_id": "GHSA-8887-pcm3-cj28",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28",
+"published_at": "2026-12-15T21:24:11Z",
+"severity": "high",
+"summary": "Denial of service in Next.js Image Optimization via crafted TIFF image",
+"updated_at": "2026-12-15T21:24:11Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.5.0, <= 15.5.29"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-770"
+],
+"description": "## Impact\n\nSelf-hosted Next.js applications serving streaming responses (such as Server-Sent Events) from an App Router Route Handler that exports GET but not HEAD are affected: unauthenticated HEAD requests to such a route make the server process accumulate memory until it is terminated, causing a denial of service. No authentication, request body, or special headers are required.\n\nThe issue requires a producer that keeps generating data while the response is not being read. Route Handlers that export their own `HEAD` handler are not affected.\n\n## Workaround\n\nExport a `HEAD` handler from streaming Route Handlers that returns a response without a body.\n",
+"ghsa_id": "GHSA-88fg-wmqf-r2vf",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf",
+"published_at": "2026-12-15T21:24:09Z",
+"severity": "high",
+"summary": "Unauthenticated denial of service in Next.js automatic HEAD handling of streaming Route Handlers",
+"updated_at": "2026-12-15T21:24:09Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.5.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-552"
+],
+"description": "## Impact\n\nSelf-hosted Next.js applications that configure a custom build output directory (distDir) overlapping a publicly served static root, such as public/, serve private build artifacts without authentication. This exposes the App Router Server Action encryption key, allowing an unauthenticated attacker to decrypt captured bound Server Action values and recover secrets closed over by inline Server Actions.\n\nThe default `.next` output directory is not affected. Recovering values closed over by a Server Action additionally requires the corresponding encrypted bound-action value.\n\n## Workaround\n\nDo not set `distDir` to a location inside `public/` or inside any other directory that is served statically.\n",
+"ghsa_id": "GHSA-rq6j-fh97-5944",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944",
+"published_at": "2026-12-15T21:24:08Z",
+"severity": "high",
+"summary": "Unsafe distDir exposes private build artifacts and Server Action encryption keys",
+"updated_at": "2026-12-15T21:24:08Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 15.0.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
+"cve_id": null,
+"cvss": {
+"score": null,
+"vector_string": null
+},
+"cwe_ids": [
+"CWE-200"
+],
+"description": "## Impact\n\nVercel-hosted Next.js applications using App Router Server Actions can disclose platform credential headers — including cache credentials and an OpenID Connect token — to an attacker-controlled external server when a Server Action redirect is chained through an application route that redirects to that external destination. Depending on credential scope and application configuration, this can enable theft of platform credentials, cache poisoning, and blind server-side request forgery.\n\nThe issue requires a Server Action that redirects to a route of the same application, which in turn redirects to an attacker-controlled origin. Applications without such a redirect chain are not affected. The impact depends on which credential headers are available to the server and on their scope.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
+"ghsa_id": "GHSA-4f2j-f7g9-g3gf",
+"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf",
+"published_at": "2026-12-15T21:24:07Z",
+"severity": "high",
+"summary": "Platform credential disclosure via Server Action redirect chains in Next.js App Router",
+"updated_at": "2026-12-15T21:24:07Z",
+"vulnerabilities": [
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "16.5.2",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 16.0.0, <= 16.5.1"
+},
+{
+"package": {
+"ecosystem": "npm",
+"name": "next"
+},
+"patched_versions": "15.5.31",
+"vulnerable_functions": [],
+"vulnerable_version_range": ">= 13.0.0, <= 15.5.29"
+}
+],
+"withdrawn_at": null
+},
+{
 "cve_id": "CVE-2026-119346",
 "cvss": {
 "score": null,
@@ -1429,769 +1733,6 @@
 "patched_versions": "16.2.5",
 "vulnerable_functions": [],
 "vulnerable_version_range": ">= 16.0.0 < 16.2.5"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-23869",
-"cvss": {
-"score": 7.5,
-"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-},
-"cwe_ids": [
-"CWE-770"
-],
-"description": "A vulnerability affects certain React Server Components packages for versions 19.x and frameworks that use the affected packages, including Next.js 13.x, 14.x, 15.x, and 16.x using the App Router. The issue is tracked upstream as [CVE-2026-23869](https://github.com/facebook/react/security/advisories/GHSA-479c-33wc-g2pg). You can read more about this advisory our [this changelog](https://vercel.com/changelog/summary-of-cve-2026-23869).\r\n\r\nA specially crafted HTTP request can be sent to any App Router Server Function endpoint that, when deserialized, may trigger excessive CPU usage. This can result in denial of service in unpatched environments.",
-"ghsa_id": "GHSA-q4gf-8mx6-v5v3",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-q4gf-8mx6-v5v3",
-"published_at": "2026-04-08T19:09:37Z",
-"severity": "high",
-"summary": "Denial of Service with Server Components",
-"updated_at": "2026-04-08T19:09:37Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.15, 16.2.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=13.0.0 < 15.5.15, >= 16.0 < 16.2.3"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-27980",
-"cvss": {
-"score": null,
-"vector_string": null
-},
-"cwe_ids": [
-"CWE-400"
-],
-"description": "## Summary\r\nThe default Next.js image optimization disk cache (`/_next/image`) did not have a configurable upper bound, allowing unbounded cache growth.\r\n\r\n## Impact\r\nAn attacker could generate many unique image-optimization variants and exhaust disk space, causing denial of service. Note that this does not impact platforms that have their own image optimization capabilities, such as Vercel.\r\n\r\n## Patches\r\nFixed by adding an LRU-backed disk cache with `images.maximumDiskCacheSize`, including eviction of least-recently-used entries when the limit is exceeded. Setting `maximumDiskCacheSize: 0` disables disk caching. \r\n\r\n## Workarounds\r\nIf upgrade is not immediately possible:\r\n- Periodically clean `.next/cache/images`.\r\n- Reduce variant cardinality (e.g., tighten values for `images.localPatterns`, `images.remotePatterns`, and `images.qualities`)\r\n",
-"ghsa_id": "GHSA-3x4c-7xq6-9pq8",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-3x4c-7xq6-9pq8",
-"published_at": "2026-03-16T23:18:02Z",
-"severity": "medium",
-"summary": "Unbounded next/image disk cache growth can exhaust storage",
-"updated_at": "2026-03-19T18:16:54Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.14, 16.1.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=10.0.0"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-27978",
-"cvss": {
-"score": null,
-"vector_string": null
-},
-"cwe_ids": [
-"CWE-352"
-],
-"description": "## Summary\r\n`origin: null` was treated as a \"missing\" origin during Server Action CSRF validation. As a result, requests from opaque contexts (such as sandboxed iframes) could bypass origin verification instead of being validated as cross-origin requests.\r\n\r\n## Impact\r\nAn attacker could induce a victim browser to submit Server Actions from a sandboxed context, potentially executing state-changing actions with victim credentials (CSRF).\r\n\r\n## Patches\r\nFixed by treating `'null'` as an explicit origin value and enforcing host/origin checks unless `'null'` is explicitly allowlisted in `experimental.serverActions.allowedOrigins`. \r\n\r\n## Workarounds\r\nIf upgrade is not immediately possible:\r\n- Add CSRF tokens for sensitive Server Actions.\r\n- Prefer `SameSite=Strict` on sensitive auth cookies.\r\n- Do not allow `'null'` in `serverActions.allowedOrigins` unless intentionally required and additionally protected.\r\n",
-"ghsa_id": "GHSA-mq59-m269-xvcx",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-mq59-m269-xvcx",
-"published_at": "2026-03-16T23:17:47Z",
-"severity": "medium",
-"summary": "null origin can bypass Server Actions CSRF checks",
-"updated_at": "2026-03-16T23:17:47Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "16.1.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=16.0.1"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-27977",
-"cvss": {
-"score": null,
-"vector_string": null
-},
-"cwe_ids": [
-"CWE-1385"
-],
-"description": "## Summary\r\nIn `next dev`, cross-site protections for internal development endpoints could treat `Origin: null` as a bypass case even when [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) is configured. This could allow privacy-sensitive or opaque browser contexts, such as sandboxed documents, to access privileged internal dev-server functionality unexpectedly.\r\n\r\n## Impact\r\nIf a developer visits attacker-controlled content while running an affected `next dev` server with [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) configured, attacker-controlled browser code may be able to connect to internal development endpoints and interact with sensitive dev-server functionality that should have remained blocked.\r\n\r\nThis issue affects development mode only. It does not affect `next start`, and it does not expose internal debugging functionality to the network by default.\r\n\r\n## Patches\r\nFixed by validating `Origin: null` through the same cross-site origin-allowance checks used for other origins on internal development endpoints.\r\n\r\n## Workarounds\r\nIf upgrade is not immediately possible:\r\n- Do not expose `next dev` to untrusted networks.\r\n- If you use [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins), reject requests and websocket upgrades with `Origin: null` for internal dev endpoints at your proxy.",
-"ghsa_id": "GHSA-jcc7-9wpm-mj36",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-jcc7-9wpm-mj36",
-"published_at": "2026-03-16T23:17:28Z",
-"severity": "medium",
-"summary": "Origin: null can bypass allowedDevOrigins protections for internal dev endpoints",
-"updated_at": "2026-03-23T15:33:12Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "16.1.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=16.0.1"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-27979",
-"cvss": {
-"score": null,
-"vector_string": null
-},
-"cwe_ids": [
-"CWE-770"
-],
-"description": "## Summary\r\nA request containing the `next-resume: 1` header (corresponding with a PPR resume request) would buffer request bodies without consistently enforcing `maxPostponedStateSize` in certain setups. The previous mitigation protected minimal-mode deployments, but equivalent non-minimal deployments remained vulnerable to the same unbounded postponed resume-body buffering behavior.\r\n\r\n## Impact\r\nIn applications using the App Router with Partial Prerendering capability enabled (via `experimental.ppr` or `cacheComponents`), an attacker could send oversized `next-resume` POST payloads that were buffered without consistent size enforcement in non-minimal deployments, causing excessive memory usage and potential denial of service.\r\n\r\n## Patches\r\nFixed by enforcing size limits across all postponed-body buffering paths and erroring when limits are exceeded. \r\n\r\n## Workarounds\r\nIf upgrade is not immediately possible:\r\n- Block requests containing the `next-resume` header, as this is never valid to be sent from an untrusted client.",
-"ghsa_id": "GHSA-h27x-g6w4-24gq",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-h27x-g6w4-24gq",
-"published_at": "2026-03-16T23:16:46Z",
-"severity": "medium",
-"summary": "Unbounded postponed resume buffering can lead to DoS",
-"updated_at": "2026-03-16T23:16:46Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "16.1.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=16.1.0"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-29057",
-"cvss": {
-"score": null,
-"vector_string": null
-},
-"cwe_ids": [
-"CWE-444"
-],
-"description": "## Summary\r\nWhen Next.js rewrites proxy traffic to an external backend, a crafted `DELETE`/`OPTIONS` request using `Transfer-Encoding: chunked` could trigger request boundary disagreement between the proxy and backend. This could allow request smuggling through rewritten routes.\r\n\r\n## Impact\r\nAn attacker could smuggle a second request to unintended backend routes (for example, internal/admin endpoints), bypassing assumptions that only the configured rewrite destination/path is reachable. This does not impact applications hosted on providers that handle rewrites at the CDN level, such as Vercel. \r\n\r\n## Patches\r\nThe vulnerability originated in an upstream library vendored by Next.js. It is fixed by updating that dependency’s behavior so `content-length: 0` is added only when both `content-length` and `transfer-encoding` are absent, and `transfer-encoding` is no longer removed in that code path.\r\n\r\n## Workarounds\r\nIf upgrade is not immediately possible:\r\n- Block chunked `DELETE`/`OPTIONS` requests on rewritten routes at your edge/proxy.\r\n- Enforce authentication/authorization on backend routes per our [security guidance](https://nextjs.org/docs/app/guides/data-security).\r\n",
-"ghsa_id": "GHSA-ggv3-7p47-pfv8",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-ggv3-7p47-pfv8",
-"published_at": "2026-03-16T23:16:21Z",
-"severity": "medium",
-"summary": "HTTP request smuggling in rewrites",
-"updated_at": "2026-03-16T23:16:21Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "16.1.7, 15.5.13",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=9.5.0"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2026-23864",
-"cvss": {
-"score": 7.5,
-"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
-},
-"cwe_ids": [
-"CWE-770"
-],
-"description": "A vulnerability affects certain React Server Components packages for versions 19.0.x, 19.1.x, and 19.2.x and frameworks that use the affected packages, including Next.js 13.x, 14.x, 15.x, and 16.x using the App Router. The issue is tracked upstream as [CVE-2026-23864](https://github.com/facebook/react/security/advisories/GHSA-83fc-fqcc-2hmg).\r\n\r\nA specially crafted HTTP request can be sent to any App Router Server Function endpoint that, when deserialized, may trigger excessive CPU usage, out-of-memory exceptions, or server crashes. This can result in denial of service in unpatched environments.",
-"ghsa_id": "GHSA-h25m-26qc-wcjf",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-h25m-26qc-wcjf",
-"published_at": "2026-01-26T19:17:26Z",
-"severity": "high",
-"summary": "Denial of Service with Server Components",
-"updated_at": "2026-01-27T12:49:14Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.8, 15.1.12, 15.2.9, 15.3.9, 15.4.11, 15.5.10, 15.6.0-canary.61, 16.0.11, 16.1.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": ">=13.0.0 <15.0.8, >=15.0.0 <15.6.0-canary.61, >=16.0.0 <16.1.5"
-}
-],
-"withdrawn_at": null
-},
-{
-"cve_id": "CVE-2025-59472",
-"cvss": {
-"score": 5.9,
-"vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
-},
-"cwe_ids": [
-"CWE-770"
-],
-"description": "A denial of service vulnerability exists in Next.js versions with Partial Prerendering (PPR) enabled when running in minimal mode. The PPR resume endpoint accepts unauthenticated POST requests with the `Next-Resume: 1` header and processes attacker-controlled postponed state data. Two closely related vulnerabilities allow an attacker to crash the server process through memory exhaustion:\r\n\r\n1. **Unbounded request body buffering**: The server buffers the entire POST request body into memory using `Buffer.concat()` without enforcing any size limit, allowing arbitrarily large payloads to exhaust available memory.\r\n\r\n2. **Unbounded decompression (zipbomb)**: The resume data cache is decompressed using `inflateSync()` without limiting the decompressed output size. A small compressed payload can expand to hundreds of megabytes or gigabytes, causing memory exhaustion.\r\n\r\nBoth attack vectors result in a fatal V8 out-of-memory error (`FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory`) causing the Node.js process to terminate. The zipbomb variant is particularly dangerous as it can bypass reverse proxy request size limits while still causing large memory allocation on the server.\r\n\r\nTo be affected you must have an application running with `experimental.ppr: true` or `cacheComponents: true` configured along with the NEXT_PRIVATE_MINIMAL_MODE=1 environment variable.\r\n\r\nStrongly consider upgrading to 15.6.0-canary.61 or 16.1.5 to reduce risk and prevent availability issues in Next applications.",
-"ghsa_id": "GHSA-5f7q-jpqc-wp7h",
-"html_url": "https://github.com/vercel/next.js/security/advisories/GHSA-5f7q-jpqc-wp7h",
-"published_at": "2026-01-26T19:13:06Z",
-"severity": "medium",
-"summary": "Denial of Service in Partial Pre Rendering",
-"updated_at": "2026-01-26T19:13:06Z",
-"vulnerabilities": [
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.8",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.8-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.0",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.0-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.1",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.1-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.2",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.2-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.3",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.3-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.4",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.4-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.8",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.8-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.9",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.9-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.5-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.8",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.8-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.9",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.9-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.10",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.10-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.6",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.6-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.5.9",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.5.9-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.4.10",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.4.10-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.3.8",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.3.8-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.2.8",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.2.8-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.1.11",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.1.11-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "15.0.7",
-"vulnerable_functions": [],
-"vulnerable_version_range": "15.0.7-canary.0"
-},
-{
-"package": {
-"ecosystem": "npm",
-"name": "next"
-},
-"patched_versions": "16.1.5",
-"vulnerable_functions": [],
-"vulnerable_version_range": "16.1.0"
 }
 ],
 "withdrawn_at": null

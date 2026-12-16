@@ -1,8 +1,169 @@
 {
-  "catalogVersion": "2026.12.11",
-  "dateReleased": "2026-12-11T20:18:40.5654Z",
-  "count": 1826,
+  "catalogVersion": "2026.12.16",
+  "dateReleased": "2026-12-16T17:50:52.8355Z",
+  "count": 1849,
   "cves": {
+    "CVE-2022-32793": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "ransomware": "Unknown"
+    },
+    "CVE-2022-26771": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Apple",
+      "product": "Multiple Products",
+      "ransomware": "Unknown"
+    },
+    "CVE-2024-3157": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "vendor": "Google",
+      "product": "Chromium",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-120017": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-29927": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-86934": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-58072": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-58073": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-41225": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "F5",
+      "product": "BIG-IP",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-54249": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "vendor": "Adobe",
+      "product": "Experience Manager",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-4576": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-4123": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "vendor": "Grafana",
+      "product": "Grafana",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-4388": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "ransomware": "Unknown"
+    },
+    "CVE-2025-46337": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "ADOdb",
+      "product": "ADOdb",
+      "ransomware": "Unknown"
+    },
+    "CVE-2024-38474": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Apache",
+      "product": "HTTP Server",
+      "ransomware": "Unknown"
+    },
+    "CVE-2024-25608": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-30",
+      "vendor": "Liferay",
+      "product": "Portal and DXP",
+      "ransomware": "Unknown"
+    },
+    "CVE-2024-37152": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Argo Project",
+      "product": "Argo CD",
+      "ransomware": "Unknown"
+    },
+    "CVE-2023-45648": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Apache",
+      "product": "Tomcat",
+      "ransomware": "Unknown"
+    },
+    "CVE-2022-0342": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Zyxel",
+      "product": "Multiple Firewalls",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-142383": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Fortinet",
+      "product": "FortiWeb",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-131524": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Cisco",
+      "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-142119": {
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18",
+      "vendor": "ONLYOFFICE",
+      "product": "Workspace",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-123903": {
+      "dateAdded": "2026-12-15",
+      "dueDate": "2026-12-18",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter Server",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-140097": {
       "dateAdded": "2026-12-11",
       "dueDate": "2026-12-14",
@@ -3095,7 +3256,7 @@
       "dueDate": "2025-08-12",
       "vendor": "CrushFTP",
       "product": "CrushFTP",
-      "ransomware": "Unknown"
+      "ransomware": "Known"
     },
     "CVE-2025-49704": {
       "dateAdded": "2025-07-22",
@@ -6126,7 +6287,7 @@
       "dueDate": "2023-07-14",
       "vendor": "VMware",
       "product": "Tools",
-      "ransomware": "Unknown"
+      "ransomware": "Known"
     },
     "CVE-2023-27992": {
       "dateAdded": "2023-06-23",

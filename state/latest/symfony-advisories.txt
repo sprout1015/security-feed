@@ -1,63 +1,64 @@
 Skip to content
 « Security Advisories » blog posts
-Have found a security issue in Symfony or in one of its projects? Send the details to
-security [at] symfony.com and don't
-disclose it publicly until we can provide a fix for it.
+Found a security issue?
+Send the details to security [at] symfony.com and don't disclose it publicly
+until we publish a fix. Learn </doc/current/contributing/code/security.html> how we handle security issues.
+Get notified by email
+Manage your notification preferences
+to receive an email as soon as a security release is published.
 Symfony is a CVE Numbering Authority
 for the projects hosted in the symfony, symfony-cli, symfony-tools, twigphp and symfonycorp
-GitHub organizations. Learn </doc/current/contributing/code/security.html> how we handle security issues.
-Manage your notification preferences
-to receive an email as soon as a Symfony security release is published.
-CVE-2026-134792 HttpClient Lets the Proxy Header of a Request Choose the Proxy of Outgoing Requests in CLI-SAPI HTTP Workers
-HttpClient Lets the Proxy Header of a Request Choose the Proxy of Outgoing Requests in CLI-SAPI HTTP Workers
-November 25, 2026
+GitHub organizations.
+CVE-2026-153407 Information Disclosure in symfony/ux-live-component via the Fingerprint of Child Components
+Information Disclosure in symfony/ux-live-component via the Fingerprint of Child Components
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-134791 Unclosed Comments Make the Lexer of ExpressionLanguage Quadratic, Letting Untrusted Expressions Hold a Process
-Unclosed Comments Make the Lexer of ExpressionLanguage Quadratic, Letting Untrusted Expressions Hold a Process
-November 25, 2026
+#Symfony UX
+CVE-2026-152732 XSS in symfony/ux-icons via data-* Attributes That Start Stimulus Controllers: Incomplete Fix for CVE-2026-55877
+XSS in symfony/ux-icons via data-* Attributes That Start Stimulus Controllers: Incomplete Fix for CVE-2026-55877
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-134790 Login Redirects Can Still Reach Another Host When the Session Cookie Domain Is Set: Incomplete Fix for CVE-2017-16652
-Login Redirects Can Still Reach Another Host When the Session Cookie Domain Is Set: Incomplete Fix for CVE-2017-16652
-November 25, 2026
+#Symfony UX
+CVE-2026-152730 XSS in symfony/ux-icons via Non-SVG Elements That Pages Turn Into HTML: Incomplete Fix for CVE-2026-55877
+XSS in symfony/ux-icons via Non-SVG Elements That Pages Turn Into HTML: Incomplete Fix for CVE-2026-55877
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133762 Without APP_RUNTIME_MODE, HTTP Workers Running Under the CLI SAPI Return Full Exception Dumps in Production
-Without APP_RUNTIME_MODE, HTTP Workers Running Under the CLI SAPI Return Full Exception Dumps in Production
-November 25, 2026
+#Symfony UX
+CVE-2026-152729 XSS in symfony/ux-icons via DTD Entities That Hide JavaScript URLs: Incomplete Fix for CVE-2026-55877
+XSS in symfony/ux-icons via DTD Entities That Hide JavaScript URLs: Incomplete Fix for CVE-2026-55877
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133761 CsvEncoder Nests Rows Once per Key Separator of a Header, Letting a Small CSV Payload Crash PHP
-CsvEncoder Nests Rows Once per Key Separator of a Header, Letting a Small CSV Payload Crash PHP
-November 25, 2026
+#Symfony UX
+CVE-2026-152731 XSS in symfony/ux-icons via a NUL Byte in Iconify Icon Bodies: Incomplete Fix for CVE-2026-55877
+XSS in symfony/ux-icons via a NUL Byte in Iconify Icon Bodies: Incomplete Fix for CVE-2026-55877
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133760 Nested Short Ternaries Make the Nesting Check of the Expression Parser Exponential, Letting Expressions Hang It
-Nested Short Ternaries Make the Nesting Check of the Expression Parser Exponential, Letting Expressions Hang It
-November 25, 2026
+#Symfony UX
+CVE-2026-152718 File Write Outside the Project in symfony/ux-toolkit via Existing Symbolic Links: Incomplete Fix for CVE-2026-55878
+File Write Outside the Project in symfony/ux-toolkit via Existing Symbolic Links: Incomplete Fix for CVE-2026-55878
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133759 Doctrine Remember-Me Token Provider Accepts Outdated Tokens Under the Series of Their Copy, Also After Logout
-Doctrine Remember-Me Token Provider Accepts Outdated Tokens Under the Series of Their Copy, Also After Logout
-November 25, 2026
+#Symfony UX
+CVE-2026-152723 Signature Bypass in symfony/ux-upload via a NUL Byte in Upload Tokens
+Signature Bypass in symfony/ux-upload via a NUL Byte in Upload Tokens
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133758 NoPrivateNetworkHttpClient Makes the Client It Decorates Ignore Its Own Default Options, Like Certificate Pinning
-NoPrivateNetworkHttpClient Makes the Client It Decorates Ignore Its Own Default Options, Like Certificate Pinning
-November 25, 2026
+#Symfony UX
+CVE-2026-152710 Bypass of Field Size and Type Limits in symfony/ux-upload via Live Upload Targets
+Bypass of Field Size and Type Limits in symfony/ux-upload via Live Upload Targets
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133757 NoPrivateNetworkHttpClient Sends the Default Credentials of the Client It Decorates to Other Origins on Redirects
-NoPrivateNetworkHttpClient Sends the Default Credentials of the Client It Decorates to Other Origins on Redirects
-November 25, 2026
+#Symfony UX
+CVE-2026-152724 Storage Exhaustion in symfony/ux-upload via Failed Completions That Keep the Assembled File
+Storage Exhaustion in symfony/ux-upload via Failed Completions That Keep the Assembled File
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
-CVE-2026-133756 HtmlSanitizer Misses Meta Refresh URLs Behind a Vertical Tab or a Unicode Space: Incomplete Fix for CVE-2026-121373
-HtmlSanitizer Misses Meta Refresh URLs Behind a Vertical Tab or a Unicode Space: Incomplete Fix for CVE-2026-121373
-November 25, 2026
+#Symfony UX
+CVE-2026-152725 Temporary Directory Exhaustion in symfony/ux-upload via the Same Upload Submitted Many Times in One Form
+Temporary Directory Exhaustion in symfony/ux-upload via the Same Upload Submitted Many Times in One Form
+December 16, 2026
 </blog/category/security-advisories> #Security Advisories
-#Symfony
+#Symfony UX
 All Blog Posts
 A Week of Symfony
 Case Studies
@@ -74,9 +75,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Symfony Code Performance Profiling
-Online exam, become Symfony certified today
-Be trained by SensioLabs experts (2 to 6 day sessions -- French or English).
+Code consumes server resources. Blackfire tells you how
+Become certified from home
+Put the code quality back at the heart of your project
 CLOSE
 Search Symfony Docs
 Search
