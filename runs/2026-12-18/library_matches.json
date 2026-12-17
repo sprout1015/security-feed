@@ -1,0 +1,122 @@
+{
+  "status": "ok",
+  "scanned_lockfiles": 4,
+  "total_findings": 3,
+  "services": [
+    {
+      "service": "alpha-match",
+      "lockfiles": [
+        "alpha-match/Backend/Api-Server/gradle.lockfile",
+        "alpha-match/Backend/Batch-Server/gradle.lockfile",
+        "alpha-match/Demo-Python/requirements.txt",
+        "alpha-match/Frontend/Front-Server/package-lock.json"
+      ],
+      "packages": 1014,
+      "findings": [
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.9",
+          "id": "GHSA-3924-r96c-gp9w",
+          "aliases": [
+            "CVE-2026-141514"
+          ],
+          "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+          "severity": "3.7",
+          "fixed": [
+            "11.0.10"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-3924-r96c-gp9w"
+        },
+        {
+          "package": "semver",
+          "ecosystem": "npm",
+          "installed": "6.3.1",
+          "id": "GHSA-rfgr-cjwv-66j6",
+          "aliases": [
+            "CVE-2026-137201"
+          ],
+          "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "severity": "6.2",
+          "fixed": [
+            "5.7.3",
+            "6.3.2",
+            "7.8.6"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+        },
+        {
+          "package": "semver",
+          "ecosystem": "npm",
+          "installed": "7.7.3",
+          "id": "GHSA-rfgr-cjwv-66j6",
+          "aliases": [
+            "CVE-2026-137201"
+          ],
+          "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+          "severity": "6.2",
+          "fixed": [
+            "5.7.3",
+            "6.3.2",
+            "7.8.6"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-rfgr-cjwv-66j6"
+        }
+      ],
+      "count": 3,
+      "by_package": [
+        {
+          "package": "semver",
+          "ecosystem": "npm",
+          "installed": "6.3.1",
+          "advisories": [
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "cves": [
+            "CVE-2026-137201"
+          ],
+          "max_cvss": 6.2,
+          "fix_to": "6.3.2",
+          "count": 1
+        },
+        {
+          "package": "semver",
+          "ecosystem": "npm",
+          "installed": "7.7.3",
+          "advisories": [
+            "GHSA-rfgr-cjwv-66j6"
+          ],
+          "cves": [
+            "CVE-2026-137201"
+          ],
+          "max_cvss": 6.2,
+          "fix_to": "7.8.6",
+          "count": 1
+        },
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.9",
+          "advisories": [
+            "GHSA-3924-r96c-gp9w"
+          ],
+          "cves": [
+            "CVE-2026-141514"
+          ],
+          "max_cvss": 3.7,
+          "fix_to": "11.0.10",
+          "count": 1
+        }
+      ],
+      "high_or_above_packages": 0,
+      "delta": {
+        "since": "2026-12-17",
+        "first_seen": false,
+        "new": [],
+        "new_advisories": {},
+        "resolved": [],
+        "unchanged": 3
+      }
+    }
+  ]
+}

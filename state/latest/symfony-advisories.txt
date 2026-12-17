@@ -76,7 +76,7 @@ SensioLabs Blog
 Archives
 Blog Posts RSS
 Code consumes server resources. Blackfire tells you how
-Become certified from home
+Take the exam at home
 Put the code quality back at the heart of your project
 CLOSE
 Search Symfony Docs

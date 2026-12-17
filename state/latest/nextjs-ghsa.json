@@ -115,7 +115,7 @@
  },
  {
   "ghsa_id": "GHSA-7v27-pfr2-q832",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154799",
   "summary": "Denial of service in self-hosted Next.js image optimization",
   "description": "## Impact\n\nSelf-hosted Next.js applications that allow remote images from an attacker-controlled host via `images.remotePatterns` can be crashed with a single unauthenticated request to the image optimization endpoint (`/_next/image`, used by `next/image`). Processing the request for PNG images exhausts the server's memory and kills the process, causing a denial of service until it is restarted.\n\nThe issue requires attacker-controlled image bytes at a source that the optimizer accepts. Patched versions return the original PNG when either of its dimensions exceeds 65,535 pixels.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
   "severity": "high",
@@ -124,7 +124,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:12Z",
-  "updated_at": "2026-12-15T21:24:12Z",
+  "updated_at": "2026-12-17T01:45:54Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -153,7 +153,7 @@
  },
  {
   "ghsa_id": "GHSA-8887-pcm3-cj28",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154800",
   "summary": "Denial of service in Next.js Image Optimization via crafted TIFF image",
   "description": "## Impact\n\nAn unauthenticated remote attacker can terminate a self-hosted Next.js server with a single small request to the Image Optimization endpoint (`/_next/image`) carrying a crafted TIFF image, causing a denial of service (the server process is killed by the operating system's out-of-memory killer and serves nothing until restarted). Applications are affected when they serve attacker-controlled bytes from a same-origin route, such as an avatar or file-upload endpoint, which is required because remote image URLs are refused by default configuration.\n\nPatched versions return TIFF images unchanged instead of optimizing them.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
   "severity": "high",
@@ -162,7 +162,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:11Z",
-  "updated_at": "2026-12-15T21:24:11Z",
+  "updated_at": "2026-12-17T01:46:54Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -191,7 +191,7 @@
  },
  {
   "ghsa_id": "GHSA-88fg-wmqf-r2vf",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154801",
   "summary": "Unauthenticated denial of service in Next.js automatic HEAD handling of streaming Route Handlers",
   "description": "## Impact\n\nSelf-hosted Next.js applications serving streaming responses (such as Server-Sent Events) from an App Router Route Handler that exports GET but not HEAD are affected: unauthenticated HEAD requests to such a route make the server process accumulate memory until it is terminated, causing a denial of service. No authentication, request body, or special headers are required.\n\nThe issue requires a producer that keeps generating data while the response is not being read. Route Handlers that export their own `HEAD` handler are not affected.\n\n## Workaround\n\nExport a `HEAD` handler from streaming Route Handlers that returns a response without a body.\n",
   "severity": "high",
@@ -200,7 +200,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:09Z",
-  "updated_at": "2026-12-15T21:24:09Z",
+  "updated_at": "2026-12-17T01:47:50Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -267,7 +267,7 @@
  },
  {
   "ghsa_id": "GHSA-4f2j-f7g9-g3gf",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154798",
   "summary": "Platform credential disclosure via Server Action redirect chains in Next.js App Router",
   "description": "## Impact\n\nVercel-hosted Next.js applications using App Router Server Actions can disclose platform credential headers — including cache credentials and an OpenID Connect token — to an attacker-controlled external server when a Server Action redirect is chained through an application route that redirects to that external destination. Depending on credential scope and application configuration, this can enable theft of platform credentials, cache poisoning, and blind server-side request forgery.\n\nThe issue requires a Server Action that redirects to a route of the same application, which in turn redirects to an attacker-controlled origin. Applications without such a redirect chain are not affected. The impact depends on which credential headers are available to the server and on their scope.\n\n## Workaround\n\nThere are no known workarounds. Upgrade to a patched version.\n",
   "severity": "high",
@@ -276,7 +276,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:07Z",
-  "updated_at": "2026-12-15T21:24:07Z",
+  "updated_at": "2026-12-17T01:44:24Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {

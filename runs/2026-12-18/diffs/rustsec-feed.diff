@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-18
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-15T12:00:00+00:00</updated>
++<updated>2026-12-17T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,634 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0688: numkeys-types contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0688.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0688.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0688: numkeys-types contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys-types` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-types/RUSTSEC-2026-0688.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-types/RUSTSEC-2026-0688.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0688">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0688
++</h1>
++<span class="subtitle">
++<p>
++<code>numkeys-types</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/numkeys-types.html">numkeys-types</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
++time.</p>
++<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0686: numkeys-client contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0686.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0686.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0686: numkeys-client contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys-client` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-client/RUSTSEC-2026-0686.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-client/RUSTSEC-2026-0686.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0686">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0686
++</h1>
++<span class="subtitle">
++<p>
++<code>numkeys-client</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/numkeys-client.html">numkeys-client</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
++time.</p>
++<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0689: numkeys contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0689.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0689.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0689: numkeys contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys/RUSTSEC-2026-0689.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys/RUSTSEC-2026-0689.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0689">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0689
++</h1>
++<span class="subtitle">
++<p>
++<code>numkeys</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/numkeys.html">numkeys</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
++time.</p>
++<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0690: numkeys-core contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0690.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0690.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0690: numkeys-core contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys-core` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-core/RUSTSEC-2026-0690.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-core/RUSTSEC-2026-0690.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0690">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0690
++</h1>
++<span class="subtitle">
++<p>
++<code>numkeys-core</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/numkeys-core.html">numkeys-core</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
++time.</p>
++<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0687: numkeys-crypto contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0687.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0687.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0687: numkeys-crypto contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys-crypto` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-crypto/RUSTSEC-2026-0687.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-crypto/RUSTSEC-2026-0687.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0687">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0687
++</h1>
++<span class="subtitle">
++<p>
++<code>numkeys-crypto</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/numkeys-crypto.html">numkeys-crypto</a>
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
++time.</p>
++<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
++hours before removal, and had no evidence of actual usage. This crate had no
++dependencies on crates.io.</p>
++<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0683: crate-seal contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0683.html</id>
++<updated>2026-12-16T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0683.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0683: crate-seal contained malicious code"/>
++<published>2026-12-16T12:00:00+00:00</published>
++<summary xml:lang="en">`crate-seal` was removed from crates.io for malicious code</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/crate-seal/RUSTSEC-2026-0683.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/crate-seal/RUSTSEC-2026-0683.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0683">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0683
++</h1>
++<span class="subtitle">
++<p>
++<code>crate-seal</code> was removed from crates.io for malicious code</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-16">
++December 16, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
+... (538줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

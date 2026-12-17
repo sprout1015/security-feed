@@ -4,6 +4,8 @@ The latest Node.js news, migration guides and events summaries
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
 CategoriesVulnerabilities
 EverythingAnnouncementsReleasesVulnerabilitiesMigration GuidesEvents
+Node.js 26.15.1 fixes a critical vulnerability in JSON.parse
+VulnerabilitiesNode.js 26.15.1 fixes a critical vulnerability in JSON.parse
 </en/blog/vulnerability/december-2026-security-releases>
 Wednesday, December 9, 2026 Security Releases
 Vulnerabilities </en/blog/vulnerability/december-2026-security-releases> Wednesday, December 9, 2026 Security Releases
@@ -19,5 +21,3 @@ Vulnerabilities </en/blog/vulnerability/july-2026-security-releases> Wednesday, 
 </en/blog/vulnerability/june-2026-security-releases>
 Thursday, June 18, 2026 Security Releases
 Vulnerabilities </en/blog/vulnerability/june-2026-security-releases> Thursday, June 18, 2026 Security Releases
-Developing a minimally HashDoS resistant, yet quickly reversible integer hash for V8
-VulnerabilitiesDeveloping a minimally HashDoS resistant, yet quickly reversible integer hash for V8

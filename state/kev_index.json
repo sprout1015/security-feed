@@ -1,8 +1,22 @@
 {
-  "catalogVersion": "2026.12.16",
-  "dateReleased": "2026-12-16T17:50:52.8355Z",
-  "count": 1849,
+  "catalogVersion": "2026.12.17",
+  "dateReleased": "2026-12-17T17:42:53.4767Z",
+  "count": 1852,
   "cves": {
+    "CVE-2026-151754": {
+      "dateAdded": "2026-12-17",
+      "dueDate": "2026-12-20",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-154269": {
+      "dateAdded": "2026-12-17",
+      "dueDate": "2026-12-20",
+      "vendor": "Drupal",
+      "product": "Core",
+      "ransomware": "Unknown"
+    },
     "CVE-2022-32793": {
       "dateAdded": "2026-12-16",
       "dueDate": "2026-12-19",
@@ -148,6 +162,13 @@
       "dueDate": "2026-12-19",
       "vendor": "Cisco",
       "product": "Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-145705": {
+      "dateAdded": "2026-12-16",
+      "dueDate": "2026-12-19",
+      "vendor": "Microsoft",
+      "product": "Windows",
       "ransomware": "Unknown"
     },
     "CVE-2026-142119": {

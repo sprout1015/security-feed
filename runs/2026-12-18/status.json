@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-18",
+  "finished_at": "2026-12-18T05:31:52+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 11,
+    "noise": 2,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 27
+  },
+  "cve": {
+    "status": "ok",
+    "new": 913,
+    "hits": 6
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 3
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 11,
+    "new_kev": [
+      "CVE-2026-151754",
+      "CVE-2026-154269",
+      "CVE-2026-145705"
+    ],
+    "cve_hits": 6,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "레이더 기준 통과 CVE: CVE-2026-143945, CVE-2026-151070 (기반 구성요소 EPSS 미확인), CVE-2026-128988 (기반 구성요소 EPSS 미확인), CVE-2026-150630 (기반 구성요소 EPSS 미확인), CVE-2026-150691 (기반 구성요소 EPSS 미확인) 외 1",
+      "nodejs-vuln-rss: 식별자 없는 새 줄 9개(새 공지인지 판단 필요)",
+      "nodejs-vuln-blog: 식별자 없는 새 줄 2개(새 공지인지 판단 필요)",
+      "nextjs-ghsa: 새 식별자 CVE-2026-154798, CVE-2026-154799, CVE-2026-154800, CVE-2026-154801"
+    ],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "count": 42,
+  "cves": {
+    "CVE-2008-2051": {
+      "state": "PUBLISHED",
+      "title": null,
+      "cvss": {},
+      "affected_versions": [
+        "n/a/n/a: n/a"
+      ],
+      "description": "The escapeshellcmd API function in PHP before 5.2.6 has unknown impact and context-dependent attack vectors related to \"incomplete multibyte chars.\""
+    },
+    "CVE-2024-8928": {
+      "state": "PUBLISHED",
+      "title": "Temporary files left behind by aborted requests can fill the disk",
+      "cvss": {
+        "score": 8.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "Temporary files left behind by aborted requests can fill the disk.\n\nPHP stores uploaded files and buffered request bodies in temporary files before the script starts. The CGI, FPM and LiteSpeed SAPIs skip request shutdown when request startup fails, for example when parsing a multipart request excee"
+    },
+    "CVE-2026-102644": {
+      "state": "PUBLISHED",
+      "title": "Portainer: Authorization Bypass in Docker Dashboard Endpoint",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "portainer/portainer: >= 2.22.0, < 2.39.4, >= 2.40.0, < 2.44.0"
+      ],
+      "description": "Portainer Community Edition is a lightweight service delivery platform for containerized applications that can be used to manage Docker, Swarm, Kubernetes and ACI environments. In versions from 2.22.0 before 2.39.4 and 2.44.0, the /api/docker/{id}/dashboard endpoint lacks the environment-level autho"
+    },
+    "CVE-2026-104088": {
+      "state": "PUBLISHED",
+      "title": "OpenBao - Internal Operation Dispatching Leads to Token Creation",
+      "cvss": {
+        "score": 9.2,
+        "version": "cvssV4_0",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "openbao/openbao: < 2.6.2"
+      ],
+      "description": "OpenBao is an open source identity-based secrets management system. Prior to 2.6.2, non-HTTP requests created through inline authentication or workflows did not validate the operation type. Certain internal operations handled as login requests could issue tokens, and identity entity resolution could"
+    },
+    "CVE-2026-104193": {
+      "state": "PUBLISHED",
+      "title": "Terragrunt: CAS Git source `ref` values can execute local commands through `git fetch`",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "gruntwork-io/terragrunt: < 1.1.1"
+      ],
+      "description": "Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu or Terraform to scale. Prior to 1.1.1, a Git source ?ref= value can be interpreted as a Git option during fetch when the content-addressable store is enabled. In internal/getter/casgetter.go, CASGetter"
+    },
+    "CVE-2026-110796": {
+      "state": "PUBLISHED",
+      "title": "ZITADEL: Unauthenticated account takeover via passkey enrollment on Login V1 and Login V2",
+      "cvss": {
+        "score": 9.3,
+        "version": "cvssV4_0",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "zitadel/zitadel: >= 3.0.0, < 3.4.14, >= 4.0.0, < 4.16.2"
+      ],
+      "description": "ZITADEL is an open source identity management platform. From 3.0.0 until 3.4.14 and 4.16.2, ZITADEL Login V1 and Login V2 accept authenticator enrollment on an identify-only session after a login name is submitted but before a password or other primary factor is verified. The affected passkey and ot"
+    },
+    "CVE-2026-110800": {
+      "state": "PUBLISHED",
+      "title": "ZITADEL: Server-Side Request Forgery (SSRF) in Organization Domain HTTP Verification",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "zitadel/zitadel: < 4.16.2"
+      ],
+      "description": "ZITADEL is an open source identity management platform. Prior to 4.16.2, ZITADEL Organization Domain HTTP Verification uses Go's default http.Get for the challenge fetch instead of the configured protected HTTP client. An authenticated user able to verify an organization-controlled domain can make t"
+    },
+    "CVE-2026-110801": {
+      "state": "PUBLISHED",
+      "title": "ZITADEL: Unauthenticated Account Pre-Hijacking via Forged External Identity Provider Callback in Login V1",
+      "cvss": {
+        "score": 9.1,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "zitadel/zitadel: >= 3.0.0, < 3.4.14, >= 4.0.0, < 4.16.2"
+      ],
+      "description": "ZITADEL is an open source identity management platform. From 3.0.0 until 3.4.14 and 4.16.2, ZITADEL Login V1 accepts forged external identity data through the external account not found registration flow without a completed IdP authentication callback. When manual account creation is enabled for an "
+    },
+    "CVE-2026-115581": {
+      "state": "PUBLISHED",
+      "title": "imgproxy: custom BMP loader heap buffer overflow causes remote process crash",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "imgproxy/imgproxy: >= 4.0.0, < 4.0.12"
+      ],
+      "description": "imgproxy is a server for resizing, processing, and converting images. From 4.0.0 until 4.0.12, the custom BMP loader in vips/bmpload.c accepts unsupported BI_RGB bit depths from the attacker-controlled bpp field and can derive a row read larger than a destination sized for at most four bytes per pix"
+    },
+    "CVE-2026-115582": {
+      "state": "PUBLISHED",
+      "title": "imgproxy source-address guard permits CGNAT addresses",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "imgproxy/imgproxy: >= 3.15.0, <= 3.31.4, >= 4.0.0-beta.0, < 4.0.12"
+      ],
+      "description": "imgproxy is a server for resizing, processing, and converting images. From 3.15.0 to 3.31.4 and prior to 4.0.12 on the 4.x release line, when IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES is false, an attacker who can select an HTTP or HTTPS source-image URL can cause requests to reachable addresses in 10"
+    },
+    "CVE-2026-115583": {
+      "state": "PUBLISHED",
+      "title": "imgproxy: SVG sanitizer bypass: javascript: href on anchor elements survives sanitization",
+      "cvss": {
+        "score": 4.7,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "imgproxy/imgproxy: < 4.0.12"
+      ],
+      "description": "imgproxy is a server for resizing, processing, and converting images. Prior to 4.0.12, when IMGPROXY_SANITIZE_SVG is enabled, imgproxy's SVG sanitizer removes blocked elements and event handlers but applies dangerous-URI filtering for href attributes only to use elements, allowing a javascript: href"
+    },
+    "CVE-2026-115761": {
+      "state": "PUBLISHED",
+      "title": "Terragrunt: Provider-cache server /downloads route bypasses bearer-token auth and injects registry credentials into attacker-directed requests (confused deputy / SSRF)",
+      "cvss": {
+        "score": 2.8,
+        "version": "cvssV3_1",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "gruntwork-io/terragrunt: < 1.1.2"
+      ],
+      "description": "Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu or Terraform to scale. Prior to 1.1.2, the provider cache server's GET /downloads/<remote_host>/<remote_path> endpoint accepts unauthenticated requests specifying a remote host and path. The proxy atta"
+    },
+    "CVE-2026-150185": {
+      "state": "PUBLISHED",
+      "title": "Stale multibyte state in shell escaping can hang requests on ZTS builds",
+      "cvss": {
+        "score": 8.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "Stale multibyte state in shell escaping can hang requests on ZTS builds.\n\nOn thread-safe (ZTS) builds, escapeshellarg() and escapeshellcmd() keep the multibyte conversion state of the worker thread between calls and requests. An argument that ends in an incomplete multibyte character, escaped after "
+    },
+    "CVE-2026-150387": {
+      "state": "PUBLISHED",
+      "title": "PHP-FPM sample status page XSS via status values inserted as HTML",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "PHP-FPM sample status page XSS via status values inserted as HTML.\n\nThe sample status page installed with PHP-FPM (status.html) inserts the values of the JSON status response into the page as HTML. An unauthenticated remote attacker can place markup in a worker's scoreboard entry, for example throug"
+    },
+    "CVE-2026-150690": {
+      "state": "PUBLISHED",
+      "title": "OPcache shared cache type confusion can crash PHP workers",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "OPcache shared cache type confusion can crash PHP workers.\n\nOPcache lets processes or threads read its shared script cache while another one adds or changes an entry. A new entry can become visible before all its fields are set, and the data pointer of a changed entry and the flag describing it are "
+    },
+    "CVE-2026-150728": {
+      "state": "PUBLISHED",
+      "title": "Session files handler leaks path existence in strict mode",
+      "cvss": {
+        "score": 6.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "Session files handler leaks path existence in strict mode.\n\nWith session.use_strict_mode enabled, which is not the default, the files session handler checks whether a supplied session ID exists before validating its characters. A session ID that contains directory traversal sequences makes this chec"
+    },
+    "CVE-2026-150739": {
+      "state": "PUBLISHED",
+      "title": "Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service",
+      "cvss": {
+        "score": 8.2,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "Unbounded loop in DateTimeZone::getTransitions() can lead to denial of service.\n\nDateTimeZone::getTransitions() and timezone_transitions_get() compute the daylight saving transitions of a time zone year by year up to the requested end timestamp, without limiting the number of years. An application t"
+    },
+    "CVE-2026-151055": {
+      "state": "PUBLISHED",
+      "title": "SOAP WSDL schema attribute that refers to itself can crash PHP",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "SOAP WSDL schema attribute that refers to itself can crash PHP.\n\nThe SOAP extension accepts a top-level xsd:attribute declaration with a ref instead of a name in the schema of a WSDL document and stores it under the name it refers to. Resolving the reference then finds the declaration itself and rec"
+    },
+    "CVE-2026-151056": {
+      "state": "PUBLISHED",
+      "title": "SOAP WSDL schema group references resolved without a depth limit can crash PHP",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "SOAP WSDL schema group references resolved without a depth limit can crash PHP.\n\nThe SOAP extension follows xsd:group and xsd:attributeGroup references in the schema of a WSDL document without a depth limit. A group that refers back to itself, or a long chain of groups that refer to one another, exh"
+    },
+    "CVE-2026-151083": {
+      "state": "PUBLISHED",
+      "title": "Mysqlnd over-reads in greeting and column definition packets",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "Mysqlnd over-reads in greeting and column definition packets.\n\nThe MySQL native driver (mysqlnd), used by mysqli and PDO_MySQL, reads past the end of a server greeting packet that ends inside the authentication scramble, and of a result set column definition packet that is one byte short. A maliciou"
+    },
+    "CVE-2026-151112": {
+      "state": "PUBLISHED",
+      "title": "PDO Firebird BLOB fetch can return uninitialized memory",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "PHP Group/PHP: <8.2.37, 8.3.0 ~ <8.3.38, 8.4.0 ~ <8.4.29, 8.5.0 ~ <8.5.14, 8.6.0 ~ <8.6.1"
+      ],
+      "description": "PDO Firebird BLOB fetch can return uninitialized memory.\n\nWhen fetching a BLOB column, the PDO Firebird driver allocates a string of the length announced by the server without clearing it, and returns it with that length even when fewer bytes are delivered or reading the BLOB fails. A malicious or c"
+    },
+    "CVE-2026-153332": {
+      "state": "PUBLISHED",
+      "title": "@kubernetes/client-node: legacy gcp and azure auth providers bypass ExecCredentialPluginPolicy",
+      "cvss": {
+        "score": 6.7,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Kubernetes/kubernetes-client/javascript: 2.0.2 ~ <2.0.3"
+      ],
+      "description": "A security issue was discovered in @kubernetes/client-node version 2.0.2 where the legacy gcp and azure kubeconfig auth-provider authenticators bypass the opt-in, defense-in-depth ExecCredentialPluginPolicy (DenyAll or Allowlist). Kubeconfigs are normally trusted executable input, and default config"
+    },
+    "CVE-2026-154798": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-154799": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-154800": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-154801": {
+      "error": "HTTP 404"
+    },
+    "CVE-2026-63480": {
+      "state": "PUBLISHED",
+      "title": "DevGuard: Path traversal in in-toto supply-chain link upload allows authenticated project members to write arbitrary files on the DevGuard server",
+      "cvss": {
+        "score": 8.8,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "l3montree-dev/devguard: < 1.8.0"
+      ],
+      "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.8.0, the in-toto link upload endpoint accepts an attacker-controlled filename, stores it as models.InTotoLink.Filename without sanitization, and later uses it in services/intoto_service.go createDirWith"
+    },
+    "CVE-2026-63631": {
+      "state": "PUBLISHED",
+      "title": "Kubeflow Model Registry allows cross-tenant access through an overly broad Istio authorization policy",
+      "cvss": {
+        "score": 9.9,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "kubeflow/hub: < 0.3.11"
+      ],
+      "description": "Kubeflow Model Registry provides a central interface for indexing and managing machine learning models, versions, and artifact metadata. Prior to 0.3.11 , the core REST server relies on manifests/kustomize/options/istio/istio-authorization-policy.yaml for tenant isolation, but the policy allows any "
+    },
+    "CVE-2026-64673": {
+      "state": "PUBLISHED",
+      "title": "Terragrunt: Engine ZIP archive extraction has no size or file-count limits, enabling decompression bomb DoS",
+      "cvss": {
+        "score": 6.0,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "gruntwork-io/terragrunt: < 1.1.1"
+      ],
+      "description": "Terragrunt is a flexible orchestration tool that allows Infrastructure as Code written in OpenTofu or Terraform to scale. Prior to 1.1.1, the experimental IaC engine extracts ZIP archives from a direct URL in engine.source without limits on the size or number of extracted files. When an operator ena"
+    },
+    "CVE-2026-64853": {
+      "state": "PUBLISHED",
+      "title": "Versity Gateway: CopyObject/UploadPartCopy object-key path traversal: a low-privileged user reads arbitrary files on the gateway host (POSIX/ScoutFS backend)",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "versity/versitygw: < 1.7.0"
+      ],
+      "description": "Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, the CopyObject and UploadPartCopy operations parse the X-Amz-Copy-Source header differently during validation and in the POSIX and ScoutFS backends. utils.ValidateCopySource decodes the header before splitting the ?versi"
+    },
+    "CVE-2026-64854": {
+      "state": "PUBLISHED",
+      "title": "Versity Gateway: Pre-auth LDAP filter injection via access-key-id allows blind extraction of user secret keys",
+      "cvss": {
+        "score": 9.8,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "versity/versitygw: < 1.7.0"
+      ],
+      "description": "Versity Gateway is an S3 object storage server for filesystems. Prior to 1.7.0, when LDAP IAM is configured through --iam-ldap-*, LdapIAMService.buildSearchFilter() in auth/iam_ldap.go interpolates an unescaped access-key ID into an LDAP filter before the request signature is verified. Presigned URL"
+    },
+    "CVE-2026-73859": {
+      "state": "PUBLISHED",
+      "title": "httpsign: Remote unauthenticated panic in VerifyRequest/VerifyResponse via crafted Signature-Input component parameters",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "yaronf/httpsign: < 0.5.2"
+      ],
+      "description": "httpsign is a Go implementation of HTTP Message Signatures (RFC 9421). Prior to 0.5.2, VerifyRequest and VerifyResponse in signatures.go parse attacker-controlled Signature-Input component parameters, and the generateSignatureBase call path invokes the structuredField, binarySequence, trailer, and a"
+    },
+    "CVE-2026-77527": {
+      "state": "PUBLISHED",
+      "title": "DevGuard: Missing server-side validation of dependency-proxy \"Minimum release age\" allows silently disabling the cooldown supply-chain protection",
+      "cvss": {
+        "score": 6.0,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "l3montree-dev/devguard: < 1.9.1"
+      ],
+      "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.9.1, the dependency-proxy configuration accepts a Minimum release age of -1 or 0 without server-side validation, and cooldown enforcement runs only when MinReleaseAge is greater than zero. An authentica"
+    },
+    "CVE-2026-77562": {
+      "state": "PUBLISHED",
+      "title": "DevGuard: Cross-tenant write to vulnerability events: missing object-level authorization on dependency-vuln event creation",
+      "cvss": {
+        "score": 6.0,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "l3montree-dev/devguard: < 1.8.0"
+      ],
+      "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.8.0, POST /organizations/{org}/projects/{project}/assets/{asset}/refs/{ref}/dependency-vulns/{dependencyVulnID} uses controllers/dependency_vuln_controller.go CreateEvent and database/repositories/depen"
+    },
+    "CVE-2026-77563": {
+      "state": "PUBLISHED",
+      "title": "DevGuard: Remote Code Execution via config files (checkov)",
+      "cvss": {
+        "score": 6.9,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "l3montree-dev/devguard: < 1.9.1"
+      ],
+      "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.9.1, a repository administrator can store a hidden .checkov.yml configuration through the asset config-files API while the UI manages checkov-config.yaml, causing the scanner to consume a different conf"
+    },
+    "CVE-2026-77566": {
+      "state": "PUBLISHED",
+      "title": "DevGuard: Cross-tenant webhook hijacking and deletion: missing organization-ownership check on webhook update/delete",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "l3montree-dev/devguard: < 1.9.1"
+      ],
+      "description": "DevGuard provides vulnerability management for the full software supply chain. Prior to version 1.9.1, DevGuard webhook update and delete operations authorize the organization in the request path but do not verify that the targeted webhook belongs to that organization. An administrator of one organi"
+    },
+    "CVE-2026-77623": {
+      "state": "PUBLISHED",
+      "title": "Kargo: Missing Authorization Vulnerability in Generic Resource Creation API Endpoints",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "akuity/kargo: >= 0.1.0, < 1.9.10, >= 1.10.0, < 1.10.9, >= 1.11.0, < 1.11.12"
+      ],
+      "description": "Kargo manages and automates the promotion of software artifacts. From 0.1.0 until 1.9.10, 1.10.9, 1.11.12, and 1.12.0, the generic POST /v1beta1/resources and PUT /v1beta1/resources creation and upsert endpoints, including legacy gRPC counterparts backing kargo create -f and kargo apply -f, enforce "
+    },
+    "CVE-2026-77624": {
+      "state": "PUBLISHED",
+      "title": "Kargo: Privilege escalation via Generic Resource Creation API Endpoints",
+      "cvss": {
+        "score": 9.3,
+        "version": "cvssV4_0",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "akuity/kargo: >= 0.1.0, < 1.9.10, >= 1.10.0, < 1.10.9, >= 1.11.0, < 1.11.12"
+      ],
+      "description": "Kargo manages and automates the promotion of software artifacts. From 0.1.0 until 1.9.10, 1.10.9, 1.11.12, and 1.12.0, the generic POST /v1beta1/resources and PUT /v1beta1/resources endpoints and legacy gRPC equivalents backing kargo create -f and kargo apply -f check only coarse resource-kind creat"
+    },
+    "CVE-2026-82401": {
+      "state": "PUBLISHED",
+      "title": "Gogs: Arbitrary file write via git diff --output argument injection in DiffBinary",
+      "cvss": {
+        "score": 9.6,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "gogs/gogs: < 0.14.4-rc.1"
+      ],
+      "description": "Gogs is an open source self-hosted Git service. Prior to 0.14.4-rc.1, an authenticated user with repository write access can push a crafted branch and create a pull request through /:owner/:repo/compare, where ParseCompareInfo obtains the branch reference. DiffBinary in git-module/repo_diff.go passe"
+    },
+    "CVE-2026-84362": {
+      "state": "PUBLISHED",
+      "title": "Gogs repository API revision argument injection exposes internal details to logs",
+      "cvss": {
+        "score": 4.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "gogs/gogs: < 0.14.4"
+      ],
+      "description": "Gogs is an open source self-hosted Git service. Prior to 0.14.4-rc.1, an authenticated user with read access to a repository can supply a crafted revision to repository API endpoints that reach CatFileCommit and RevParse. Affected endpoints include GET /api/v1/repos/:owner/:repo/contents, PUT /api/v"
+    },
+    "CVE-2026-85280": {
+      "state": "PUBLISHED",
+      "title": "go-openapi swag: Uncontrolled resource consumption via YAML anchor/alias expansion in YAMLToJSON (\"billion laughs\") (DoS)",
+      "cvss": {
+        "score": 8.2,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "go-openapi/swag: < 0.27.1"
+      ],
+      "description": "go-openapi swag provides utility packages used by go-openapi projects. Prior to 0.27.1, yamlutils.YAMLToJSON repeatedly expands the subtree referenced by each YAML alias without bounding cumulative alias expansion, and its yamlNode AliasNode handling re-walks and re-expands the aliased node tree on "
+    },
+    "CVE-2026-87003": {
+      "state": "PUBLISHED",
+      "title": "Gortex: Symlink Following in Indexer File-Walk Allows Out-of-Repo Content Disclosure via search_text",
+      "cvss": {
+        "score": 5.5,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "zzet/gortex: < 0.63.0"
+      ],
+      "description": "Gortex is a high-performance code-intelligence engine for AI agents and integrated development environments. Prior to 0.63.0, the repository file walk in internal/indexer/indexer.go admits a symlinked file whose target is outside the indexed repository because path-based language detection accepts t"
+    }
+  }
+}

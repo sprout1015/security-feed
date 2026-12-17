@@ -5,10 +5,18 @@
 <link>https://nodejs.org/en</link>
 <description>
 </description>
-<lastBuildDate>Wed, 16 Dec 2026 20:45:44 GMT</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 20:26:56 GMT</lastBuildDate>
 <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
 <generator>https://github.com/jpmonette/feed</generator>
 <language>en</language>
+<item>
+<title>
+<![CDATA[Node.js 26.15.1 fixes a critical vulnerability in JSON.parse]]>
+</title>
+<link>https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability</link>
+<guid isPermaLink="false">/blog/vulnerability/december-2026-json-parse-vulnerability?1797465600000</guid>
+<pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+</item>
 <item>
 <title>
 <![CDATA[Wednesday, December 9, 2026 Security Releases]]>

@@ -1,0 +1,58 @@
+--- yesterday
++++ 2026-12-18
+@@ -115,5 +115,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-154799",
+ "cvss": {
+ "score": null,
+@@ -129,5 +129,5 @@
+ "severity": "high",
+ "summary": "Denial of service in self-hosted Next.js image optimization",
+-"updated_at": "2026-12-15T21:24:12Z",
++"updated_at": "2026-12-17T01:45:54Z",
+ "vulnerabilities": [
+ {
+@@ -153,5 +153,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-154800",
+ "cvss": {
+ "score": null,
+@@ -167,5 +167,5 @@
+ "severity": "high",
+ "summary": "Denial of service in Next.js Image Optimization via crafted TIFF image",
+-"updated_at": "2026-12-15T21:24:11Z",
++"updated_at": "2026-12-17T01:46:54Z",
+ "vulnerabilities": [
+ {
+@@ -191,5 +191,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-154801",
+ "cvss": {
+ "score": null,
+@@ -205,5 +205,5 @@
+ "severity": "high",
+ "summary": "Unauthenticated denial of service in Next.js automatic HEAD handling of streaming Route Handlers",
+-"updated_at": "2026-12-15T21:24:09Z",
++"updated_at": "2026-12-17T01:47:50Z",
+ "vulnerabilities": [
+ {
+@@ -267,5 +267,5 @@
+ },
+ {
+-"cve_id": null,
++"cve_id": "CVE-2026-154798",
+ "cvss": {
+ "score": null,
+@@ -281,5 +281,5 @@
+ "severity": "high",
+ "summary": "Platform credential disclosure via Server Action redirect chains in Next.js App Router",
+-"updated_at": "2026-12-15T21:24:07Z",
++"updated_at": "2026-12-17T01:44:24Z",
+ "vulnerabilities": [
+ {
