@@ -15,31 +15,31 @@ HIGH
 MEDIUM
 LOW
 | Severity | CVE ID | Project | Published | Fix Version
-| LOW | </security/cve-2026-41698> CVE-2026-41698 | Spring Vault | November 19, 2026 | 7 versions
-| HIGH | </security/cve-2026-123886> CVE-2026-123886 | Spring Data Elasticsearch | November 19, 2026 | 2 versions
-| MEDIUM | </security/cve-2026-59273> CVE-2026-59273 | Spring Security | November 19, 2026 | 8 versions
-| LOW | </security/cve-2026-59329> CVE-2026-59329 | Spring Security | November 19, 2026 | 8 versions
-| HIGH | </security/cve-2026-59330> CVE-2026-59330 | Spring Security | November 19, 2026 | 4 versions
-| HIGH | </security/cve-2026-59331> CVE-2026-59331 | Spring Security | November 19, 2026 | 8 versions
-| HIGH | </security/cve-2026-59333> CVE-2026-59333 | Spring Security | November 19, 2026 | 2 versions
-| LOW | </security/cve-2026-59336> CVE-2026-59336 | Spring AI | November 19, 2026 | 4 versions
-| HIGH | </security/cve-2026-59338> CVE-2026-59338 | Spring AI | November 19, 2026 | 4 versions
-| LOW | </security/cve-2026-59337> CVE-2026-59337 | Spring AI | November 19, 2026 | 4 versions
-| HIGH | </security/cve-2026-59339> CVE-2026-59339 | Spring AI | November 19, 2026 | 4 versions
-| MEDIUM | </security/cve-2026-59342> CVE-2026-59342 | Spring Data MongoDB | November 19, 2026 | 7 versions
-| MEDIUM | </security/cve-2026-59340> CVE-2026-59340 | Spring AI | November 19, 2026 | 4 versions
-| HIGH | </security/cve-2026-59344> CVE-2026-59344 | Spring AI | November 19, 2026 | 4 versions
-| HIGH | </security/cve-2026-59345> CVE-2026-59345 | Spring AI | November 19, 2026 | 4 versions
-| MEDIUM | </security/cve-2026-59348> CVE-2026-59348 | Spring AI | November 19, 2026 | 2 versions
-| MEDIUM | </security/cve-2026-59349> CVE-2026-59349 | Spring Web Services | November 19, 2026 | 5 versions
-| MEDIUM | </security/cve-2026-59350> CVE-2026-59350 | Spring Web Services | November 19, 2026 | 5 versions
-| MEDIUM | </security/cve-2026-59351> CVE-2026-59351 | Spring Web Services | November 19, 2026 | 5 versions
-| MEDIUM | </security/cve-2026-59353> CVE-2026-59353 | Spring Web Services | November 19, 2026 | 5 versions
-| MEDIUM | </security/cve-2026-59352> CVE-2026-59352 | Spring Web Services | November 19, 2026 | 5 versions
-| LOW | </security/cve-2026-59356> CVE-2026-59356 | Spring for GraphQL | November 19, 2026 | 4 versions
-| MEDIUM | </security/cve-2026-59362> CVE-2026-59362 | Spring Integration | November 19, 2026 | 6 versions
-| HIGH | </security/cve-2026-59361> CVE-2026-59361 | Spring AI | November 19, 2026 | 4 versions
-| MEDIUM | </security/cve-2026-59363> CVE-2026-59363 | Spring Integration | November 19, 2026 | 7 versions
+| HIGH | </security/cve-2026-123882> CVE-2026-123882 | Spring Integration | December 17, 2026 | 9 versions
+| HIGH | </security/cve-2026-123883> CVE-2026-123883 | Spring Cloud Commons | December 17, 2026 | 7 versions
+| MEDIUM | </security/cve-2026-123884> CVE-2026-123884 | Spring AI | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-123888> CVE-2026-123888 | Spring AI | December 17, 2026 | 4 versions
+| LOW | </security/cve-2026-123887> CVE-2026-123887 | Micrometer | December 17, 2026 | 7 versions
+| MEDIUM | </security/cve-2026-123889> CVE-2026-123889 | Spring Framework | December 17, 2026 | 9 versions
+| MEDIUM | </security/cve-2026-123896> CVE-2026-123896 | Spring Framework | December 17, 2026 | 9 versions
+| HIGH | </security/cve-2026-123897> CVE-2026-123897 | Spring Framework | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-123901> CVE-2026-123901 | Spring Cloud Gateway | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59402> CVE-2026-59402 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59420> CVE-2026-59420 | Spring Authorization Server | December 17, 2026 | 2 versions
+| MEDIUM | </security/cve-2026-59421> CVE-2026-59421 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59422> CVE-2026-59422 | Spring Authorization Server | December 17, 2026 | 2 versions
+| MEDIUM | </security/cve-2026-59423> CVE-2026-59423 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59424> CVE-2026-59424 | Spring Authorization Server | December 17, 2026 | 2 versions
+| MEDIUM | </security/cve-2026-59447> CVE-2026-59447 | Spring Cloud Config | December 17, 2026 | 7 versions
+| LOW | </security/cve-2026-59448> CVE-2026-59448 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59451> CVE-2026-59451 | Spring Framework | December 17, 2026 | 9 versions
+| LOW | </security/cve-2026-59449> CVE-2026-59449 | Spring Authorization Server | December 17, 2026 | 2 versions
+| MEDIUM | </security/cve-2026-59453> CVE-2026-59453 | Spring Cloud Config | December 17, 2026 | 7 versions
+| CRITICAL | </security/cve-2026-59455> CVE-2026-59455 | Spring LDAP | December 17, 2026 | 9 versions
+| MEDIUM | </security/cve-2026-59456> CVE-2026-59456 | Spring LDAP | December 17, 2026 | 9 versions
+| MEDIUM | </security/cve-2026-59458> CVE-2026-59458 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59459> CVE-2026-59459 | Spring Security | December 17, 2026 | 6 versions
+| MEDIUM | </security/cve-2026-59460> CVE-2026-59460 | Spring Authorization Server | December 17, 2026 | 2 versions
 Load more
 Get ahead
 VMware offers training and certification to turbo-charge your progress.

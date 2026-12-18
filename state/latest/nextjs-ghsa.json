@@ -1,7 +1,7 @@
 [
  {
   "ghsa_id": "GHSA-ccxq-p9j9-rxm5",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154807",
   "summary": "Turbopack font fetching trusts compromised certificate authorities",
   "description": "## Impact\r\n\r\nNext.js applications using `next/font/google` with Turbopack may be affected by continued trust in compromised eMudhra certificate authorities during development or production builds.\r\n\r\nAn attacker able to intercept outbound font requests and present a certificate accepted for the requested hostname could replace downloaded stylesheets or font files. Modified CSS may be included in the application’s generated output and affect users after deployment. A modified stylesheet can also cause the build process to request attacker-chosen URLs, including internal endpoints reachable from the build environment.\r\n\r\n## Workaround \r\n\r\nReplace `next/font/google` usage with `next/font/local` and trusted, locally stored font files if you cannot upgrade.",
   "severity": "medium",
@@ -10,7 +10,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:17Z",
-  "updated_at": "2026-12-15T21:24:17Z",
+  "updated_at": "2026-12-17T20:44:48Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -39,7 +39,7 @@
  },
  {
   "ghsa_id": "GHSA-v3w4-h9c5-whmh",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154809",
   "summary": "Authorization bypass in Next.js middleware (proxy) via duplicate query parameters",
   "description": "## Impact\n\nNext.js applications that enforce authorization in middleware (proxy) using conditional query matchers can have that authorization bypassed by requests that repeat the same query parameter with different values. This can lead to unauthorized access to resources the middleware was configured to protect, in applications whose route handlers rely on the conditional guard having run.\n\nThe issue requires a matcher with query conditions and a destination that reads a different value of the repeated parameter than the one the matcher tested. Applications that enforce authorization in the destination are not affected.\n\n## Workaround\n\nEnforce authorization in the destination route instead of relying only on the conditional matcher.\n",
   "severity": "medium",
@@ -48,7 +48,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:15Z",
-  "updated_at": "2026-12-15T21:24:15Z",
+  "updated_at": "2026-12-17T20:46:54Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -77,7 +77,7 @@
  },
  {
   "ghsa_id": "GHSA-v7pf-f7p7-pj9g",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154810",
   "summary": "Cross-site scripting via cross-origin link prefetch in Next.js App Router",
   "description": "## Impact\n\nNext.js applications using the App Router are affected by a cross-site scripting vulnerability: when a page renders a link whose target can be influenced by attacker-controlled input, the client-side router can be made to load and execute attacker-controlled script in the application's origin without any user interaction. This can let an attacker read authenticated user data, such as session-backed API responses.\n\nThe issue requires the application to render a `<Link>` whose `href` is influenced by attacker-controlled input. A victim only needs to view the page; no click is required. Cross-origin resource sharing and Content Security Policy settings can affect exploitability. On Next.js 15, only applications that enable `experimental.clientSegmentCache` are affected.\n\n## Workaround\n\nDo not pass attacker-influenced values to the `href` of a `<Link>` without validating them against the application's own routes.\n",
   "severity": "medium",
@@ -86,7 +86,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:14Z",
-  "updated_at": "2026-12-15T21:24:14Z",
+  "updated_at": "2026-12-17T20:47:37Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {
@@ -229,7 +229,7 @@
  },
  {
   "ghsa_id": "GHSA-rq6j-fh97-5944",
-  "cve_id": null,
+  "cve_id": "CVE-2026-154808",
   "summary": "Unsafe distDir exposes private build artifacts and Server Action encryption keys",
   "description": "## Impact\n\nSelf-hosted Next.js applications that configure a custom build output directory (distDir) overlapping a publicly served static root, such as public/, serve private build artifacts without authentication. This exposes the App Router Server Action encryption key, allowing an unauthenticated attacker to decrypt captured bound Server Action values and recover secrets closed over by inline Server Actions.\n\nThe default `.next` output directory is not affected. Recovering values closed over by a Server Action additionally requires the corresponding encrypted bound-action value.\n\n## Workaround\n\nDo not set `distDir` to a location inside `public/` or inside any other directory that is served statically.\n",
   "severity": "high",
@@ -238,7 +238,7 @@
    "score": null
   },
   "published_at": "2026-12-15T21:24:08Z",
-  "updated_at": "2026-12-15T21:24:08Z",
+  "updated_at": "2026-12-17T20:46:09Z",
   "withdrawn_at": null,
   "vulnerabilities": [
    {

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-19",
+  "finished_at": "2026-12-19T05:29:51+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 4,
+    "noise": 4,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 27
+  },
+  "cve": {
+    "status": "ok",
+    "new": 597,
+    "hits": 0
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 3
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 4,
+    "new_kev": [
+      "CVE-2026-133146"
+    ],
+    "cve_hits": 0,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "spring-security: CVE-2026-123887 (Micrometer) — 사용 중: micrometer-commons, micrometer-core, micrometer-observation",
+      "spring-security: CVE-2026-123889 (Spring Framework) — 사용 중: spring-aop, spring-beans, spring-context",
+      "spring-security: CVE-2026-123896 (Spring Framework) — 사용 중: spring-aop, spring-beans, spring-context",
+      "spring-security: CVE-2026-123897 (Spring Framework) — 사용 중: spring-aop, spring-beans, spring-context",
+      "spring-security: CVE-2026-59451 (Spring Framework) — 사용 중: spring-aop, spring-beans, spring-context",
+      "nextjs-ghsa: 새 식별자 CVE-2026-154807, CVE-2026-154808, CVE-2026-154809, CVE-2026-154810"
+    ],
+    "not_escalated": [
+      "spring-security: CVE-2026-123882 (Spring Integration) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-123883 (Spring Cloud Commons) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-123884 (Spring AI) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-123888 (Spring AI) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-123901 (Spring Cloud Gateway) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59402 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59420 (Spring Authorization Server) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59421 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59422 (Spring Authorization Server) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59423 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59424 (Spring Authorization Server) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59447 (Spring Cloud Config) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59448 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59449 (Spring Authorization Server) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59453 (Spring Cloud Config) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59455 (Spring LDAP) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59456 (Spring LDAP) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59458 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59459 (Spring Security) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59460 (Spring Authorization Server) — 의존성 목록에 없음"
+    ]
+  }
+}

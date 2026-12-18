@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-19
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-17T12:00:00+00:00</updated>
++<updated>2026-12-18T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,354 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0693: Vulnerability in wasmtime</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0693.html</id>
++<updated>2026-12-18T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0693.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0693: Vulnerability in wasmtime"/>
++<published>2026-12-18T12:00:00+00:00</published>
++<summary xml:lang="en">GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0693.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0693.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0693">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0693
++</h1>
++<span class="subtitle">
++<p>GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-18">
++December 18, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime.html">wasmtime</a>
++(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-2fwf-9c8x-wc25">GHSA-2fwf-9c8x-wc25</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15732">
++https://github.com/bytecodealliance/wasmtime/pull/15732
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=36.0.25, &#60;37.0.0</code>
++</li>
++<li>
++<code>&#62;=48.0.12, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.5, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.2</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0691: Vulnerability in wasmtime</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0691.html</id>
++<updated>2026-12-18T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0691.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0691: Vulnerability in wasmtime"/>
++<published>2026-12-18T12:00:00+00:00</published>
++<summary xml:lang="en">Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0691.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0691.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0691">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0691
++</h1>
++<span class="subtitle">
++<p>Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-18">
++December 18, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime.html">wasmtime</a>
++(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-gcf4-4grr-pjg8">GHSA-gcf4-4grr-pjg8</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15731">
++https://github.com/bytecodealliance/wasmtime/pull/15731
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Attack Requirements</dt>
++<dd>Present</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>High</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=36.0.25, &#60;37.0.0</code>
++</li>
++<li>
++<code>&#62;=48.0.12, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.5, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.2</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0692: Vulnerability in wasmtime</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0692.html</id>
++<updated>2026-12-18T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0692.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0692: Vulnerability in wasmtime"/>
++<published>2026-12-18T12:00:00+00:00</published>
++<summary xml:lang="en">Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0692.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0692.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0692">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0692
++</h1>
++<span class="subtitle">
++<p>Winch: <code>table.copy</code>, <code>table.fill</code> and <code>table.init</code> desynchronise the native stack pointer, which can let a guest corrupt host memory</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-18">
++December 18, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime.html">wasmtime</a>
++(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-pjcp-54pf-p75p">GHSA-pjcp-54pf-p75p</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15730">
++https://github.com/bytecodealliance/wasmtime/pull/15730
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.7 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>Present</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>High</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>High</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=48.0.12, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.5, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;46.0.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0688: numkeys-types contained malicious code</title>
+@@ -1911,1076 +2261,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0663: Vulnerability in gotatun</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0663.html</id>
+-<updated>2026-12-10T12:00:00+00:00</updated>
+-<category term="denial-of-service"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0663.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0663: Vulnerability in gotatun"/>
+-<published>2026-12-10T12:00:00+00:00</published>
+-<summary xml:lang="en">gotatun: oversized UDP datagram stops inbound processing on Windows</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/gotatun/RUSTSEC-2026-0663.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/gotatun/RUSTSEC-2026-0663.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0663">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0663
+-</h1>
+-<span class="subtitle">
+-<p>gotatun: oversized UDP datagram stops inbound processing on Windows</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-12-04">
+-December 4, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-12-10">
+... (1041줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

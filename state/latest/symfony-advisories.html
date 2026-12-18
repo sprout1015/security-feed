@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/assets/styles/ui-components-CaT--RA.css">
 <link rel="stylesheet" href="/assets/@symfony/ux-live-component/live.min-WRZuO3t.css">
 <link rel="stylesheet" href="/assets/styles/search-ptmywns.css">
-<link rel="stylesheet" href="/assets/styles/blog-2kum3ae.css">
+<link rel="stylesheet" href="/assets/styles/blog-jdUDQ0C.css">
 <link rel="stylesheet" href="/assets/styles/_webfont-jetbrains-mono-Ha-jryu.css">
 <link rel="stylesheet" href="/assets/styles/code-Lz5qS8Z.css">
 <link rel="stylesheet" href="/assets/styles/component-terminal-m6uQjoo.css">
@@ -45,9 +45,10 @@
         "/assets/stimulus.js": "/assets/stimulus-NEEjnKA.js",
         "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-OHfh7x6.js",
         "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js",
-        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-zOfc2Bd.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-Mek-hf4.js",
         "/assets/@symfony/ux-live-component/live_controller.js": "/assets/@symfony/ux-live-component/live_controller-kPEDvNo.js",
         "/assets/@symfony/ux-live-component/live.min.css": "data:application/javascript,",
+        "/assets/controllers/blog_post_toc_controller.js": "/assets/controllers/blog_post_toc_controller-N-YzsCb.js",
         "/assets/controllers/download_chart_controller.js": "/assets/controllers/download_chart_controller-c-oBQZq.js",
         "/assets/controllers/eventsmap_controller.js": "/assets/controllers/eventsmap_controller-UYJmFEB.js",
         "/assets/controllers/notification_preferences_controller.js": "/assets/controllers/notification_preferences_controller-BpjIdjW.js",
@@ -165,8 +166,9 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/stimulus-NEEjnKA.js">
 <link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-OHfh7x6.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-ryewcoo.js">
-<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-zOfc2Bd.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-Mek-hf4.js">
 <link rel="modulepreload" href="/assets/@symfony/ux-live-component/live_controller-kPEDvNo.js">
+<link rel="modulepreload" href="/assets/controllers/blog_post_toc_controller-N-YzsCb.js">
 <link rel="modulepreload" href="/assets/controllers/download_chart_controller-c-oBQZq.js">
 <link rel="modulepreload" href="/assets/controllers/eventsmap_controller-UYJmFEB.js">
 <link rel="modulepreload" href="/assets/controllers/notification_preferences_controller-BpjIdjW.js">
@@ -217,7 +219,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 
             
     <link rel="alternate" type="application/rss+xml" title="RSS Feed for Symfony Blog Posts" href="https://feeds.feedburner.com/symfony/blog" />
-    <script async data-browser-key="708cc1e7d4caf1babcf4add8f85ee4bab46c2fc9583f44e11b2bd8fb8a6d87ab" data-sample-rate="0.010000" data-parent-trace-id="f8a698a38708c29e6961366fa4f4669e" data-transaction-name="App\Controller\BlogController::categoryAction" data-collector="https://ingest.blackfire-eu.observability-pipeline.blackfire.io" src="https://admin-pipeline.blackfire-eu.observability-pipeline.blackfire.io/js/probe.js"></script></head>
+    <script async data-browser-key="708cc1e7d4caf1babcf4add8f85ee4bab46c2fc9583f44e11b2bd8fb8a6d87ab" data-sample-rate="0.010000" data-parent-trace-id="5b113f525b2e8d58a49c196409966e49" data-transaction-name="App\Controller\BlogController::categoryAction" data-collector="https://ingest.blackfire-eu.observability-pipeline.blackfire.io" src="https://admin-pipeline.blackfire-eu.observability-pipeline.blackfire.io/js/probe.js"></script></head>
 
     <body data-turbo="false" class="layout-blog" >
         <a href="#main-content" class="visually-hidden-focusable skip-to-content">Skip to content</a>
@@ -248,8 +250,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 
         <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"WebSite","name":"Symfony","url":"https:\/\/symfony.com","potentialAction":{"@type":"SearchAction","target":"https:\/\/symfony.com\/search?q={query}","query-input":"required name=query"}}</script>
         <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Organization","url":"https:\/\/symfony.com","name":"Symfony","logo":"https:\/\/symfony.com\/images\/logos\/sf-positive.png","sameAs":["https:\/\/github.com\/symfony","https:\/\/x.com\/symfony","https:\/\/mastodon.social\/@symfony","https:\/\/www.linkedin.com\/company\/symfony-sas\/","https:\/\/www.facebook.com\/SymfonyFramework","https:\/\/www.youtube.com\/symfonytv","https:\/\/bsky.app\/profile\/symfony.com","https:\/\/www.threads.com\/@symfony"]}</script>
-        <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OnlineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"Symfony January 2027","image":"https:\/\/symfony.com\/images\/conferences\/sfcon.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"A global virtual conference connecting developers worldwide to learn about the latest Symfony features, best practices, and modern PHP development.","performer":[{"@type":"Person","name":"Gary PEGEOT","url":"https:\/\/connect.symfony.com\/profile\/gary-p","image":"https:\/\/connect.symfony.com\/profile\/gary-p.picture"},{"@type":"Person","name":"J\u00e9r\u00f4me Tamarelle","url":"https:\/\/connect.symfony.com\/profile\/gromnan","image":"https:\/\/connect.symfony.com\/profile\/gromnan.picture"},{"@type":"Person","name":"Timo Bakx","url":"https:\/\/connect.symfony.com\/profile\/timobakx","image":"https:\/\/connect.symfony.com\/profile\/timobakx.picture"},{"@type":"Person","name":"K\u00e9vin Dunglas","url":"https:\/\/connect.symfony.com\/profile\/dunglas","image":"https:\/\/connect.symfony.com\/profile\/dunglas.picture"},{"@type":"Person","name":"Antoine Bluchet","url":"https:\/\/connect.symfony.com\/profile\/soyuka","image":"https:\/\/connect.symfony.com\/profile\/soyuka.picture"}],"location":{"@type":"VirtualLocation","url":"https:\/\/live.symfony.com\/2027-online-january\/"},"url":"https:\/\/live.symfony.com\/2027-online-january\/","startDate":"2027-01-14","endDate":"2027-01-15","offers":[{"@type":"Offer","price":79,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-06-11T09:00:00+02:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":119,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-09-16T00:00:00+02:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-11-11T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2027-01-15T17:31:00+01:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
-<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OfflineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"SymfonyLive Paris 2027","image":"https:\/\/symfony.com\/images\/conferences\/sflive.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"Conf\u00e9rence locale pour les d\u00e9veloppeurs Symfony et PHP, avec des conf\u00e9rences techniques, des retours d\u0027exp\u00e9rience et des \u00e9changes entre professionnels.","performer":[],"location":{"@type":"Place","name":"Espace 42","address":{"@type":"PostalAddress","streetAddress":"96 boulevard Bessi\u00e8res, 75017 Paris","addressLocality":"Paris","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.8970299,"longitude":2.3208895}},"url":"https:\/\/live.symfony.com\/2027-paris\/","startDate":"2027-03-25","endDate":"2027-03-26","offers":[{"@type":"Offer","price":349,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2026-03-27T16:00:00+01:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":399,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2026-10-01T00:00:00+02:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":499,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-01-21T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":549,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-02-18T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":599,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-03-25T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-03-26T18:31:00+01:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
+        <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OnlineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"Symfony January 2027","image":"https:\/\/symfony.com\/images\/conferences\/sfcon.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"A global virtual conference connecting developers worldwide to learn about the latest Symfony features, best practices, and modern PHP development.","performer":[{"@type":"Person","name":"Volker Dusch","url":"https:\/\/connect.symfony.com\/profile\/edorian","image":"https:\/\/connect.symfony.com\/profile\/edorian.picture"},{"@type":"Person","name":"Gracjan J\u00f3zefczyk","url":"https:\/\/connect.symfony.com\/profile\/gracjanjozefczyk","image":"https:\/\/connect.symfony.com\/profile\/gracjanjozefczyk.picture"},{"@type":"Person","name":"Gina Banyard","url":"https:\/\/connect.symfony.com\/profile\/girgias","image":"https:\/\/connect.symfony.com\/profile\/girgias.picture"},{"@type":"Person","name":"Mathias Arlaud","url":"https:\/\/connect.symfony.com\/profile\/mtarld","image":"https:\/\/connect.symfony.com\/profile\/mtarld.picture"},{"@type":"Person","name":"Rachelle Scheijen","url":"https:\/\/connect.symfony.com\/profile\/youconix","image":"https:\/\/connect.symfony.com\/profile\/youconix.picture"}],"location":{"@type":"VirtualLocation","url":"https:\/\/live.symfony.com\/2027-online-january\/"},"url":"https:\/\/live.symfony.com\/2027-online-january\/","startDate":"2027-01-14","endDate":"2027-01-15","offers":[{"@type":"Offer","price":79,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-06-11T09:00:00+02:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":119,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-09-16T00:00:00+02:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2026-11-11T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-online-january\/registration\/","validFrom":"2027-01-15T17:31:00+01:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OfflineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"SymfonyLive Paris 2027","image":"https:\/\/symfony.com\/images\/conferences\/sflive.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"Conf\u00e9rence locale pour les d\u00e9veloppeurs Symfony et PHP, avec des conf\u00e9rences techniques, des retours d\u0027exp\u00e9rience et des \u00e9changes entre professionnels.","performer":[],"location":{"@type":"Place","name":"Espace 42","address":{"@type":"PostalAddress","streetAddress":"96 boulevard Bessi\u00e8res, 75017 Paris","addressLocality":"Paris","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":48.8966415,"longitude":2.3183607}},"url":"https:\/\/live.symfony.com\/2027-paris\/","startDate":"2027-03-25","endDate":"2027-03-26","offers":[{"@type":"Offer","price":349,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2026-03-27T16:00:00+01:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":399,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2026-10-01T00:00:00+02:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":499,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-01-21T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":549,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-02-18T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":599,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-03-25T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-paris\/registration\/","validFrom":"2027-03-26T18:31:00+01:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OfflineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"SymfonyLive Germany 2027","image":"https:\/\/symfony.com\/images\/conferences\/sflive.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"A local conference for developers focused on real-world Symfony and PHP topics, with talks, community exchange, and technical insights.","performer":[],"location":{"@type":"Place","name":"Smartvillage Cologne","address":{"@type":"PostalAddress","streetAddress":"Schanzenstra\u00dfe 6-20\/ Kupferwerk 2.19, 51063 K\u00f6ln","addressLocality":"Cologne","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":50.969242,"longitude":7.016126}},"url":"https:\/\/live.symfony.com\/2027-germany\/","startDate":"2027-05-20","endDate":"2027-05-21","offers":[{"@type":"Offer","price":399,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2026-07-28T00:00:00+02:00","availability":"https:\/\/schema.org\/SoldOut"},{"@type":"Offer","price":499,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2026-12-03T00:00:00+01:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":549,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2027-04-01T00:00:00+02:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":599,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2027-04-29T00:00:00+02:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":649,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2027-05-20T00:00:00+02:00","availability":"https:\/\/schema.org\/InStock"},{"@type":"Offer","price":149,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-germany\/registration\/","validFrom":"2027-05-21T18:31:00+02:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
 <script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Event","eventAttendanceMode":"OfflineEventAttendanceMode","eventStatus":"https:\/\/schema.org\/EventScheduled","name":"SymfonyCon Rotterdam 2027","image":"https:\/\/symfony.com\/images\/conferences\/sfcon.png","organizer":{"@type":"Organization","name":"Symfony","url":"https:\/\/symfony.com","logo":{"@type":"ImageObject","url":"https:\/\/symfony.com\/images\/logos\/sf-positive.png"}},"description":"A global Symfony conference in English, bringing together developers from around the world to share knowledge, network, and explore the latest in web development.","performer":[],"location":{"@type":"Place","address":{"@type":"PostalAddress","streetAddress":"","addressLocality":"Rotterdam","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":null,"longitude":null}},"url":"https:\/\/live.symfony.com\/2027-rotterdam-con\/","startDate":"2027-12-02","endDate":"2027-12-03","offers":[{"@type":"Offer","price":459,"priceCurrency":"EUR","url":"https:\/\/live.symfony.com\/2027-rotterdam-con\/registration\/","validFrom":"2026-11-27T17:00:00+01:00","availability":"https:\/\/schema.org\/InStock"}]}</script>
 
@@ -1165,7 +1167,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             </div>
         </div>
     
-                                                            <div class="ui-highlight-item ui-highlight-hidden">
+                                                            <div class="ui-highlight-item ui-highlight-visible">
                 <div class="ui-highlight-symfony">
                     <a href="https://www.blackfire.io/profiler?utm_source=symfony&amp;utm_medium=ad_visual&amp;utm_campaign=profiler">
                         <img loading="lazy" src="/images/network/blackfire_04.webp" height="100" width="130" alt="Code consumes server resources. Blackfire tells you how" />
@@ -1175,23 +1177,23 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </p>
                 </div>
             </div>
-                                <div class="ui-highlight-item ui-highlight-visible">
+                                <div class="ui-highlight-item ui-highlight-hidden">
                 <div class="ui-highlight-symfony">
-                    <a href="https://certification.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=certification&amp;utm_content=examhome">
-                        <img loading="lazy" src="/images/network/sfcertif_01.webp" height="100" width="130" alt="Take the exam at home" />
+                    <a href="https://certification.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=certification&amp;utm_content=onlinesymfonycertification">
+                        <img loading="lazy" src="/images/network/sfcertif_01.webp" height="100" width="130" alt="Online Symfony certification, take it now!" />
                     </a>
                     <p class="ui-highlight-symfony-text">
-                        <a href="https://certification.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=certification&amp;utm_content=examhome">Take the exam at home</a>
+                        <a href="https://certification.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=certification&amp;utm_content=onlinesymfonycertification">Online Symfony certification, take it now!</a>
                     </p>
                 </div>
             </div>
                                 <div class="ui-highlight-item ui-highlight-hidden">
                 <div class="ui-highlight-symfony">
-                    <a href="https://insight.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=insight&amp;utm_content=quality">
-                        <img loading="lazy" src="/images/network/sfinsight_01.png" height="100" width="130" alt="Put the code quality back at the heart of your project" />
+                    <a href="https://insight.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=insight&amp;utm_content=lifejacket">
+                        <img loading="lazy" src="/images/network/sfinsight_02.png" height="100" width="130" alt="The life jacket for your team and your project" />
                     </a>
                     <p class="ui-highlight-symfony-text">
-                        <a href="https://insight.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=insight&amp;utm_content=quality">Put the code quality back at the heart of your project</a>
+                        <a href="https://insight.symfony.com/?utm_source=ad&amp;utm_medium=banner&amp;utm_campaign=insight&amp;utm_content=lifejacket">The life jacket for your team and your project</a>
                     </p>
                 </div>
             </div>
@@ -1215,8 +1217,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             
 <img loading="lazy"     width="48"
      height="48"
-     alt="Avatar of Karel, a Symfony contributor"
-     src="https://connect.symfony.com/api/images/48ecff4b-50e1-4c5c-a399-695b66e5e0e8.png?format=48x48"
+     alt="Avatar of Priyadi Iman Nurcahyo, a Symfony contributor"
+     src="https://connect.symfony.com/api/images/02fd910f-6600-4868-b647-e1e71349e199.png?format=48x48"
      onerror="this.onerror=null;
          this.src='data:image/svg+xml;utf8,\
          <svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'>\
@@ -1233,20 +1235,20 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                 <p class="mb-1">
                     Thanks
                     <strong>
-                                                    <a class="ui-link" href="https://connect.symfony.com/profile/xwb">Karel</a>
+                                                    <a class="ui-link" href="https://connect.symfony.com/profile/priyadi">Priyadi Iman Nurcahyo</a>
                                             </strong>
 
-                                            (<strong>@xwb</strong>)
+                                            (<strong>@priyadi</strong>)
                     
                     for being a Symfony contributor
                 </p>
 
                 <p class="mb-1">
-                    <span role="tooltip" aria-label="1 commit">
-                            <strong>1</strong> commit</span>
+                    <a class="ui-link" href="https://github.com/symfony/symfony/commits?author=priyadi"><span role="tooltip" aria-label="9 commits">
+                            <strong>9</strong> commits</span></a>
                     &bull;
 
-                    <span role="tooltip" aria-label="2 lines of code/doc changed"><strong>2</strong> lines changed</span>
+                    <span role="tooltip" aria-label="596 lines of code/doc changed"><strong>596</strong> lines changed</span>
                 </p>
             </div>
         </div>

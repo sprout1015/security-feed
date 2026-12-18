@@ -1,6 +1,6 @@
 [
 {
-"cve_id": null,
+"cve_id": "CVE-2026-154807",
 "cvss": {
 "score": null,
 "vector_string": null
@@ -14,7 +14,7 @@
 "published_at": "2026-12-15T21:24:17Z",
 "severity": "medium",
 "summary": "Turbopack font fetching trusts compromised certificate authorities",
-"updated_at": "2026-12-15T21:24:17Z",
+"updated_at": "2026-12-17T20:44:48Z",
 "vulnerabilities": [
 {
 "package": {
@@ -38,7 +38,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-154809",
 "cvss": {
 "score": null,
 "vector_string": null
@@ -52,7 +52,7 @@
 "published_at": "2026-12-15T21:24:15Z",
 "severity": "medium",
 "summary": "Authorization bypass in Next.js middleware (proxy) via duplicate query parameters",
-"updated_at": "2026-12-15T21:24:15Z",
+"updated_at": "2026-12-17T20:46:54Z",
 "vulnerabilities": [
 {
 "package": {
@@ -76,7 +76,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-154810",
 "cvss": {
 "score": null,
 "vector_string": null
@@ -90,7 +90,7 @@
 "published_at": "2026-12-15T21:24:14Z",
 "severity": "medium",
 "summary": "Cross-site scripting via cross-origin link prefetch in Next.js App Router",
-"updated_at": "2026-12-15T21:24:14Z",
+"updated_at": "2026-12-17T20:47:37Z",
 "vulnerabilities": [
 {
 "package": {
@@ -228,7 +228,7 @@
 "withdrawn_at": null
 },
 {
-"cve_id": null,
+"cve_id": "CVE-2026-154808",
 "cvss": {
 "score": null,
 "vector_string": null
@@ -242,7 +242,7 @@
 "published_at": "2026-12-15T21:24:08Z",
 "severity": "high",
 "summary": "Unsafe distDir exposes private build artifacts and Server Action encryption keys",
-"updated_at": "2026-12-15T21:24:08Z",
+"updated_at": "2026-12-17T20:46:09Z",
 "vulnerabilities": [
 {
 "package": {
