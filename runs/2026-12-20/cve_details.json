@@ -1,0 +1,57 @@
+{
+  "count": 4,
+  "cves": {
+    "CVE-2026-150035": {
+      "state": "PUBLISHED",
+      "title": "cluster-api-provider-azure: AzureClusterIdentity allowedNamespaces not enforced outside AzureCluster and AzureManagedControlPlane controllers",
+      "cvss": {
+        "score": 9.9,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "Kubernetes/cluster-api-provider-azure: <1.26.3, 1.27.0 ~ <1.27.2, 1.28.0 ~ <1.28.2"
+      ],
+      "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) where AzureClusterIdentity.spec.allowedNamespaces was enforced only in the AzureCluster and AzureManagedControlPlane controllers. Other controllers that convert an AzureClusterIdentity into credentials did not check allowedNamespac"
+    },
+    "CVE-2026-153059": {
+      "state": "PUBLISHED",
+      "title": "cluster-api-provider-azure: AzureClusterIdentity spec.certPath allows reading arbitrary files from the CAPZ controller pod",
+      "cvss": {
+        "score": 9.6,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "Kubernetes/cluster-api-provider-azure: 1.18.0 ~ <1.26.3, 1.27.0 ~ <1.27.2, 1.28.0 ~ <1.28.2"
+      ],
+      "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) versions 1.18.0 and later where setting AzureClusterIdentity.spec.certPath causes the CAPZ controller manager to read an arbitrary file from its own pod filesystem, and the ASO credential controller copies the file contents into th"
+    },
+    "CVE-2026-153060": {
+      "state": "PUBLISHED",
+      "title": "cluster-api-provider-azure: AzureClusterIdentity spec.clientSecret allows reading and using Azure credentials from another namespace",
+      "cvss": {
+        "score": 9.9,
+        "version": "cvssV3_1",
+        "severity": "CRITICAL"
+      },
+      "affected_versions": [
+        "Kubernetes/cluster-api-provider-azure: <1.26.3, 1.27.0 ~ <1.27.2, 1.28.0 ~ <1.28.2"
+      ],
+      "description": "A security issue was discovered in Cluster API Provider Azure (CAPZ) where the namespace field of AzureClusterIdentity.spec.clientSecret was not validated against the identity's own namespace. On management clusters where non-cluster-admin users can create or update AzureClusterIdentity objects, a t"
+    },
+    "CVE-2026-153061": {
+      "state": "PUBLISHED",
+      "title": "cluster-api-provider-azure: AzureClusterIdentity userAssignedIdentityCredentialsPath allows authenticating as another managed identity",
+      "cvss": {
+        "score": 8.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Kubernetes/cluster-api-provider-azure: 1.19.0 ~ <1.26.3, 1.27.0 ~ <1.27.2, 1.28.0 ~ <1.28.2"
+      ],
+      "description": "Two flaws were discovered in Cluster API Provider Azure (CAPZ) versions 1.19.0 and later affecting AzureClusterIdentity objects of type UserAssignedIdentityCredential: (1) spec.userAssignedIdentityCredentialsPath was not restricted to operator-allowed directories, allowing a tenant to point at anoth"
+    }
+  }
+}

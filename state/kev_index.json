@@ -1,8 +1,78 @@
 {
-  "catalogVersion": "2026.12.17",
-  "dateReleased": "2026-12-17T20:04:47.4534Z",
-  "count": 1853,
+  "catalogVersion": "2026.12.18",
+  "dateReleased": "2026-12-18T19:46:51.5617Z",
+  "count": 1861,
   "cves": {
+    "CVE-2026-152070": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2027-01-01",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-152079": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2027-01-01",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-146888": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-146879": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-146868": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-146859": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-146857": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-155117": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-155111": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-155112": {
+      "dateAdded": "2026-12-18",
+      "dueDate": "2026-12-21",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-151754": {
       "dateAdded": "2026-12-17",
       "dueDate": "2026-12-20",
@@ -281,20 +351,6 @@
       "dueDate": "2026-12-07",
       "vendor": "Microsoft",
       "product": "Azure API Management (APIM)",
-      "ransomware": "Unknown"
-    },
-    "CVE-2026-80325": {
-      "dateAdded": "2026-12-04",
-      "dueDate": "2026-12-07",
-      "vendor": "Ping Identity",
-      "product": "PingIDM",
-      "ransomware": "Unknown"
-    },
-    "CVE-2026-80326": {
-      "dateAdded": "2026-12-04",
-      "dueDate": "2026-12-07",
-      "vendor": "Ping Identity",
-      "product": "PingIDM",
       "ransomware": "Unknown"
     },
     "CVE-2026-87887": {

@@ -1,0 +1,42 @@
+{
+  "status": "ok",
+  "scanned_lockfiles": 4,
+  "total_findings": 0,
+  "services": [
+    {
+      "service": "alpha-match",
+      "lockfiles": [
+        "alpha-match/Backend/Api-Server/gradle.lockfile",
+        "alpha-match/Backend/Batch-Server/gradle.lockfile",
+        "alpha-match/Demo-Python/requirements.txt",
+        "alpha-match/Frontend/Front-Server/package-lock.json"
+      ],
+      "packages": 1025,
+      "findings": [],
+      "count": 0,
+      "by_package": [],
+      "high_or_above_packages": 0,
+      "delta": {
+        "since": "2026-12-19",
+        "first_seen": false,
+        "new": [],
+        "new_advisories": {},
+        "resolved": [
+          {
+            "package": "semver",
+            "installed": "6.3.1"
+          },
+          {
+            "package": "semver",
+            "installed": "7.7.3"
+          },
+          {
+            "package": "minimatch",
+            "installed": "11.0.9"
+          }
+        ],
+        "unchanged": 0
+      }
+    }
+  ]
+}

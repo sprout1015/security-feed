@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-20
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-18T12:00:00+00:00</updated>
++<updated>2026-12-19T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,127 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0694: Vulnerability in ws_stream_tungstenite</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0694.html</id>
++<updated>2026-12-19T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0694.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0694: Vulnerability in ws_stream_tungstenite"/>
++<published>2026-12-19T12:00:00+00:00</published>
++<summary xml:lang="en">Stack overflow when the remote sends many messages without data</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ws_stream_tungstenite/RUSTSEC-2026-0694.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ws_stream_tungstenite/RUSTSEC-2026-0694.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0694">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0694
++</h1>
++<span class="subtitle">
++<p>Stack overflow when the remote sends many messages without data</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-18">
++December 18, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-19">
++December 19, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/ws_stream_tungstenite.html">ws_stream_tungstenite</a>
++(<a href="https://crates.io/crates/ws_stream_tungstenite">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/stack-overflow.html">#stack-overflow</a>
++<a href="/keywords/websocket.html">#websocket</a>
++<a href="/keywords/recursion.html">#recursion</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/najamelan/ws_stream_tungstenite/commit/d23e5de30ee50fe9aecf443e1d458a64174d123e">
++https://github.com/najamelan/ws_stream_tungstenite/commit/d23e5de30ee50fe9aecf443e1d458a64174d123e
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.15.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>When reading from a <code>WsStream</code>, every incoming message that carries no data (ping, pong, close frame,
++protocol error) was handled by a recursive call. A remote peer that sends many such messages at once
++makes the stack overflow, which aborts the whole process. On a 2 MiB stack, about 1000 empty pings
++(6 KB) were enough in a debug build, and about 100 000 (600 KB) in a release build. Any peer can trigger
++it, so a server accepting connections from untrusted clients can be crashed remotely, as can a client
++connecting to a malicious server. All versions before 0.15.1 are affected.</p>
++<p>The flaw was corrected in 0.15.1 and 0.16.0 (yanked, re-released as 0.16.1) by handling these messages in a
++loop, which also yields to other tasks after 128 of them.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0693: Vulnerability in wasmtime</title>
+@@ -95,4 +218,136 @@
+ located at
+ https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25
++For more information see the GitHub-hosted security advisory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0692: Vulnerability in wasmtime</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0692.html</id>
++<updated>2026-12-18T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0692.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0692: Vulnerability in wasmtime"/>
++<published>2026-12-18T12:00:00+00:00</published>
++<summary xml:lang="en">Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0692.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0692.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0692">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0692
++</h1>
++<span class="subtitle">
++<p>Winch: <code>table.copy</code>, <code>table.fill</code> and <code>table.init</code> desynchronise the native stack pointer, which can let a guest corrupt host memory</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-18">
++December 18, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/wasmtime.html">wasmtime</a>
++(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-pjcp-54pf-p75p">GHSA-pjcp-54pf-p75p</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/bytecodealliance/wasmtime/pull/15730">
++https://github.com/bytecodealliance/wasmtime/pull/15730
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.7 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>Present</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>High</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>High</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=48.0.12, &#60;49.0.0</code>
++</li>
++<li>
++<code>&#62;=50.0.5, &#60;51.0.0</code>
++</li>
++<li>
++<code>&#62;=51.0.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;46.0.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>This is an entry in the RustSec database for the Wasmtime security advisory
++located at
++https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p
+ For more information see the GitHub-hosted security advisory.</p>
+ <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+@@ -230,23 +485,25 @@
+ </entry>
+ <entry>
+-<title>RUSTSEC-2026-0692: Vulnerability in wasmtime</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0692.html</id>
+-<updated>2026-12-18T12:00:00+00:00</updated>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0692.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0692: Vulnerability in wasmtime"/>
+-<published>2026-12-18T12:00:00+00:00</published>
+-<summary xml:lang="en">Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory</summary>
++<title>RUSTSEC-2026-0686: numkeys-client contained malicious code</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0686.html</id>
++<updated>2026-12-17T12:00:00+00:00</updated>
++<category term="malicious"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0686.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0686: numkeys-client contained malicious code"/>
++<published>2026-12-17T12:00:00+00:00</published>
++<summary xml:lang="en">`numkeys-client` was removed from crates.io for malicious code</summary>
+ <content xml:lang="en" type="html">
+ <article>
+ <span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0692.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0692.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0692">JSON (OSV)</a>
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-client/RUSTSEC-2026-0686.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-client/RUSTSEC-2026-0686.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0686">JSON (OSV)</a>
+ </span>
+ <header>
+ <h1>
+-RUSTSEC-2026-0692
++RUSTSEC-2026-0686
+ </h1>
+ <span class="subtitle">
+-<p>Winch: <code>table.copy</code>, <code>table.fill</code> and <code>table.init</code> desynchronise the native stack pointer, which can let a guest corrupt host memory</p>
++<p>
++<code>numkeys-client</code> was removed from crates.io for malicious code</p>
+ </span>
+ </header>
+@@ -260,12 +517,11 @@
+ <dt id="issued">Issued</dt>
+ <dd>
+-<time datetime="2026-12-18">
+-December 18, 2026
++<time datetime="2026-12-17">
++December 17, 2026
+ </time>
+ </dd>
+ <dt id="package">Package</dt>
+ <dd>
+-<a href="/packages/wasmtime.html">wasmtime</a>
+-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
++<a href="/packages/numkeys-client.html">numkeys-client</a>
+ </dd>
+ <dt id="type">Type</dt>
+@@ -273,86 +529,95 @@
+ Vulnerability
+ </dd>
+-<dt id="aliases">Aliases</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/advisories/GHSA-pjcp-54pf-p75p">GHSA-pjcp-54pf-p75p</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="details">References</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="https://github.com/bytecodealliance/wasmtime/pull/15730">
+-https://github.com/bytecodealliance/wasmtime/pull/15730
+-</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="cvss_score">CVSS Score</dt>
+-<dd>7.7 <span class="tag high">
+-HIGH
+-</span>
+-</dd>
+-<dt id="cvss_details">CVSS Details</dt>
+-<dd>
+-<dl>
+-<dt>Attack Complexity</dt>
+-<dd>Low</dd>
+-<dt>Attack Requirements</dt>
+-<dd>Present</dd>
+-<dt>Attack Vector</dt>
+-<dd>Network</dd>
+-<dt>Privileges Required</dt>
+-<dd>Low</dd>
+-<dt>Availability Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>Confidentiality Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>Integrity Impact to the Subsequent System</dt>
+-<dd>None</dd>
+-<dt>User Interaction</dt>
+-<dd>None</dd>
+-<dt>Availability Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-<dt>Confidentiality Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-<dt>Integrity Impact to the Vulnerable System</dt>
+-<dd>High</dd>
+-</dl>
+-</dd>
+-<dt id="cvss">CVSS Vector</dt>
+-<dd>
+-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/malicious.html">malicious</a>
++</li>
++</ul>
+ </dd>
+ <dt id="patched">Patched</dt>
+ <dd>
+-<ul>
+-<li>
+-<code>&#62;=48.0.12, &#60;49.0.0</code>
+-</li>
+-<li>
+-<code>&#62;=50.0.5, &#60;51.0.0</code>
+-</li>
+... (1566줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

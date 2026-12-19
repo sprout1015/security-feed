@@ -1,0 +1,171 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-18T20:22:41.903Z",
+  "until_utc": "2026-12-19T18:35:58.752Z",
+  "new_cves": 432,
+  "fetch_errors": 0,
+  "watch_matched": 19,
+  "below_threshold": 19,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-111480",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "pause UAF from within callback"
+    },
+    {
+      "cve": "CVE-2026-111481",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "server-set cookie still aborts cookie jar load"
+    },
+    {
+      "cve": "CVE-2026-111482",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "libssh2 known hosts prefix match"
+    },
+    {
+      "cve": "CVE-2026-111483",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "GnuTLS accepts non-successful OCSP staples"
+    },
+    {
+      "cve": "CVE-2026-111484",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "OpenSSL with SecTrust accepts bad OCSP staples"
+    },
+    {
+      "cve": "CVE-2026-111878",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "OpenSSL provider UAF on TLS shutdown"
+    },
+    {
+      "cve": "CVE-2026-111950",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "TLS session cache diff scheme reuse"
+    },
+    {
+      "cve": "CVE-2026-111951",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "curl -OJ truncate without filename"
+    },
+    {
+      "cve": "CVE-2026-111952",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "OpenSSL provider use-after-free again"
+    },
+    {
+      "cve": "CVE-2026-111953",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "GnuTLS SecTrust OCSP staple bypass"
+    },
+    {
+      "cve": "CVE-2026-111954",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "upload reader failed redirect UAF"
+    },
+    {
+      "cve": "CVE-2026-115528",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "wolfSSL TLS connect without cert"
+    },
+    {
+      "cve": "CVE-2026-115529",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "Schannel TLS auto client session resumption"
+    },
+    {
+      "cve": "CVE-2026-124332",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "Schannel user-specified TLS 1.3 is ignored in old Windows"
+    },
+    {
+      "cve": "CVE-2026-124334",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "SCP upload failure ignored"
+    },
+    {
+      "cve": "CVE-2026-124335",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "schannel refcount UAF"
+    },
+    {
+      "cve": "CVE-2026-125700",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "borrowed header list duphandle UAF"
+    },
+    {
+      "cve": "CVE-2026-125701",
+      "watch": [
+        "curl"
+      ],
+      "cvss": null,
+      "title": "HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin"
+    },
+    {
+      "cve": "CVE-2026-155918",
+      "watch": [
+        "sudo"
+      ],
+      "cvss": 7.3,
+      "title": "Sudo 1.8.6 through 1.9.17p2 Privilege Escalation via SSSD Defaults Query Failure"
+    }
+  ]
+}
