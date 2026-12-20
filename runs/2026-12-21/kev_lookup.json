@@ -1,0 +1,20 @@
+{
+  "count": 14,
+  "kev_listed": 0,
+  "cves": {
+    "CVE-2026-115560": null,
+    "CVE-2026-123897": null,
+    "CVE-2026-123901": null,
+    "CVE-2026-59402": null,
+    "CVE-2026-59420": null,
+    "CVE-2026-59421": null,
+    "CVE-2026-59422": null,
+    "CVE-2026-59455": null,
+    "CVE-2026-59456": null,
+    "CVE-2026-59458": null,
+    "CVE-2026-59459": null,
+    "CVE-2026-59460": null,
+    "CVE-2026-59461": null,
+    "CVE-2026-59462": null
+  }
+}

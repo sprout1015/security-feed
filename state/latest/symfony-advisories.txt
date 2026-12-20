@@ -76,8 +76,8 @@ SensioLabs Blog
 Archives
 Blog Posts RSS
 Symfony Code Performance Profiling
-Online exam, become Symfony certified today
-Be trained by SensioLabs experts (2 to 6 day sessions -- French or English).
+Get your Symfony expertise recognized
+Be safe against critical risks to your projects and businesses
 CLOSE
 Search Symfony Docs
 Search

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-21",
+  "finished_at": "2026-12-21T04:59:05+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 32,
+    "changed": 4,
+    "noise": 2,
+    "error": 0
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 37
+  },
+  "cve": {
+    "status": "ok",
+    "new": 245,
+    "hits": 0
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 0
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 4,
+    "new_kev": [],
+    "cve_hits": 0,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": true,
+    "model": "opus",
+    "escalate_reasons": [
+      "nodejs-vuln-rss: 식별자 없는 새 줄 118개(새 공지인지 판단 필요)"
+    ],
+    "not_escalated": [
+      "spring-security: CVE-2026-59461 (Spring Cloud Gateway) — 의존성 목록에 없음",
+      "spring-security: CVE-2026-59462 (Spring AI) — 의존성 목록에 없음"
+    ]
+  }
+}

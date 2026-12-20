@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-21
+@@ -6,9 +6,9 @@
+ <description>
+ </description>
+-<lastBuildDate>Sat, 19 Dec 2026 19:46:57 GMT</lastBuildDate>
++<lastBuildDate>Sun, 20 Dec 2026 19:54:20 GMT</lastBuildDate>
+ <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+ <generator>https://github.com/jpmonette/feed</generator>
+ <language>en</language>
+-<item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Node.js 26.15.1 fixes a critical vulnerability in JSON.parse]]>
+@@ -17,6 +17,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/december-2026-json-parse-vulnerability?1797465600000</guid>
+ <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, December 9, 2026 Security Releases]]>
+@@ -25,6 +26,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/december-2026-security-releases?1796774400000</guid>
+ <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, November 11, 2026 Security Releases]]>
+@@ -33,6 +35,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/november-2026-security-releases?1794355200000</guid>
+ <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, October 21, 2026 Security Releases]]>
+@@ -41,6 +44,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/october-2026-security-releases?1792620000000</guid>
+ <pubDate>Wed, 21 Oct 2026 22:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, July 29, 2026 Security Releases]]>
+@@ -49,6 +53,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/july-2026-security-releases?1785283200000</guid>
+ <pubDate>Wed, 29 Jul 2026 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Thursday, June 18, 2026 Security Releases]]>
+@@ -57,6 +62,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/june-2026-security-releases?1781755200000</guid>
+ <pubDate>Thu, 18 Jun 2026 04:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Developing a minimally HashDoS resistant, yet quickly reversible integer hash for V8]]>
+@@ -65,6 +71,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/march-2026-hashdos?1774385400000</guid>
+ <pubDate>Tue, 24 Mar 2026 20:50:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Joyee Cheung</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Tuesday, March 24, 2026 Security Releases]]>
+@@ -73,6 +80,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/march-2026-security-releases?1774321200000</guid>
+ <pubDate>Tue, 24 Mar 2026 03:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL Security Advisory Assessment, January 2026]]>
+@@ -81,6 +89,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-fixes-in-regular-releases-jan2026?1769619600000</guid>
+ <pubDate>Wed, 28 Jan 2026 17:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Mitigating Denial-of-Service Vulnerability from Unrecoverable Stack Space Exhaustion for React, Next.js, and APM Users]]>
+@@ -89,6 +98,8 @@
+ <guid isPermaLink="false">/blog/vulnerability/january-2026-dos-mitigation-async-hooks?1768323600000</guid>
+ <pubDate>Tue, 13 Jan 2026 17:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Matteo Collina</dc:creator>
++<dc:creator>Joyee Cheung</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Tuesday, January 13, 2026 Security Releases]]>
+@@ -97,6 +108,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/december-2025-security-releases?1768262400000</guid>
+ <pubDate>Tue, 13 Jan 2026 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Tuesday, July 15, 2025 Security Releases]]>
+@@ -105,6 +117,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/july-2025-security-releases?1752537600000</guid>
+ <pubDate>Tue, 15 Jul 2025 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, May 14, 2025 Security Releases]]>
+@@ -113,6 +126,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/may-2025-security-releases?1747191600000</guid>
+ <pubDate>Wed, 14 May 2025 03:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Node.js Test CI Security Incident]]>
+@@ -121,6 +135,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/march-2025-ci-incident?1745425800617</guid>
+ <pubDate>Wed, 23 Apr 2025 16:30:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Node.js Technical Steering Committee</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Updates on CVE for End-of-Life Versions]]>
+@@ -129,6 +144,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/updates-cve-for-end-of-life</guid>
+ <pubDate>Fri, 07 Mar 2025 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Tuesday, January 21, 2025 Security Releases]]>
+@@ -137,6 +153,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/january-2025-security-releases</guid>
+ <pubDate>Tue, 21 Jan 2025 03:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Upcoming CVE for End-of-Life Node.js Versions]]>
+@@ -145,6 +162,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/upcoming-cve-for-eol-versions</guid>
+ <pubDate>Mon, 06 Jan 2025 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Monday, July 8, 2024 Security Releases]]>
+@@ -153,6 +171,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/july-2024-security-releases</guid>
+ <pubDate>Mon, 08 Jul 2024 03:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, April 10, 2024 Security Releases]]>
+@@ -161,6 +180,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/april-2024-security-releases-2</guid>
+ <pubDate>Wed, 10 Apr 2024 00:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday, April 3, 2024 Security Releases]]>
+@@ -169,6 +189,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/april-2024-security-releases</guid>
+ <pubDate>Wed, 03 Apr 2024 03:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>The Node.js Project</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday February 14 2024 Security Releases]]>
+@@ -177,6 +198,8 @@
+ <guid isPermaLink="false">/blog/vulnerability/february-2024-security-releases</guid>
+ <pubDate>Wed, 14 Feb 2024 15:30:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++<dc:creator>Marco Ippolito</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL Recent Security Patches]]>
+@@ -185,6 +208,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-fixes-in-regular-releases-oct2023</guid>
+ <pubDate>Thu, 26 Oct 2023 17:00:15 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Friday October 13 2023 Security Releases]]>
+@@ -193,6 +217,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/october-2023-security-releases</guid>
+ <pubDate>Fri, 13 Oct 2023 13:30:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Wednesday August 9th 2023 Security Releases]]>
+@@ -201,6 +226,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/august-2023-security-releases</guid>
+ <pubDate>Wed, 09 Aug 2023 14:30:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Tuesday June 20 2023 Security Releases]]>
+@@ -209,6 +235,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/june-2023-security-releases</guid>
+ <pubDate>Tue, 20 Jun 2023 14:30:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Thursday February 16 2023 Security Releases]]>
+@@ -217,6 +244,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/february-2023-security-releases</guid>
+ <pubDate>Thu, 16 Feb 2023 21:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Michael Dawson</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL 3.0.7 update assessment]]>
+@@ -225,6 +253,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-fixes-in-regular-releases-dec2022</guid>
+ <pubDate>Fri, 16 Dec 2022 17:00:15 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[Nov 3 2022 Security Releases]]>
+@@ -233,6 +262,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/november-2022-security-releases</guid>
+ <pubDate>Tue, 01 Nov 2022 21:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Juan José Arboleda</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL November Security Release]]>
+@@ -241,6 +271,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-november-2022</guid>
+ <pubDate>Fri, 28 Oct 2022 19:00:01 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL and zlib update assessment, and Node.js Assessment workflow]]>
+@@ -249,6 +280,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-and-zlib-vulnerability-assessment</guid>
+ <pubDate>Mon, 24 Oct 2022 20:00:15 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[September 23rd 2022 Security Releases]]>
+@@ -257,6 +289,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/september-2022-security-releases</guid>
+ <pubDate>Thu, 15 Sep 2022 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Vladimir de Turckheim</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[July 7th 2022 Security Releases]]>
+@@ -265,6 +298,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/july-2022-security-releases</guid>
+ <pubDate>Thu, 07 Jul 2022 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL update assessment, and Node.js project plans]]>
+@@ -273,6 +307,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-fixes-in-regular-releases-jun2022</guid>
+ <pubDate>Tue, 21 Jun 2022 17:00:15 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL update assessment, and Node.js project plans]]>
+@@ -281,6 +316,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/openssl-fixes-in-regular-releases-may2022</guid>
+ <pubDate>Thu, 05 May 2022 17:00:15 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Rafael Gonzaga</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[OpenSSL security releases require Node.js security releases]]>
+@@ -289,6 +325,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/mar-2022-security-releases</guid>
+ <pubDate>Fri, 18 Mar 2022 01:52:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Joe Sepi</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[January 10th 2022 Security Releases]]>
+@@ -297,6 +334,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/jan-2022-security-releases</guid>
+ <pubDate>Tue, 11 Jan 2022 00:50:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Bryan English</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[October 12th 2021 Security Releases]]>
+@@ -305,6 +343,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/oct-2021-security-releases</guid>
+ <pubDate>Tue, 12 Oct 2021 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Matteo Collina</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[August 31 2021 Security Releases]]>
+@@ -313,6 +352,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/aug-2021-security-releases2</guid>
+ <pubDate>Tue, 31 Aug 2021 16:00:00 GMT</pubDate>
+-</item>
+-<item>
++<dc:creator>Daniel Bevenius</dc:creator>
++</item>
++<item xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <title>
+ <![CDATA[August 2021 Security Releases]]>
+@@ -321,6 +361,7 @@
+ <guid isPermaLink="false">/blog/vulnerability/aug-2021-security-releases</guid>
+ <pubDate>Wed, 11 Aug 2021 16:00:00 GMT</pubDate>
+-</item>
+... (413줄 생략. 전체 텍스트: state/latest/nodejs-vuln-rss.txt)
