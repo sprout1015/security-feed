@@ -1,0 +1,57 @@
+{
+  "count": 4,
+  "cves": {
+    "CVE-2026-156285": {
+      "state": "PUBLISHED",
+      "title": "Blocks of embed tags ignore the strategy of an enclosing autoescape tag",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Twig/twig/twig: <3.32.1"
+      ],
+      "description": "The blocks of an embed tag were escaped with the default strategy of the template, and ignored an enclosing autoescape tag:\n\n{% autoescape 'js' %}\n    {% embed 'layout.twig' %}\n        {% block content %}const name = {{ name }};{% endblock %}\n    {% endembed %}\n{% endautoescape %}\n\nHere, name is esc"
+    },
+    "CVE-2026-156286": {
+      "state": "PUBLISHED",
+      "title": "Macros, and blocks defined in macros, ignore the strategy of an enclosing autoescape tag",
+      "cvss": {
+        "score": 2.3,
+        "version": "cvssV4_0",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "Twig/twig/twig: <3.32.1"
+      ],
+      "description": "A macro defined inside an autoescape tag was escaped with the default strategy of the template, and ignored that tag:\n\n{% autoescape 'js' %}\n    {% macro greet(name) %}const name = {{ name }};{% endmacro %}\n{% endautoescape %}\n\nHere, name is escaped for HTML instead of JavaScript when the macro is c"
+    },
+    "CVE-2026-156287": {
+      "state": "PUBLISHED",
+      "title": "Sandbox bypass when renders that use the `sandbox` tag or a sandboxed `include()` run interleaved",
+      "cvss": {
+        "score": 7.7,
+        "version": "cvssV4_0",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "Twig/twig/twig: <3.32.1"
+      ],
+      "description": "The deprecated sandbox tag and the deprecated sandboxed argument of the include() function enabled the sandbox with a single flag. Every render of the environment shared that flag, and leaving the tag or the function cleared it.\n\nTwo renders of the same environment can run interleaved in one process"
+    },
+    "CVE-2026-156288": {
+      "state": "PUBLISHED",
+      "title": "Sandbox `__toString()` policy bypass via the array union and arithmetic operators",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV4_0",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "Twig/twig/twig: <3.32.1"
+      ],
+      "description": "When the sandbox is enabled, Twig checks that the security policy allows the __toString() method of an object before converting the object to a string. This check applies to the values passed to filters, functions, tests and assignments, but not to the result of operators.\n\nAn untrusted template cou"
+    }
+  }
+}

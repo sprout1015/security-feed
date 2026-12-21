@@ -1,0 +1,63 @@
+--- yesterday
++++ 2026-12-22
+@@ -10,4 +10,24 @@
+ for the projects hosted in the symfony, symfony-cli, symfony-tools, twigphp and symfonycorp
+ GitHub organizations.
++CVE-2026-156288 Sandbox `__toString()` policy bypass via the array union and arithmetic operators
++Sandbox `__toString()` policy bypass via the array union and arithmetic operators
++December 21, 2026
++</blog/category/security-advisories> #Security Advisories
++#Twig
++CVE-2026-156287 Sandbox bypass when renders that use the `sandbox` tag or a sandboxed `include()` run interleaved
++Sandbox bypass when renders that use the `sandbox` tag or a sandboxed `include()` run interleaved
++December 21, 2026
++</blog/category/security-advisories> #Security Advisories
++#Twig
++CVE-2026-156286 Macros, and blocks defined in macros, ignore the strategy of an enclosing autoescape tag
++Macros, and blocks defined in macros, ignore the strategy of an enclosing autoescape tag
++December 21, 2026
++</blog/category/security-advisories> #Security Advisories
++#Twig
++CVE-2026-156285 Blocks of embed tags ignore the strategy of an enclosing autoescape tag
++Blocks of embed tags ignore the strategy of an enclosing autoescape tag
++December 21, 2026
++</blog/category/security-advisories> #Security Advisories
++#Twig
+ CVE-2026-153407 Information Disclosure in symfony/ux-live-component via the Fingerprint of Child Components
+ Information Disclosure in symfony/ux-live-component via the Fingerprint of Child Components
+@@ -40,24 +60,4 @@
+ </blog/category/security-advisories> #Security Advisories
+ #Symfony UX
+-CVE-2026-152723 Signature Bypass in symfony/ux-upload via a NUL Byte in Upload Tokens
+-Signature Bypass in symfony/ux-upload via a NUL Byte in Upload Tokens
+-December 16, 2026
+-</blog/category/security-advisories> #Security Advisories
+-#Symfony UX
+-CVE-2026-152710 Bypass of Field Size and Type Limits in symfony/ux-upload via Live Upload Targets
+-Bypass of Field Size and Type Limits in symfony/ux-upload via Live Upload Targets
+-December 16, 2026
+-</blog/category/security-advisories> #Security Advisories
+-#Symfony UX
+-CVE-2026-152724 Storage Exhaustion in symfony/ux-upload via Failed Completions That Keep the Assembled File
+-Storage Exhaustion in symfony/ux-upload via Failed Completions That Keep the Assembled File
+-December 16, 2026
+-</blog/category/security-advisories> #Security Advisories
+-#Symfony UX
+-CVE-2026-152725 Temporary Directory Exhaustion in symfony/ux-upload via the Same Upload Submitted Many Times in One Form
+-Temporary Directory Exhaustion in symfony/ux-upload via the Same Upload Submitted Many Times in One Form
+-December 16, 2026
+-</blog/category/security-advisories> #Security Advisories
+-#Symfony UX
+ All Blog Posts
+ A Week of Symfony
+@@ -76,7 +76,7 @@
+ Archives
+ Blog Posts RSS
+-Symfony Code Performance Profiling
+-Get your Symfony expertise recognized
+-Be safe against critical risks to your projects and businesses
++Take the exam at home
++Peruse our complete Symfony & PHP solutions catalog for your web development needs.
++Put the code quality back at the heart of your project
+ CLOSE
+ Search Symfony Docs

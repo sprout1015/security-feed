@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-22
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-19T12:00:00+00:00</updated>
++<updated>2026-12-21T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,942 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0699: Vulnerability in matrix-sdk-crypto</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0699.html</id>
++<updated>2026-12-21T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0699.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0699: Vulnerability in matrix-sdk-crypto"/>
++<published>2026-12-21T12:00:00+00:00</published>
++<summary xml:lang="en">Additional unverified keys are allowed in a user identity to act as a master-signing key</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0699.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0699.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0699">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0699
++</h1>
++<span class="subtitle">
++<p>Additional unverified keys are allowed in a user identity to act as a master-signing key</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-21">
++December 21, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/matrix-sdk-crypto.html">matrix-sdk-crypto</a>
++(<a href="https://crates.io/crates/matrix-sdk-crypto">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/matrix.html">#matrix</a>
++<a href="/keywords/e2ee.html">#e2ee</a>
++<a href="/keywords/verification.html">#verification</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-88h7-52fr-r3r8">GHSA-88h7-52fr-r3r8</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420">
++https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.20.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys
++during emoji verification, allowing a malicious homeserver to inject an
++additional master signing key (MSK) into the user's identity, confusing the
++crate into trusting the injected MSK. This can be exploited by the homeserver
++to steal E2EE secrets and access message history in encrypted rooms.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0700: Vulnerability in matrix-sdk-crypto</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0700.html</id>
++<updated>2026-12-21T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0700.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0700: Vulnerability in matrix-sdk-crypto"/>
++<published>2026-12-21T12:00:00+00:00</published>
++<summary xml:lang="en">An in-progress emoji (SAS) verification can be replaced with a different one</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0700.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0700.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0700">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0700
++</h1>
++<span class="subtitle">
++<p>An in-progress emoji (SAS) verification can be replaced with a different one</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-21">
++December 21, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/matrix-sdk-crypto.html">matrix-sdk-crypto</a>
++(<a href="https://crates.io/crates/matrix-sdk-crypto">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/matrix.html">#matrix</a>
++<a href="/keywords/e2ee.html">#e2ee</a>
++<a href="/keywords/verification.html">#verification</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-45gv-27rj-p9hg">GHSA-45gv-27rj-p9hg</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86">
++https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.20.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted
++messages to confuse the crate into replacing an already started emoji (SAS)
++verification with a different one. This can in certain circumstances be
++exploited by the homeserver to steal E2EE secrets and access message history
++in encrypted rooms.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0702: Vulnerability in matrix-sdk-crypto</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0702.html</id>
++<updated>2026-12-21T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0702.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0702: Vulnerability in matrix-sdk-crypto"/>
++<published>2026-12-21T12:00:00+00:00</published>
++<summary xml:lang="en">Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0702.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0702.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0702">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0702
++</h1>
++<span class="subtitle">
++<p>Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-21">
++December 21, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/matrix-sdk-crypto.html">matrix-sdk-crypto</a>
++(<a href="https://crates.io/crates/matrix-sdk-crypto">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/matrix.html">#matrix</a>
++<a href="/keywords/e2ee.html">#e2ee</a>
++<a href="/keywords/cross-signing.html">#cross-signing</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-f7mj-mq4w-h54w">GHSA-f7mj-mq4w-h54w</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9">
++https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.20.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>matrix_sdk_crypto::OlmMachine::import_cross_signing_keys</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.20.1</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>matrix_sdk_crypto::store::Store::import_cross_signing_keys</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.20.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In matrix-sdk-crypto before 0.20.1, when a user enters their recovery key, the
++server-supplied cryptographic user identity for that user is marked as
++verified, even if no private cross-signing keys were successfully imported from
++secret storage.</p>
++<p>A malicious homeserver can convince the crate to import a server-controlled
++cryptographic user identity as its own when recovering using a recovery key.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0701: Vulnerability in matrix-sdk-crypto</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0701.html</id>
++<updated>2026-12-21T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0701.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0701: Vulnerability in matrix-sdk-crypto"/>
++<published>2026-12-21T12:00:00+00:00</published>
++<summary xml:lang="en">A malicious homeserver can inject its own master signing key during QR verification of own devices</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0701.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0701.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0701">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0701
++</h1>
++<span class="subtitle">
++<p>A malicious homeserver can inject its own master signing key during QR verification of own devices</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-17">
++December 17, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-21">
++December 21, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/matrix-sdk-crypto.html">matrix-sdk-crypto</a>
++(<a href="https://crates.io/crates/matrix-sdk-crypto">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/matrix.html">#matrix</a>
++<a href="/keywords/e2ee.html">#e2ee</a>
++<a href="/keywords/verification.html">#verification</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-847h-2gmw-xp5h">GHSA-847h-2gmw-xp5h</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
+... (552줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
