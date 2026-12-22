@@ -1,0 +1,44 @@
+{
+  "count": 3,
+  "cves": {
+    "CVE-2026-120664": {
+      "state": "PUBLISHED",
+      "title": "Quadratic RFC 3779 Path Validation Cost on Non-Canonical IPAddrBlocks Extensions",
+      "cvss": {
+        "score": 7.5,
+        "version": "cvssV3_1",
+        "severity": "HIGH"
+      },
+      "affected_versions": [
+        "OpenSSL Projects/OpenSSL Library: 4.1.0 ~ <4.1.2, 4.0.0 ~ <4.0.5, 3.5.0 ~ <3.5.11, 3.0.0 ~ <3.0.25, 1.1.1 ~ <1.1.1zl, 1.0.2 ~ <1.0.2zu"
+      ],
+      "description": "Issue summary: Verifying a certificate chain whose leaf carries an invalid\nRFC 3779 IPAddrBlocks extension, one that lists the same address family many\ntimes, may cause X.509 path validation to perform a disproportionately large\namount of work if the application's verify callback accepts verificatio"
+    },
+    "CVE-2026-121481": {
+      "state": "PUBLISHED",
+      "title": "Integer Overflow in EVP_EncodeBlock() with Very Large Input Lengths",
+      "cvss": {
+        "score": 5.9,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "OpenSSL Projects/OpenSSL Library: 4.1.0 ~ <4.1.2, 4.0.0 ~ <4.0.5"
+      ],
+      "description": "Issue summary: Calling EVP_EncodeBlock() with an input length close to INT_MAX\nmay overflow the calculation of the encoded output size and write past the end\nof the caller-supplied output buffer.\n\nImpact summary: No path by which an attacker can trigger this has been\nidentified. An application that "
+    },
+    "CVE-2026-95690": {
+      "state": "PUBLISHED",
+      "title": "Excessive Memory Allocation in DTLS Handshake Message Reassembly",
+      "cvss": {
+        "score": 5.3,
+        "version": "cvssV3_1",
+        "severity": "MEDIUM"
+      },
+      "affected_versions": [
+        "OpenSSL Projects/OpenSSL Library: 4.1.0 ~ <4.1.2, 4.0.0 ~ <4.0.5, 3.5.0 ~ <3.5.11, 3.0.0 ~ <3.0.25, 1.1.1 ~ <1.1.1zl, 1.0.2 ~ <1.0.2zu"
+      ],
+      "description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted"
+    }
+  }
+}

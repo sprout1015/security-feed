@@ -5,7 +5,7 @@ Here are the most important news items we have published in 2026 on PHP.net.
 SecurityPHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!
 The PHP development team announces the immediate availability of PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1.
 These are security releases.
-All PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, and PHP 8.6 users are encouraged to upgrade to these version.
+All PHP 8.2, PHP 8.3, PHP 8.4, PHP 8.5, and PHP 8.6 users are encouraged to upgrade to these versions.
 For source downloads of the new versions please visit our downloads page,
 Windows source and binaries can also be found there.
 The lists of changes are recorded in the changelogs for each release:
@@ -15,7 +15,7 @@ The lists of changes are recorded in the changelogs for each release:
 8.5.14, and
 8.6.1.
 16 Dec 2026
-SecurityUpcoming Critical PHP Security Release
+Security </news/2026-12-16-1/upcoming-critical-php-security-release> Upcoming Critical PHP Security Release
 The PHP security team announces upcoming security releases
 scheduled for Thursday, 17 December 2026, between 14:00 and
 14:30 UTC.
@@ -125,7 +125,7 @@ For source downloads of PHP 8.2.36 please visit our downloads page,
 Windows source and binaries can also be found there.
 The list of changes is recorded in the ChangeLog.
 18 Nov 2026
-SecurityUpcoming Critical PHP Security Release
+Security </news/2026-11-18-1/upcoming-critical-php-security-release> Upcoming Critical PHP Security Release
 The PHP security team announces upcoming security releases
 scheduled for Thursday, 19 November 2026, between 14:00 and
 14:30 UTC.
@@ -159,7 +159,7 @@ The next release will be the first GA release, PHP 8.6.0, planned for 19 Novembe
 The signatures for the release can be found in the manifest or on the pre-release builds page.
 Thank you for helping us make PHP better.
 26 Oct 2026
-SecurityUpdated PHP Windows builds for Brotli security fix
+Security </news/2026-10-26-1/updated-php-windows-builds-for-brotli-security-fix> Updated PHP Windows builds for Brotli security fix
 The PHP team announces updated Windows builds:
 PHP 8.5.12-1, 8.4.27-1, 8.3.36-1 and 8.2.35-1.
 These builds include Brotli 1.2.1, which fixes
@@ -175,7 +175,7 @@ runtime versions remain unchanged.
 The updated packages are available on the
 downloads page.
 23 Oct 2026
-SecurityInformational advisory: Session upload progress
+Security </news/2026-10-23-1/informational-advisory-session-upload-progress> Informational advisory: Session upload progress
 We suggest you set session.upload_progress.enabled=0 until the
 next regular bugfix release, to fully protect from an unlikely RCE vector.
 This setting was already listed as a mitigation in the
@@ -193,7 +193,7 @@ keep the feature enabled. Since this setup is unlikely in practice, we are
 handling it in the regular release cycle and will publish a full advisory for
 CVE-2026-115560 with the next release.
 21 Oct 2026
-SecuritySecurity advisory: Critical remote code execution vulnerabilities, update now
+Security </news/2026-10-21-5/security-advisory-critical-remote-code-execution-vulnerabilities-update-now> Security advisory: Critical remote code execution vulnerabilities, update now
 PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 fix two critical vulnerabilities that can allow unauthenticated remote code execution. All PHP users are strongly encouraged to update immediately.
 Who is at risk: all PHP installations serving web requests, including PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed. We consider the risk highest for mod_php, with a demonstrated exploit where an unauthenticated request can trigger the attack before any application code runs.
 The vulnerabilities:
@@ -280,7 +280,7 @@ For source downloads of PHP 8.2.35 please visit our downloads page,
 Windows source and binaries can also be found there.
 The list of changes is recorded in the ChangeLog.
 20 Oct 2026
-SecurityUpcoming Critical PHP Security Release
+Security </news/2026-10-20-1/upcoming-critical-php-security-release> Upcoming Critical PHP Security Release
 The PHP security team would like to give advance notice of an
 upcoming security release.
 It is scheduled for Wednesday, 21 October 2026 at 14:00 UTC.

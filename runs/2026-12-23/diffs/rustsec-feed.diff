@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-23
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-21T12:00:00+00:00</updated>
++<updated>2026-12-22T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,1221 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id>
++<updated>2026-12-22T12:00:00+00:00</updated>
++<category term="memory-corruption"/>
++<category term="code-execution"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys"/>
++<published>2026-12-22T12:00:00+00:00</published>
++<summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0709">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0709
++</h1>
++<span class="subtitle">
++<p>
++<code>rquickjs-sys</code> before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-21">
++December 21, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-22">
++December 22, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/rquickjs-sys.html">rquickjs-sys</a>
++(<a href="https://crates.io/crates/rquickjs-sys">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/memory-corruption.html">memory-corruption</a>
++</li>
++<li>
++<a href="/categories/code-execution.html">code-execution</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/quickjs.html">#quickjs</a>
++<a href="/keywords/javascript.html">#javascript</a>
++<a href="/keywords/use-after-free.html">#use-after-free</a>
++<a href="/keywords/sandbox-escape.html">#sandbox-escape</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/issues/2051">
++https://github.com/quickjs-ng/quickjs/issues/2051
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/b15a5f1">
++https://github.com/quickjs-ng/quickjs/commit/b15a5f1
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/b3f3934">
++https://github.com/quickjs-ng/quickjs/commit/b3f3934
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/9520aeb">
++https://github.com/quickjs-ng/quickjs/commit/9520aeb
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/691775b">
++https://github.com/quickjs-ng/quickjs/commit/691775b
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/4589fdb">
++https://github.com/quickjs-ng/quickjs/commit/4589fdb
++</a>
++</li>
++<li>
++<a href="https://github.com/quickjs-ng/quickjs/commit/16ae782">
++https://github.com/quickjs-ng/quickjs/commit/16ae782
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.15.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>rquickjs-sys</code> vendors the quickjs-ng C sources rather than linking a system
++library. Versions before 0.15.0 vendor an untagged upstream snapshot that
++predates a batch of memory-safety fixes landed upstream on 2026-11-15, and are
++affected by all of them.</p>
++<p>In 0.14.0 the vendored tree is upstream commit <code>3a50dc5</code> (2026-09-13), which can
++be confirmed by hashing the vendored source:</p>
++<pre>
++<code>$ git -C quickjs-ng hash-object rquickjs-sys-0.14.0/quickjs/quickjs.c
++508a3ca0843169eaea11837bce8046edc50aad1b
++$ git -C quickjs-ng rev-parse 3a50dc5:quickjs.c
++508a3ca0843169eaea11837bce8046edc50aad1b
++</code>
++</pre>
++<p>The bundled <code>quickjs.h</code> in that version reports <code>QJS_VERSION</code> 0.16.2, which does
++not correspond to the vendored tree. Auditing exposure by that reported version
++gives a wrong answer: no published quickjs-ng advisory matches 0.16.2, while the
++vendored snapshot is in fact affected by the issues below.</p>
++<p>The following upstream fixes are absent from the snapshot vendored by 0.14.0.
++Each was verified to reproduce against it, by building the vendored sources with
++<code>-DQJS_ENABLE_ASAN=ON</code> and running upstream's own regression tests:</p>
++<p>| upstream fix | issue |
++|---|---|
++| <code>b15a5f1</code> | use-after-free in <code>Map.prototype.clear</code> and <code>Set.prototype.clear</code> |
++| <code>b3f3934</code> | use-after-free in <code>FinalizationRegistry.prototype.unregister</code> |
++| <code>9520aeb</code> | use-after-free of a generator captured during its prologue |
++| <code>691775b</code> | out-of-bounds <code>var_refs</code> read, direct <code>eval</code> past 65535 closure variables |
++| <code>4589fdb</code> | invalid variable index, direct <code>eval</code> in an empty argument scope |
++| <code>16ae782</code> | heap buffer overflow, long substring interned as an atom |</p>
++<p>The first two are reachable from under 300 bytes of ordinary JavaScript, with no
++<code>eval</code>, no typed arrays and no <code>SharedArrayBuffer</code>. Both reach a <code>list_del()</code> on
++freed memory, where the <code>prev</code> and <code>next</code> operands are read out of the freed
++allocation; if that allocation is reclaimed with attacker-controlled contents,
++this writes a chosen pointer to a chosen address rather than merely crashing.</p>
++<h2>Impact</h2>
++<p>This matters most to embedders that evaluate untrusted or model-generated
++JavaScript in-process. <code>rquickjs</code> can be configured with no host access at all —
++no <code>std</code>, no <code>os</code>, no module loader, no host functions, and limits on steps,
++memory, stack and time — but that configuration is enforced by the engine's own
++memory safety. A memory-corruption bug in the engine is therefore a full escape
++for such an embedder, giving native code execution in the host process, not a
++contained fault.</p>
++<p>Bugs of this class, in the snapshot vendored by 0.14.0, were exploited in the
++wild against a production service in December 2026, reaching native code
++execution in the host process. The specific bug used is not known: the payload
++was not retained.</p>
++<h2>Mitigation</h2>
++<p>Upgrade to <code>rquickjs-sys</code> 0.15.0 or later, which vendors a snapshot containing
++all six fixes. Note that the upstream fixes are not present in any tagged
++quickjs-ng release either, including <code>v0.18.0</code>, so embedders linking a system
++quickjs-ng built from a release tarball remain affected.</p>
++<p>Embedders that cannot upgrade and that evaluate untrusted JavaScript should run
++the engine outside the host process, so that corrupting engine memory does not
++compromise the host.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0710: Vulnerability in orion</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0710.html</id>
++<updated>2026-12-22T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0710.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0710: Vulnerability in orion"/>
++<published>2026-12-22T12:00:00+00:00</published>
++<summary xml:lang="en">LLVM introduces timing-vulnerable optimizations in ML-DSA&apos;s FieldElement decompose</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0710.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/orion/RUSTSEC-2026-0710.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0710">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0710
++</h1>
++<span class="subtitle">
++<p>LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-19">
++December 19, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-22">
++December 22, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/orion.html">orion</a>
++(<a href="https://crates.io/crates/orion">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-43q9-cfqw-qrgw">GHSA-43q9-cfqw-qrgw</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b">
++https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.18.2</code>
++</li>
++</ul>
++</dd>
++<dt>Affected Architectures</dt>
++<dd>
++<ul>
++<li>
++<code>x86_64</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<h2>Summary</h2>
++<p>LLVM introduces conditional jumps in the ML-DSA <code>FieldElement::decompose()</code> logic. This can leak information about the signing key.</p>
++<h2>Impact</h2>
++<p>The variable-time jumps have been observed for ML-DSA on <code>x86_64-unknown-linux-gnu</code>.</p>
++<p>The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets. The practicality of exploiting the leakage depends on the compiler, target CPU used and how &quot;close&quot; to the process using the vulnerable functions the attacker is.</p>
++<h2>Resolution</h2>
++<p>Upgrade to <code>v0.18.2</code>. <code>FieldElement::decompose()</code> has been re-written to take conditional-move/jump ops availability into account.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0705: Vulnerability in orion</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0705.html</id>
++<updated>2026-12-22T12:00:00+00:00</updated>
++<category term="crypto-failure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0705.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0705: Vulnerability in orion"/>
++<published>2026-12-22T12:00:00+00:00</published>
++<summary xml:lang="en">Variable-time conditional-select for X25519 on some platforms</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0705.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/orion/RUSTSEC-2026-0705.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0705">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0705
++</h1>
++<span class="subtitle">
++<p>Variable-time conditional-select for X25519 on some platforms</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-19">
++December 19, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-22">
++December 22, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/orion.html">orion</a>
++(<a href="https://crates.io/crates/orion">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-vqwq-233m-mhm2">GHSA-vqwq-233m-mhm2</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/orion-rs/orion/commit/9aaadcc313dc24f0d3ca822f2ec3cc5e83285dcc">
++https://github.com/orion-rs/orion/commit/9aaadcc313dc24f0d3ca822f2ec3cc5e83285dcc
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.18.2</code>
++</li>
++</ul>
++</dd>
++<dt>Affected Architectures</dt>
++<dd>
++<ul>
++<li>
++<code>riscv64</code>
++</li>
++<li>
++<code>powerpc64</code>
++</li>
++<li>
++<code>s390x</code>
++</li>
++<li>
++<code>riscv32</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<h2>Summary</h2>
++<p>On platforms that do not support conditional-move/select, LLVM introduces variable-time code into <code>fiat-crypto</code>-provided <code>FieldElement::conditional_swap()</code> logic.</p>
++<h2>Impact</h2>
++<p>The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets.</p>
++<p>The practicality of exploiting the leakage depends on the compiler, target CPU used and how &quot;close&quot; to the process using the vulnerable functions the attacker is.</p>
++<h2>Resolution</h2>
++<p>Upgrade to <code>v0.18.2</code>. <code>FieldElement::conditional_swap()</code> has been re-written to take conditional-move/jump ops availability into account.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+... (1845줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

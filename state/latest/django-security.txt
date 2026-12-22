@@ -1175,7 +1175,7 @@ Django 0.95 (patch)
 Back to Top
 Additional Information
 Support Django!
-Jorge Bastida donated to the Django Software Foundation to support Django development. Donate today!
+Mystic.com donated to the Django Software Foundation to support Django development. Donate today!
 Contents
 Archive of security issues
 <#issues-under-django-s-security-process> Issues under Django’s security process
@@ -1484,9 +1484,9 @@ Sponsored Fellow, Diamond and Platinum Members
 Sentry
 Monitor your Django Code
 Resolve performance bottlenecks and errors using monitoring, replays, logs and Seer an AI agent for debugging.
-Oracle
 JetBrains
 JetBrains delivers intelligent software solutions that make developers more productive by simplifying their challenging tasks, automating the routine, and helping them adopt the best development practices. PyCharm is the Python IDE for Professional Developers by JetBrains providing a complete set of tools for productive Python, Web and scientific development.
+Oracle
 Kraken Tech
 Kraken is the most-loved operating system for energy. Powered by our Utility-Grade AI™ and deep industry know-how, we help utilities transform their technology and operations so they can lead the energy transition. Delivering better outcomes from generation through distribution to supply, Kraken powers 70+ million accounts worldwide, and is on a mission to make a big, green dent in the universe.
 PostHog

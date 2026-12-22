@@ -1,8 +1,22 @@
 {
-  "catalogVersion": "2026.12.18",
-  "dateReleased": "2026-12-18T19:46:51.5617Z",
-  "count": 1861,
+  "catalogVersion": "2026.12.22",
+  "dateReleased": "2026-12-22T17:44:22.387Z",
+  "count": 1863,
   "cves": {
+    "CVE-2026-138442": {
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25",
+      "vendor": "ServiceNow",
+      "product": "ServiceNow AI Platform",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-145459": {
+      "dateAdded": "2026-12-22",
+      "dueDate": "2026-12-25",
+      "vendor": "Apple",
+      "product": "iOS and iPadOS",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-152070": {
       "dateAdded": "2026-12-18",
       "dueDate": "2027-01-01",
@@ -1995,7 +2009,7 @@
       "dateAdded": "2026-04-20",
       "dueDate": "2026-04-23",
       "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manger",
+      "product": "Catalyst SD-WAN Manager",
       "ransomware": "Unknown"
     },
     "CVE-2026-20133": {
@@ -3241,14 +3255,14 @@
       "dateAdded": "2025-08-13",
       "dueDate": "2025-08-20",
       "vendor": "N-able",
-      "product": "N-Central",
+      "product": "N-central",
       "ransomware": "Unknown"
     },
     "CVE-2025-8875": {
       "dateAdded": "2025-08-13",
       "dueDate": "2025-08-20",
       "vendor": "N-able",
-      "product": "N-Central",
+      "product": "N-central",
       "ransomware": "Unknown"
     },
     "CVE-2025-8088": {
@@ -9884,7 +9898,7 @@
       "dateAdded": "2022-03-03",
       "dueDate": "2022-03-24",
       "vendor": "Cisco",
-      "product": "IOS software",
+      "product": "IOS Software",
       "ransomware": "Unknown"
     },
     "CVE-2017-6743": {
@@ -10003,7 +10017,7 @@
       "dateAdded": "2022-03-03",
       "dueDate": "2022-03-24",
       "vendor": "Cisco",
-      "product": "IOS software",
+      "product": "IOS Software",
       "ransomware": "Unknown"
     },
     "CVE-2017-11826": {
@@ -10584,7 +10598,7 @@
       "dateAdded": "2022-01-28",
       "dueDate": "2022-02-11",
       "vendor": "SonicWall",
-      "product": "SMA 100 Appliances",
+      "product": "SMA100 Appliances",
       "ransomware": "Known"
     },
     "CVE-2020-5722": {
@@ -11571,7 +11585,7 @@
       "dateAdded": "2021-11-03",
       "dueDate": "2022-05-03",
       "vendor": "Drupal",
-      "product": "Drupal Core",
+      "product": "Drupal core",
       "ransomware": "Known"
     },
     "CVE-2021-22205": {
