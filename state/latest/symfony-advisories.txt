@@ -75,9 +75,9 @@ Twig
 SensioLabs Blog
 Archives
 Blog Posts RSS
-Check Code Performance in Dev, Test, Staging & Production
-Become certified from home
-Be safe against critical risks to your projects and businesses
+Get your Symfony expertise recognized
+Be trained by SensioLabs experts (2 to 6 day sessions -- French or English).
+No stress: we've got you covered with our 141 automated quality checks of your code
 CLOSE
 Search Symfony Docs
 Search

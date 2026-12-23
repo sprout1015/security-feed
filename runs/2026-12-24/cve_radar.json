@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-22T20:43:35.847Z",
+  "until_utc": "2026-12-23T20:45:13.128Z",
+  "new_cves": 737,
+  "fetch_errors": 0,
+  "watch_matched": 4,
+  "below_threshold": 4,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-157697",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "ovl: check ownership before changing system.* xattrs"
+    },
+    {
+      "cve": "CVE-2026-157694",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/mremap: recheck PUDs under the page table lock"
+    },
+    {
+      "cve": "CVE-2026-157695",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/mremap: fix moving PUD leaves"
+    },
+    {
+      "cve": "CVE-2026-157696",
+      "watch": [
+        "Linux kernel"
+      ],
+      "cvss": null,
+      "title": "mm/mremap: use pudp_huge_get_and_clear() when moving huge PUDs"
+    }
+  ]
+}

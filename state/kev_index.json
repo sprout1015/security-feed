@@ -1,8 +1,36 @@
 {
-  "catalogVersion": "2026.12.22",
-  "dateReleased": "2026-12-22T17:44:22.387Z",
-  "count": 1863,
+  "catalogVersion": "2026.12.23",
+  "dateReleased": "2026-12-23T17:48:01.4745Z",
+  "count": 1867,
   "cves": {
+    "CVE-2026-156442": {
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-156441": {
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "vendor": "Quantum",
+      "product": "CatDV",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-125615": {
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-144980": {
+      "dateAdded": "2026-12-23",
+      "dueDate": "2026-12-26",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-138442": {
       "dateAdded": "2026-12-22",
       "dueDate": "2026-12-25",

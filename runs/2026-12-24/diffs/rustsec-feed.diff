@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-24
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-22T12:00:00+00:00</updated>
++<updated>2026-12-23T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,739 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0717: Unsoundness in tao</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0717.html</id>
++<updated>2026-12-23T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0717.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0717: Unsoundness in tao"/>
++<published>2026-12-23T12:00:00+00:00</published>
++<summary xml:lang="en">Null pointer dereference if no X11 display can be opened</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/tao/RUSTSEC-2026-0717.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/tao/RUSTSEC-2026-0717.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0717">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0717
++</h1>
++<span class="subtitle">
++<p>Null pointer dereference if no X11 display can be opened</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-09-22">
++September 22, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/tao.html">tao</a>
++(<a href="https://crates.io/crates/tao">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/null-pointer.html">#null-pointer</a>
++<a href="/keywords/x11.html">#x11</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/tauri-apps/tao/issues/1347">
++https://github.com/tauri-apps/tao/issues/1347
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.37.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.13.0</code>
++</li>
++</ul>
++</dd>
++<dt>Affected OSes</dt>
++<dd>
++<ul>
++<li>
++<code>linux</code>
++</li>
++<li>
++<code>freebsd</code>
++</li>
++<li>
++<code>dragonfly</code>
++</li>
++<li>
++<code>netbsd</code>
++</li>
++<li>
++<code>openbsd</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>On Linux and the BSDs, the functions that return the raw display handle of an event loop or window call <code>XOpenDisplay</code> if the backend is not Wayland. <code>XOpenDisplay</code> returns null when no display can be opened, for example when the X server is not reachable or has too many connections.</p>
++<p>The result was not checked. It was passed to <code>XDefaultScreen</code>, which dereferences it, and to <code>NonNull::new_unchecked</code> in the implementation for <code>raw-window-handle</code> 0.6. Both are undefined behavior and can be reached from safe code. In practice the process crashes.</p>
++<p>In 0.37.2 the functions check the pointer. The implementation for <code>raw-window-handle</code> 0.6 returns <code>HandleError::Unavailable</code> in this case.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0718: Unsoundness in croaring</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0718.html</id>
++<updated>2026-12-23T12:00:00+00:00</updated>
++<category term="memory-corruption"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0718.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0718: Unsoundness in croaring"/>
++<published>2026-12-23T12:00:00+00:00</published>
++<summary xml:lang="en">`Bitset::as_raw_mut` gave safe code mutable access to raw pointers</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/croaring/RUSTSEC-2026-0718.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/croaring/RUSTSEC-2026-0718.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0718">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0718
++</h1>
++<span class="subtitle">
++<p>
++<code>Bitset::as_raw_mut</code> gave safe code mutable access to raw pointers</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-20">
++December 20, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/croaring.html">croaring</a>
++(<a href="https://crates.io/crates/croaring">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/memory-corruption.html">memory-corruption</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/raw-pointer.html">#raw-pointer</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/RoaringBitmap/croaring-rs/issues/271">
++https://github.com/RoaringBitmap/croaring-rs/issues/271
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=2.9.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.9.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>croaring::Bitset::as_raw_mut</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.9.0, &#60;2.9.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The safe method <code>Bitset::as_raw_mut</code> returned <code>&amp;mut ffi::bitset_t</code>. The fields of this struct are public, and one of them is the raw pointer to the data of the bitset. Safe code could therefore replace the pointer or the size. Other safe methods, for example <code>Bitset::as_slice</code>, trust these fields, so they could create an invalid slice and read arbitrary memory.</p>
++<p>This only affects code that calls <code>as_raw_mut</code> and changes the fields of the returned struct itself. Passing the result to the functions of CRoaring, as intended, is not a problem.</p>
++<p>In 2.9.1 the method returns a raw pointer (<code>*mut ffi::bitset_t</code>), so changing the fields needs <code>unsafe</code> code.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2024-0451: Unsoundness in perpetual</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2024-0451.html</id>
++<updated>2026-12-23T12:00:00+00:00</updated>
++<category term="memory-corruption"/>
++<category term="thread-safety"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2024-0451.html" rel="alternate" type="text/html" title="RUSTSEC-2024-0451: Unsoundness in perpetual"/>
++<published>2026-12-23T12:00:00+00:00</published>
++<summary xml:lang="en">Missing bounds checks and incorrect `Sync` impl in `perpetual::histogram`</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/perpetual/RUSTSEC-2024-0451.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/perpetual/RUSTSEC-2024-0451.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2024-0451">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2024-0451
++</h1>
++<span class="subtitle">
++<p>Missing bounds checks and incorrect <code>Sync</code> impl in <code>perpetual::histogram</code>
++</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2024-11-30">
++November 30, 2024
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/perpetual.html">perpetual</a>
++(<a href="https://crates.io/crates/perpetual">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/memory-corruption.html">memory-corruption</a>
++</li>
++<li>
++<a href="/categories/thread-safety.html">thread-safety</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/bounds-check.html">#bounds-check</a>
++<a href="/keywords/data-race.html">#data-race</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/deadsoul44/perpetual/issues/34">
++https://github.com/deadsoul44/perpetual/issues/34
++</a>
++</li>
++<li>
++<a href="https://github.com/deadsoul44/perpetual/issues/99">
++https://github.com/deadsoul44/perpetual/issues/99
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=2.7.1, &#60;3.0.0-rc.1</code>
++</li>
++<li>
++<code>&#62;3.0.0-rc.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.4.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Safe functions of the public module <code>perpetual::histogram</code> could cause undefined behavior:</p>
++<ul>
++<li>
++<code>NodeHistogram::from_parent_child</code> and <code>NodeHistogram::from_parent_two_children</code> used the node numbers given by the caller in <code>get_unchecked</code>. A number outside of the slice led to an out-of-bounds access. 2.5.0 added the checks for these two functions.</li>
++<li>
++<code>update_histogram</code> used the row indices and bin values without checking them against the lengths of the other slices, which also led to out-of-bounds accesses.</li>
++<li>
++<code>FeatureHistogram</code> contained <code>UnsafeCell</code>s and implemented <code>Sync</code>, while the functions above wrote through a shared reference. Two threads could update the same histogram at the same time, which is a data race.</li>
++</ul>
++<p>This affects code that calls these functions directly. We have not found a way to trigger the problems by training a model through the normal API.</p>
++<p>The problems were fixed in 2.7.1: the public functions check their arguments, the <code>Sync</code> impl was removed, and the functions take <code>&amp;mut</code> references. The pre-releases 3.0.0-rc.1 and 3.0.0-rc.2 are older than the fix and are affected.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0716: Vulnerability in ammonia</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0716.html</id>
++<updated>2026-12-23T12:00:00+00:00</updated>
++<category term="format-injection"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0716.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0716: Vulnerability in ammonia"/>
++<published>2026-12-23T12:00:00+00:00</published>
++<summary xml:lang="en">Incorrect handling of namespaces on `set` tag leads to XSS</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ammonia/RUSTSEC-2026-0716.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ammonia/RUSTSEC-2026-0716.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0716">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0716
++</h1>
++<span class="subtitle">
++<p>Incorrect handling of namespaces on <code>set</code> tag leads to XSS</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-22">
++December 22, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/ammonia.html">ammonia</a>
++(<a href="https://crates.io/crates/ammonia">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/format-injection.html">format-injection</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
+... (561줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
