@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-25
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-23T12:00:00+00:00</updated>
++<updated>2026-12-24T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,324 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0720: Vulnerability in etherparse</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0720.html</id>
++<updated>2026-12-24T12:00:00+00:00</updated>
++<category term="memory-exposure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0720.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0720: Vulnerability in etherparse"/>
++<published>2026-12-24T12:00:00+00:00</published>
++<summary xml:lang="en">Uninitialized address buffers passed to readers in `ArpPacket::read`</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0720.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/etherparse/RUSTSEC-2026-0720.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0720">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0720
++</h1>
++<span class="subtitle">
++<p>Uninitialized address buffers passed to readers in <code>ArpPacket::read</code>
++</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-24">
++December 24, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/etherparse.html">etherparse</a>
++(<a href="https://crates.io/crates/etherparse">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/memory-exposure.html">memory-exposure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/uninitialized-memory.html">#uninitialized-memory</a>
++<a href="/keywords/arp.html">#arp</a>
++<a href="/keywords/parser.html">#parser</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-65xc-7fgh-9hr8">GHSA-65xc-7fgh-9hr8</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/JulianSchmid/etherparse/pull/185">
++https://github.com/JulianSchmid/etherparse/pull/185
++</a>
++</li>
++<li>
++<a href="https://github.com/JulianSchmid/etherparse/issues/174">
++https://github.com/JulianSchmid/etherparse/issues/174
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>2.5 <span class="tag low">
++LOW
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>Low</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N">CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>^0.17.2</code>
++</li>
++<li>
++<code>^0.18.4</code>
++</li>
++<li>
++<code>^0.19.2</code>
++</li>
++<li>
++<code>^0.20.5</code>
++</li>
++<li>
++<code>&#62;=0.21.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.17.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In affected versions of <code>etherparse</code>, <code>ArpPacket::read</code> allocates four
++uninitialized <code>MaybeUninit</code> address arrays and creates <code>&amp;mut [u8]</code> slices to
++pass to the caller-supplied <code>std::io::Read</code> implementation via <code>read_exact</code>.</p>
++<p>Constructing <code>&amp;mut [u8]</code> over uninitialized memory is undefined behavior, and a
++safe <code>Read</code> implementation that inspects the provided buffer before writing to
++it can observe uninitialized memory. If a reader returns <code>Ok</code> without filling
++the entire buffer, address getters such as <code>sender_hw_addr()</code> can also expose
++unwritten bytes.</p>
++<p>Only builds with the default <code>std</code> feature calling <code>ArpPacket::read</code> are
++affected; <code>ArpPacket::from_slice</code> is not affected. The issue is fixed by
++zero-initializing the address buffers before passing them to the reader.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0721: Vulnerability in etherparse</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0721.html</id>
++<updated>2026-12-24T12:00:00+00:00</updated>
++<category term="memory-exposure"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0721.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0721: Vulnerability in etherparse"/>
++<published>2026-12-24T12:00:00+00:00</published>
++<summary xml:lang="en">Uninitialized or stale bytes exposed during IP fragment reassembly</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0721.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/etherparse/RUSTSEC-2026-0721.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0721">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0721
++</h1>
++<span class="subtitle">
++<p>Uninitialized or stale bytes exposed during IP fragment reassembly</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-24">
++December 24, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/etherparse.html">etherparse</a>
++(<a href="https://crates.io/crates/etherparse">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/memory-exposure.html">memory-exposure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/uninitialized-memory.html">#uninitialized-memory</a>
++<a href="/keywords/defrag.html">#defrag</a>
++<a href="/keywords/ip.html">#ip</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-g9vq-p288-wxxv">GHSA-g9vq-p288-wxxv</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/JulianSchmid/etherparse/pull/184">
++https://github.com/JulianSchmid/etherparse/pull/184
++</a>
++</li>
++<li>
++<a href="https://github.com/JulianSchmid/etherparse/issues/154">
++https://github.com/JulianSchmid/etherparse/issues/154
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>Low</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>^0.16.2</code>
++</li>
++<li>
++<code>^0.17.2</code>
++</li>
++<li>
++<code>^0.18.4</code>
++</li>
++<li>
++<code>^0.19.2</code>
++</li>
++<li>
++<code>^0.20.5</code>
++</li>
++<li>
++<code>&#62;=0.21.2</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.16.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In affected versions of <code>etherparse</code>, <code>IpDefragBuf::add</code> grows its internal
++buffer with <code>Vec::set_len</code> without initializing gaps left by out-of-order IP
++fragments. Safe Rust code can read those uninitialized bytes via <code>data()</code>,
++<code>take_bufs()</code>, <code>Debug</code>, or <code>Clone</code>, causing undefined behavior.</p>
++<p>When a buffer allocation is reused (for example via <code>IpDefragPool</code>), gaps
++between fragments can also retain and expose stale bytes from previously
++reassembled packets. Only builds with the default <code>std</code> feature that use IP
++fragment reassembly are affected.</p>
++<p>The issue is fixed by zero-initializing gaps when growing the reassembly buffer.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0717: Unsoundness in tao</title>
+@@ -3747,278 +4067,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0683: crate-seal contained malicious code</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0683.html</id>
+-<updated>2026-12-16T12:00:00+00:00</updated>
+-<category term="malicious"/>
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0683.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0683: crate-seal contained malicious code"/>
+-<published>2026-12-16T12:00:00+00:00</published>
+-<summary xml:lang="en">`crate-seal` was removed from crates.io for malicious code</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/crate-seal/RUSTSEC-2026-0683.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/crate-seal/RUSTSEC-2026-0683.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0683">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0683
+-</h1>
+-<span class="subtitle">
+-<p>
+-<code>crate-seal</code> was removed from crates.io for malicious code</p>
+-</span>
+-</header>
+-<dl>
+-<dt id="reported">Reported</dt>
+-<dd>
+-<time datetime="2026-12-16">
+-December 16, 2026
+-</time>
+-</dd>
+-<dt id="issued">Issued</dt>
+-<dd>
+-<time datetime="2026-12-16">
+-December 16, 2026
+-</time>
+-</dd>
+-<dt id="package">Package</dt>
+-<dd>
+-<a href="/packages/crate-seal.html">crate-seal</a>
+-</dd>
+-<dt id="type">Type</dt>
+-<dd>
+-Vulnerability
+-</dd>
+-<dt id="categories">Categories</dt>
+-<dd>
+-<ul>
+-<li>
+-<a href="/categories/malicious.html">malicious</a>
+-</li>
+-</ul>
+-</dd>
+-<dt id="patched">Patched</dt>
+-<dd>
+-no patched versions
+-</dd>
+-</dl>
+-<h3 id="description">Description</h3>
+-<p>
+-<code>crate-seal</code> was published as a dependency of the malicious <code>warm-cache</code> crate.
+-As it had no actual usage, and was clearly published by the same threat actor,
+-we have also removed it.</p>
+... (213줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

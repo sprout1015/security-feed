@@ -1,0 +1,12 @@
+--- yesterday
++++ 2026-12-25
+@@ -22,8 +22,8 @@
+ | MEDIUM | </security/cve-2026-123888> CVE-2026-123888 | Spring AI | December 17, 2026 | 4 versions
+ | MEDIUM | </security/cve-2026-123889> CVE-2026-123889 | Spring Framework | December 17, 2026 | 9 versions
++| MEDIUM | </security/cve-2026-123896> CVE-2026-123896 | Spring Framework | December 17, 2026 | 9 versions
+ | HIGH | </security/cve-2026-123897> CVE-2026-123897 | Spring Framework | December 17, 2026 | 6 versions
+ | MEDIUM | </security/cve-2026-123901> CVE-2026-123901 | Spring Cloud Gateway | December 17, 2026 | 6 versions
+ | MEDIUM | </security/cve-2026-59402> CVE-2026-59402 | Spring Security | December 17, 2026 | 6 versions
+-| MEDIUM | </security/cve-2026-123896> CVE-2026-123896 | Spring Framework | December 17, 2026 | 9 versions
+ | MEDIUM | </security/cve-2026-59420> CVE-2026-59420 | Spring Authorization Server | December 17, 2026 | 2 versions
+ | MEDIUM | </security/cve-2026-59421> CVE-2026-59421 | Spring Security | December 17, 2026 | 6 versions
