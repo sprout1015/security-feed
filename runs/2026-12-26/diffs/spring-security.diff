@@ -1,0 +1,11 @@
+--- yesterday
++++ 2026-12-26
+@@ -21,7 +21,7 @@
+ | LOW | </security/cve-2026-123887> CVE-2026-123887 | Micrometer | December 17, 2026 | 7 versions
+ | MEDIUM | </security/cve-2026-123888> CVE-2026-123888 | Spring AI | December 17, 2026 | 4 versions
+-| MEDIUM | </security/cve-2026-123889> CVE-2026-123889 | Spring Framework | December 17, 2026 | 9 versions
+ | MEDIUM | </security/cve-2026-123896> CVE-2026-123896 | Spring Framework | December 17, 2026 | 9 versions
+ | HIGH | </security/cve-2026-123897> CVE-2026-123897 | Spring Framework | December 17, 2026 | 6 versions
++| MEDIUM | </security/cve-2026-123889> CVE-2026-123889 | Spring Framework | December 17, 2026 | 9 versions
+ | MEDIUM | </security/cve-2026-123901> CVE-2026-123901 | Spring Cloud Gateway | December 17, 2026 | 6 versions
+ | MEDIUM | </security/cve-2026-59402> CVE-2026-59402 | Spring Security | December 17, 2026 | 6 versions

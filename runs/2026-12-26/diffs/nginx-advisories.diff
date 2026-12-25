@@ -1,0 +1,18 @@
+--- yesterday
++++ 2026-12-26
+@@ -7,5 +7,5 @@
+ link="/en/security_advisories.html"
+ lang="en"
+-rev="1">
++rev="2">
+ <section>
+ <para>
+@@ -13,4 +13,8 @@
+ via one of the methods listed
+ <link url="https://github.com/nginx/nginx/blob/master/SECURITY.md">here</link>.
++</para>
++<para>
++Reported issues are evaluated against the
++<link doc="security_threat_model.xml">nginx threat model</link>.
+ </para>
+ <para>
