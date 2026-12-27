@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-28
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-24T12:00:00+00:00</updated>
++<updated>2026-12-27T12:00:00+00:00</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,572 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0722.html</id>
++<updated>2026-12-27T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0722.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container"/>
++<published>2026-12-27T12:00:00+00:00</published>
++<summary xml:lang="en">Integer overflow allows an out-of-bounds copy in `String::remove_range`</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0722.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0722.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0722">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0722
++</h1>
++<span class="subtitle">
++<p>Integer overflow allows an out-of-bounds copy in <code>String::remove_range</code>
++</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-27">
++December 27, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/iceoryx2-bb-container.html">iceoryx2-bb-container</a>
++(<a href="https://crates.io/crates/iceoryx2-bb-container">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/unsound.html">#unsound</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-2jx5-q3mr-6v7p">GHSA-2jx5-q3mr-6v7p</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0">
++https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.1 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>None</dd>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.11.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>iceoryx2_bb_container::string::String::remove_range</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::string::polymorphic_string::PolymorphicString::remove_range</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::string::relocatable_string::RelocatableString::remove_range</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::string::static_string::StaticString::remove_range</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The safe public method String::remove_range performs an addition of the start index and removal length to check whether a range fits within the string. In the Cargo release build, that addition can wrap which could potentially lead to copy operations for invalid memory addresses.</p>
++<p>This is fixed with version 0.11.0 of iceoryx2-bb-container.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0723.html</id>
++<updated>2026-12-27T12:00:00+00:00</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0723.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container"/>
++<published>2026-12-27T12:00:00+00:00</published>
++<summary xml:lang="en">Possible double-free on unwind in `Vector::truncate`</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0723.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0723.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0723">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0723
++</h1>
++<span class="subtitle">
++<p>Possible double-free on unwind in <code>Vector::truncate</code>
++</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-23">
++December 23, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-27">
++December 27, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/iceoryx2-bb-container.html">iceoryx2-bb-container</a>
++(<a href="https://crates.io/crates/iceoryx2-bb-container">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unsound
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/unsound.html">#unsound</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-cj4j-p2c4-q5vm">GHSA-cj4j-p2c4-q5vm</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0">
++https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.1 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>None</dd>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.11.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>iceoryx2_bb_container::vector::Vector::truncate</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::vector::polymorphic_vec::PolymorphicVec::truncate</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::vector::relocatable_vec::RelocatableVec::truncate</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++<dt>
++<code>iceoryx2_bb_container::vector::static_vec::StaticVec::truncate</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.11.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>A soundness bug in Vector trait method of iceoryx2-bb-container (0.10.1 and main HEAD) allow safe Rust callers to trigger double-free on panic unwind.
++Any application or service calling Vector::truncate on element types whose Drop implementation can panic, is affected by undefined behavior.</p>
++<p>This is fixed with version 0.11.0 of iceoryx2-bb-container.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0724: Vulnerability in zbus</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0724.html</id>
++<updated>2026-12-27T12:00:00+00:00</updated>
++<category term="denial-of-service"/>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0724.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0724: Vulnerability in zbus"/>
++<published>2026-12-27T12:00:00+00:00</published>
++<summary xml:lang="en">A message with an unknown header field can cut a program off from D-Bus</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0724.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zbus/RUSTSEC-2026-0724.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0724">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0724
++</h1>
++<span class="subtitle">
++<p>A message with an unknown header field can cut a program off from D-Bus</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-26">
++December 26, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-27">
++December 27, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/zbus.html">zbus</a>
++(<a href="https://crates.io/crates/zbus">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
+... (1032줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-12-24T12:00:00+00:00</updated>
+<updated>2026-12-27T12:00:00+00:00</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,574 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/>
 <link href="https://rustsec.org/" rel="alternate" type="text/html"/>
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0722.html</id>
+<updated>2026-12-27T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0722.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container"/>
+<published>2026-12-27T12:00:00+00:00</published>
+<summary xml:lang="en">Integer overflow allows an out-of-bounds copy in `String::remove_range`</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0722.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0722.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0722">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0722
+</h1>
+<span class="subtitle">
+<p>Integer overflow allows an out-of-bounds copy in <code>String::remove_range</code>
+</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-23">
+December 23, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/iceoryx2-bb-container.html">iceoryx2-bb-container</a>
+(<a href="https://crates.io/crates/iceoryx2-bb-container">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/unsound.html">#unsound</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-2jx5-q3mr-6v7p">GHSA-2jx5-q3mr-6v7p</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0">
+https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.1 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Attack Requirements</dt>
+<dd>None</dd>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>Availability Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>Confidentiality Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>Integrity Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Availability Impact to the Vulnerable System</dt>
+<dd>Low</dd>
+<dt>Confidentiality Impact to the Vulnerable System</dt>
+<dd>None</dd>
+<dt>Integrity Impact to the Vulnerable System</dt>
+<dd>Low</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>iceoryx2_bb_container::string::String::remove_range</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::string::polymorphic_string::PolymorphicString::remove_range</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::string::relocatable_string::RelocatableString::remove_range</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::string::static_string::StaticString::remove_range</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>The safe public method String::remove_range performs an addition of the start index and removal length to check whether a range fits within the string. In the Cargo release build, that addition can wrap which could potentially lead to copy operations for invalid memory addresses.</p>
+<p>This is fixed with version 0.11.0 of iceoryx2-bb-container.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0723.html</id>
+<updated>2026-12-27T12:00:00+00:00</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0723.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container"/>
+<published>2026-12-27T12:00:00+00:00</published>
+<summary xml:lang="en">Possible double-free on unwind in `Vector::truncate`</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0723.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0723.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0723">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0723
+</h1>
+<span class="subtitle">
+<p>Possible double-free on unwind in <code>Vector::truncate</code>
+</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-23">
+December 23, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/iceoryx2-bb-container.html">iceoryx2-bb-container</a>
+(<a href="https://crates.io/crates/iceoryx2-bb-container">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/unsound.html">#unsound</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-cj4j-p2c4-q5vm">GHSA-cj4j-p2c4-q5vm</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0">
+https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.1 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Attack Requirements</dt>
+<dd>None</dd>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>Availability Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>Confidentiality Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>Integrity Impact to the Subsequent System</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Availability Impact to the Vulnerable System</dt>
+<dd>Low</dd>
+<dt>Confidentiality Impact to the Vulnerable System</dt>
+<dd>None</dd>
+<dt>Integrity Impact to the Vulnerable System</dt>
+<dd>Low</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N">CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.11.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>iceoryx2_bb_container::vector::Vector::truncate</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::vector::polymorphic_vec::PolymorphicVec::truncate</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::vector::relocatable_vec::RelocatableVec::truncate</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>iceoryx2_bb_container::vector::static_vec::StaticVec::truncate</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.11.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>A soundness bug in Vector trait method of iceoryx2-bb-container (0.10.1 and main HEAD) allow safe Rust callers to trigger double-free on panic unwind.
+Any application or service calling Vector::truncate on element types whose Drop implementation can panic, is affected by undefined behavior.</p>
+<p>This is fixed with version 0.11.0 of iceoryx2-bb-container.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0724: Vulnerability in zbus</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0724.html</id>
+<updated>2026-12-27T12:00:00+00:00</updated>
+<category term="denial-of-service"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0724.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0724: Vulnerability in zbus"/>
+<published>2026-12-27T12:00:00+00:00</published>
+<summary xml:lang="en">A message with an unknown header field can cut a program off from D-Bus</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0724.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zbus/RUSTSEC-2026-0724.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0724">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0724
+</h1>
+<span class="subtitle">
+<p>A message with an unknown header field can cut a program off from D-Bus</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-26">
+December 26, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/zbus.html">zbus</a>
+(<a href="https://crates.io/crates/zbus">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/dbus.html">#dbus</a>
+<a href="/keywords/ipc.html">#ipc</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-pw6x-mf6v-82h4">GHSA-pw6x-mf6v-82h4</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/z-galaxy/zbus/pull/2251">
+https://github.com/z-galaxy/zbus/pull/2251
+</a>
+</li>
+<li>
+<a href="https://github.com/z-galaxy/zbus/issues/2123">
+https://github.com/z-galaxy/zbus/issues/2123
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=6.9.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions of <code>zbus</code> stop reading from the connection when a message's header has a field
+with a code that they don't know. The D-Bus specification requires such fields to be ignored.</p>
+<p>A single message from any peer that may send messages to a program can thus cut the program off
+from the bus. A service keeps its name on the bus but answers no more calls, and a client's pending
+and later calls fail. On a system bus, any local user can do this to a service, even if the service
+runs as root.</p>
+<p>The bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13
+do. Versions before 6.0 also stop reading at a header with an unknown flag, which current versions
+of dbus-daemon pass on too.</p>
+<p>The flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when
+<code>zbus::Connection::closed()</code> (available since zbus 5.18) returns, so that systemd restarts it.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0725: Unsoundness in z3</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0725.html</id>
+<updated>2026-12-27T12:00:00+00:00</updated>
+<category term="memory-corruption"/>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0725.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0725: Unsoundness in z3"/>
+<published>2026-12-27T12:00:00+00:00</published>
+<summary xml:lang="en">Use-after-free when objects from two contexts are mixed</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/z3/RUSTSEC-2026-0725.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/z3/RUSTSEC-2026-0725.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0725">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0725
+</h1>
+<span class="subtitle">
+<p>Use-after-free when objects from two contexts are mixed</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-23">
+December 23, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/z3.html">z3</a>
+(<a href="https://crates.io/crates/z3">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/memory-corruption.html">memory-corruption</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/prove-rs/z3.rs/pull/647">
+https://github.com/prove-rs/z3.rs/pull/647
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.25.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.14.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Since 0.14.0, objects are no longer tied to their context by a lifetime, so
+objects from two contexts can be passed to the same call. Methods such as
+<code>Model::eval</code> and <code>Tactic::apply</code> do not check that their arguments belong to the
+same context. They can return a value that points into a context which is then
+freed, so safe code can read freed memory.</p>
+<p>Since 0.16.0, the same can happen with the thread-local contexts of
+<code>with_z3_config</code> and <code>with_z3_context</code>. The callback can store an object in a
+<code>thread_local!</code>, or panic, which leaves the callback's context installed.</p>
+<p>Reported by <a href="https://github.com/Vigintillionn">Yarne Ramakers</a>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0720: Vulnerability in etherparse</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0720.html</id>
@@ -3211,852 +3779,6 @@ no patched versions
 <p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
 time.</p>
 <p>The malicious crate had 1 version published on 2026-12-19, approximately 3
-hours before removal, and had no evidence of actual usage. This crate had no
-dependencies on crates.io.</p>
-<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0694: Vulnerability in ws_stream_tungstenite</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0694.html</id>
-<updated>2026-12-19T12:00:00+00:00</updated>
-<category term="denial-of-service"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0694.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0694: Vulnerability in ws_stream_tungstenite"/>
-<published>2026-12-19T12:00:00+00:00</published>
-<summary xml:lang="en">Stack overflow when the remote sends many messages without data</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ws_stream_tungstenite/RUSTSEC-2026-0694.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ws_stream_tungstenite/RUSTSEC-2026-0694.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0694">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0694
-</h1>
-<span class="subtitle">
-<p>Stack overflow when the remote sends many messages without data</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-18">
-December 18, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-19">
-December 19, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/ws_stream_tungstenite.html">ws_stream_tungstenite</a>
-(<a href="https://crates.io/crates/ws_stream_tungstenite">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/denial-of-service.html">denial-of-service</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/stack-overflow.html">#stack-overflow</a>
-<a href="/keywords/websocket.html">#websocket</a>
-<a href="/keywords/recursion.html">#recursion</a>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/najamelan/ws_stream_tungstenite/commit/d23e5de30ee50fe9aecf443e1d458a64174d123e">
-https://github.com/najamelan/ws_stream_tungstenite/commit/d23e5de30ee50fe9aecf443e1d458a64174d123e
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.5 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>None</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.15.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>When reading from a <code>WsStream</code>, every incoming message that carries no data (ping, pong, close frame,
-protocol error) was handled by a recursive call. A remote peer that sends many such messages at once
-makes the stack overflow, which aborts the whole process. On a 2 MiB stack, about 1000 empty pings
-(6 KB) were enough in a debug build, and about 100 000 (600 KB) in a release build. Any peer can trigger
-it, so a server accepting connections from untrusted clients can be crashed remotely, as can a client
-connecting to a malicious server. All versions before 0.15.1 are affected.</p>
-<p>The flaw was corrected in 0.15.1 and 0.16.0 (yanked, re-released as 0.16.1) by handling these messages in a
-loop, which also yields to other tasks after 128 of them.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0693: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0693.html</id>
-<updated>2026-12-23T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0693.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0693: Vulnerability in wasmtime"/>
-<published>2026-12-18T12:00:00+00:00</published>
-<summary xml:lang="en">GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0693.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0693.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0693">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0693
-</h1>
-<span class="subtitle">
-<p>GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-18">
-December 18, 2026
-</time>
-<time datetime="2026-12-23">
-(last modified: December 23, 2026)
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-2fwf-9c8x-wc25">GHSA-2fwf-9c8x-wc25</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15732">
-https://github.com/bytecodealliance/wasmtime/pull/15732
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.25, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.12, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.5, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.2, &#60;52.0.0</code>
-</li>
-<li>
-<code>&#62;=52.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2fwf-9c8x-wc25
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0692: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0692.html</id>
-<updated>2026-12-23T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0692.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0692: Vulnerability in wasmtime"/>
-<published>2026-12-18T12:00:00+00:00</published>
-<summary xml:lang="en">Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0692.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0692.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0692">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0692
-</h1>
-<span class="subtitle">
-<p>Winch: <code>table.copy</code>, <code>table.fill</code> and <code>table.init</code> desynchronise the native stack pointer, which can let a guest corrupt host memory</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-18">
-December 18, 2026
-</time>
-<time datetime="2026-12-23">
-(last modified: December 23, 2026)
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-pjcp-54pf-p75p">GHSA-pjcp-54pf-p75p</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15730">
-https://github.com/bytecodealliance/wasmtime/pull/15730
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.7 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=48.0.12, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.5, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.2, &#60;52.0.0</code>
-</li>
-<li>
-<code>&#62;=52.0.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;46.0.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0691: Vulnerability in wasmtime</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0691.html</id>
-<updated>2026-12-23T12:00:00+00:00</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0691.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0691: Vulnerability in wasmtime"/>
-<published>2026-12-18T12:00:00+00:00</published>
-<summary xml:lang="en">Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/wasmtime/RUSTSEC-2026-0691.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/wasmtime/RUSTSEC-2026-0691.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0691">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0691
-</h1>
-<span class="subtitle">
-<p>Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-18">
-December 18, 2026
-</time>
-<time datetime="2026-12-23">
-(last modified: December 23, 2026)
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/wasmtime.html">wasmtime</a>
-(<a href="https://crates.io/crates/wasmtime">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-gcf4-4grr-pjg8">GHSA-gcf4-4grr-pjg8</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/bytecodealliance/wasmtime/pull/15731">
-https://github.com/bytecodealliance/wasmtime/pull/15731
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>6 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Attack Requirements</dt>
-<dd>Present</dd>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>Availability Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Confidentiality Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Subsequent System</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Availability Impact to the Vulnerable System</dt>
-<dd>High</dd>
-<dt>Confidentiality Impact to the Vulnerable System</dt>
-<dd>None</dd>
-<dt>Integrity Impact to the Vulnerable System</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=36.0.25, &#60;37.0.0</code>
-</li>
-<li>
-<code>&#62;=48.0.12, &#60;49.0.0</code>
-</li>
-<li>
-<code>&#62;=50.0.5, &#60;51.0.0</code>
-</li>
-<li>
-<code>&#62;=51.0.2, &#60;52.0.0</code>
-</li>
-<li>
-<code>&#62;=52.0.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>This is an entry in the RustSec database for the Wasmtime security advisory
-located at
-https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-gcf4-4grr-pjg8
-For more information see the GitHub-hosted security advisory.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0686: numkeys-client contained malicious code</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0686.html</id>
-<updated>2026-12-17T12:00:00+00:00</updated>
-<category term="malicious"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0686.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0686: numkeys-client contained malicious code"/>
-<published>2026-12-17T12:00:00+00:00</published>
-<summary xml:lang="en">`numkeys-client` was removed from crates.io for malicious code</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-client/RUSTSEC-2026-0686.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-client/RUSTSEC-2026-0686.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0686">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0686
-</h1>
-<span class="subtitle">
-<p>
-<code>numkeys-client</code> was removed from crates.io for malicious code</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/numkeys-client.html">numkeys-client</a>
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/malicious.html">malicious</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
-time.</p>
-<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
-hours before removal, and had no evidence of actual usage. This crate had no
-dependencies on crates.io.</p>
-<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0687: numkeys-crypto contained malicious code</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0687.html</id>
-<updated>2026-12-17T12:00:00+00:00</updated>
-<category term="malicious"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0687.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0687: numkeys-crypto contained malicious code"/>
-<published>2026-12-17T12:00:00+00:00</published>
-<summary xml:lang="en">`numkeys-crypto` was removed from crates.io for malicious code</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-crypto/RUSTSEC-2026-0687.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-crypto/RUSTSEC-2026-0687.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0687">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0687
-</h1>
-<span class="subtitle">
-<p>
-<code>numkeys-crypto</code> was removed from crates.io for malicious code</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/numkeys-crypto.html">numkeys-crypto</a>
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/malicious.html">malicious</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
-time.</p>
-<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
-hours before removal, and had no evidence of actual usage. This crate had no
-dependencies on crates.io.</p>
-<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0688: numkeys-types contained malicious code</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0688.html</id>
-<updated>2026-12-17T12:00:00+00:00</updated>
-<category term="malicious"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0688.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0688: numkeys-types contained malicious code"/>
-<published>2026-12-17T12:00:00+00:00</published>
-<summary xml:lang="en">`numkeys-types` was removed from crates.io for malicious code</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-types/RUSTSEC-2026-0688.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-types/RUSTSEC-2026-0688.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0688">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0688
-</h1>
-<span class="subtitle">
-<p>
-<code>numkeys-types</code> was removed from crates.io for malicious code</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/numkeys-types.html">numkeys-types</a>
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/malicious.html">malicious</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
-time.</p>
-<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
-hours before removal, and had no evidence of actual usage. This crate had no
-dependencies on crates.io.</p>
-<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0689: numkeys contained malicious code</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0689.html</id>
-<updated>2026-12-17T12:00:00+00:00</updated>
-<category term="malicious"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0689.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0689: numkeys contained malicious code"/>
-<published>2026-12-17T12:00:00+00:00</published>
-<summary xml:lang="en">`numkeys` was removed from crates.io for malicious code</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys/RUSTSEC-2026-0689.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys/RUSTSEC-2026-0689.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0689">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0689
-</h1>
-<span class="subtitle">
-<p>
-<code>numkeys</code> was removed from crates.io for malicious code</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/numkeys.html">numkeys</a>
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/malicious.html">malicious</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
-time.</p>
-<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
-hours before removal, and had no evidence of actual usage. This crate had no
-dependencies on crates.io.</p>
-<p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0690: numkeys-core contained malicious code</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0690.html</id>
-<updated>2026-12-17T12:00:00+00:00</updated>
-<category term="malicious"/>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0690.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0690: numkeys-core contained malicious code"/>
-<published>2026-12-17T12:00:00+00:00</published>
-<summary xml:lang="en">`numkeys-core` was removed from crates.io for malicious code</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/numkeys-core/RUSTSEC-2026-0690.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/numkeys-core/RUSTSEC-2026-0690.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0690">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0690
-</h1>
-<span class="subtitle">
-<p>
-<code>numkeys-core</code> was removed from crates.io for malicious code</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-17">
-December 17, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/numkeys-core.html">numkeys-core</a>
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/malicious.html">malicious</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-no patched versions
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>The <code>numkeys</code> family of crates attempted to exfiltrate host metadata at build
-time.</p>
-<p>The malicious crate had 1 version published on 2026-12-17, approximately 3
 hours before removal, and had no evidence of actual usage. This crate had no
 dependencies on crates.io.</p>
 <p>This malware was found by the Rust Foundation's <a href="https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/">crate scanning project</a>.</p>
