@@ -6,7 +6,31 @@
 <description>Mailing list for security advisories affecting Python or pip</description>
 <atom:link href="https://mail.python.org/archives/list/security-announce@python.org/feed/" rel="self"/>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 14:51:15 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 18:37:22 +0000</lastBuildDate>
+<item>
+<title>[Security-announce][CVE-2026-159501] asyncio.StreamWriter.start_tls() reads plaintext buffered before a client-side TLS upgrade as TLS-protected data</title>
+<link>https://mail.python.org/archives/list/security-announce@python.org/message/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/</link>
+<description>There is a MEDIUM severity vulnerability affecting CPython.
+When a client upgraded a connection to TLS with
+asyncio.StreamWriter.start_tls(), data that was received before the upgrade
+but not yet read stayed in the asyncio.StreamReader buffer. Later reads
+returned that data as if it had been received over TLS. An attacker able to
+modify the plaintext part of the connection could append data to the
+server's reply before the handshake, and the application would read it
+after the handshake as coming from the authenticated server.
+With the fix, any leftover plaintext now makes the handshake fail. Only the
+client side of the asyncio streams API is affected.
+Please see the linked CVE ID for the latest information on affected
+versions:
+* https://www.cve.org/CVERecord?id=CVE-2026-159501
+* https://github.com/python/cpython/pull/164496
+--
+Stan Ulbrych (https://stan.ulbrych.org)
+</description>
+<author>stanulbrych＠gmail.com (Stan Ulbrych)</author>
+<pubDate>Mon, 28 Dec 2026 18:37:22 +0000</pubDate>
+<guid>https://mail.python.org/archives/list/security-announce@python.org/message/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/</guid>
+</item>
 <item>
 <title>[Security-announce][CVE-2026-147483] http.client accepts responses with conflicting Content-Lengths, enabling response splitting</title>
 <link>https://mail.python.org/archives/list/security-announce@python.org/message/X3R3LMCLLUDSVPKLENUMK3S27M2NHJ3L/</link>
@@ -570,23 +594,6 @@ versions:
 <author>seth＠python.org (Seth Larson)</author>
 <pubDate>Tue, 23 Jun 2026 22:01:35 +0000</pubDate>
 <guid>https://mail.python.org/archives/list/security-announce@python.org/message/AXPSKKTSRKXTTJULW3XSIC74WZNAAPPB/</guid>
-</item>
-<item>
-<title>[Security-announce][CVE-2026-0864] Configparser newline injection in write() method</title>
-<link>https://mail.python.org/archives/list/security-announce@python.org/message/CV4NE6AFCRJL7XQOHX7J5TSDHUWVWGJS/</link>
-<description>There is a MEDIUM severity vulnerability affecting CPython.
-When using the "configparser" module to write configuration files
-containing multi-line text values with carriage return characters (\r) the
-resulting file could be injected with unexpected keys and values if the
-attacker controls the written value.
-Please see the linked CVE ID for the latest information on affected
-versions:
-* https://www.cve.org/CVERecord?id=CVE-2026-0864
-* https://github.com/python/cpython/pull/143929
-</description>
-<author>seth＠python.org (Seth Larson)</author>
-<pubDate>Tue, 23 Jun 2026 17:40:15 +0000</pubDate>
-<guid>https://mail.python.org/archives/list/security-announce@python.org/message/CV4NE6AFCRJL7XQOHX7J5TSDHUWVWGJS/</guid>
 </item>
 </channel>
 </rss>

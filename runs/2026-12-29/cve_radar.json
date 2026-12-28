@@ -1,0 +1,363 @@
+{
+  "status": "ok",
+  "since_utc": "2026-12-27T20:31:06.868Z",
+  "until_utc": "2026-12-28T20:42:49.181Z",
+  "new_cves": 480,
+  "fetch_errors": 0,
+  "watch_matched": 43,
+  "below_threshold": 43,
+  "thresholds": {
+    "cvss": 9.0,
+    "inventory_cvss": 7.0,
+    "inventory_unscored": true,
+    "epss": 0.5
+  },
+  "epss_status": "ok",
+  "hits": [],
+  "matched_below_threshold": [
+    {
+      "cve": "CVE-2026-161251",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.6,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161249",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 2.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161250",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161247",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161248",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 6.5,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161246",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 2.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161245",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161242",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 6.0,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161243",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161244",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161240",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161241",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161239",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161236",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161238",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161235",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161234",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161231",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161229",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 2.6,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161230",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161218",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161215",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161217",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161214",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161213",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161210",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161212",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161209",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161206",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161208",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 2.8,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161204",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161199",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161200",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161202",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.7,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161195",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161197",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161192",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.0,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161193",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 4.0,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161187",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161191",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161186",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 3.1,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161184",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 8.2,
+      "title": null
+    },
+    {
+      "cve": "CVE-2026-161179",
+      "watch": [
+        "OpenSSH"
+      ],
+      "cvss": 6.8,
+      "title": null
+    }
+  ]
+}
