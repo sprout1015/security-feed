@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-30
+@@ -1,20 +1,1804 @@
+-<?xml version="1.0"?>
++<?xml version="1.0" encoding="utf-8"?>
+ <feed xmlns="http://www.w3.org/2005/Atom">
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-27T12:00:00+00:00</updated>
++<updated>2026-12-29T12:00:00Z</updated>
+ <author>
+ <name>RustSec</name>
+ </author>
+ <icon>https://rustsec.org/favicon.ico</icon>
+-<link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/>
+-<link href="https://rustsec.org/" rel="alternate" type="text/html"/>
++<link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml" />
++<link href="https://rustsec.org/" rel="alternate" type="text/html" />
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0730: Vulnerability in tiny_http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0730.html</id>
++<updated>2026-12-29T12:00:00Z</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0730.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0730: Vulnerability in tiny_http" />
++<published>2026-12-29T12:00:00Z</published>
++<summary xml:lang="en">HTTP request smuggling because the value of `Transfer-Encoding` is ignored</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/tiny_http/RUSTSEC-2026-0730.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/tiny_http/RUSTSEC-2026-0730.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0730">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0730
++</h1>
++<span class="subtitle">
++<p>HTTP request smuggling because the value of <code>Transfer-Encoding</code> is ignored</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-07-26">
++July 26, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/tiny_http.html">tiny_http</a>
++(<a href="https://crates.io/crates/tiny_http">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/http.html">#http</a>
++<a href="/keywords/request-smuggling.html">#request-smuggling</a>
++<a href="/keywords/transfer-encoding.html">#transfer-encoding</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-66752">CVE-2026-66752</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-5hc2-r3jq-vc45">GHSA-5hc2-r3jq-vc45</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/tiny-http/tiny-http/issues/287">
++https://github.com/tiny-http/tiny-http/issues/287
++</a>
++</li>
++<li>
++<a href="https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-">
++https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-
++</a>
++</li>
++</ul>
++</dd>
++<dt id="related">Related</dt>
++<dd>
++<ul>
++<li>
++<a href="https://rustsec.org/advisories/RUSTSEC-2020-0031">RUSTSEC-2020-0031</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>Present</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>Low</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.12.2</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>tiny_http</code> only checks whether a request has a <code>Transfer-Encoding</code> header. It does not look at the value. If the header is present, the body is always decoded as chunked and <code>Content-Length</code> is ignored. This also happens for codings other than <code>chunked</code>, such as <code>identity</code>, and for lists where <code>chunked</code> is not the last coding, such as <code>chunked, identity</code>.</p>
++<p>RFC 9112 section 6.1 requires a server to reject a request whose final transfer coding is not <code>chunked</code>.</p>
++<p>If <code>tiny_http</code> runs behind a proxy that forwards such a request and uses <code>Content-Length</code> to find the end of the body, the proxy and <code>tiny_http</code> disagree on where the request ends. An attacker can use this to smuggle a request past the proxy.</p>
++<p>A request with a <code>Transfer-Encoding</code> other than <code>chunked</code> and a body that is not chunked also makes the body read fail. The client then gets no response, and the connection stays open until it times out.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0729: Vulnerability in tiny_http</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0729.html</id>
++<updated>2026-12-29T12:00:00Z</updated>
++<category term="format-injection" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0729.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0729: Vulnerability in tiny_http" />
++<published>2026-12-29T12:00:00Z</published>
++<summary xml:lang="en">HTTP header injection because CR and LF are accepted in header values</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/tiny_http/RUSTSEC-2026-0729.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/tiny_http/RUSTSEC-2026-0729.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0729">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0729
++</h1>
++<span class="subtitle">
++<p>HTTP header injection because CR and LF are accepted in header values</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-07-26">
++July 26, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/tiny_http.html">tiny_http</a>
++(<a href="https://crates.io/crates/tiny_http">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/format-injection.html">format-injection</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/http.html">#http</a>
++<a href="/keywords/header-injection.html">#header-injection</a>
++<a href="/keywords/response-splitting.html">#response-splitting</a>
++<a href="/keywords/crlf.html">#crlf</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-66753">CVE-2026-66753</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-5wm6-g4fr-88x8">GHSA-5wm6-g4fr-88x8</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/tiny-http/tiny-http/issues/288">
++https://github.com/tiny-http/tiny-http/issues/288
++</a>
++</li>
++<li>
++<a href="https://github.com/theopaid/HTTP-Header-Injection-via-Unvalidated-CR-and-LF-in-Header-Values-tiny_http-">
++https://github.com/theopaid/HTTP-Header-Injection-via-Unvalidated-CR-and-LF-in-Header-Values-tiny_http-
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Attack Requirements</dt>
++<dd>Present</dd>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Subsequent System</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Availability Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Confidentiality Impact to the Vulnerable System</dt>
++<dd>None</dd>
++<dt>Integrity Impact to the Vulnerable System</dt>
++<dd>Low</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N">CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.12.2</code>
++</li>
++</ul>
++</dd>
++</dl>
++<dl>
++<dt>Affected Functions</dt>
++<dd>Version</dd>
++<dt>
++<code>tiny_http::Header::from_bytes</code>
++</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;=0.12.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>
++<code>tiny_http</code> does not reject carriage return (CR) and line feed (LF) bytes in header values, neither in requests nor in responses.</p>
++<p>When parsing a request, a header line only ends at a CRLF pair. A CR or LF on its own is kept as part of the header value and is passed to the application.</p>
++<p>When building a response, <code>Header::from_bytes</code> only checks that the name and the value are ASCII, and the value is written to the connection unchanged. A value that contains CRLF ends the header and starts a new one. <code>Header::from_bytes</code> does not check the header name for these bytes either.</p>
++<p>An application is affected if it copies data from a request into a response header, or if it sends the headers of a request on to another server:</p>
++<ul>
++<li>An attacker who controls part of a response header value can add headers to the response or split it. This allows cache poisoning, session fixation with an injected <code>Set-Cookie</code> header, and overriding security headers.</li>
++<li>A lone LF in a forwarded request header can cause request smuggling if the receiving server accepts a lone LF as a line terminator.</li>
++</ul>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0733: Vulnerability in eventsource-stream</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0733.html</id>
++<updated>2026-12-29T12:00:00Z</updated>
++<category term="denial-of-service" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0733.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0733: Vulnerability in eventsource-stream" />
++<published>2026-12-29T12:00:00Z</published>
++<summary xml:lang="en">Panic when a stream starts with a UTF-8 byte order mark</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/eventsource-stream/RUSTSEC-2026-0733.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/eventsource-stream/RUSTSEC-2026-0733.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0733">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0733
++</h1>
++<span class="subtitle">
++<p>Panic when a stream starts with a UTF-8 byte order mark</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-01-25">
++January 25, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/eventsource-stream.html">eventsource-stream</a>
++(<a href="https://crates.io/crates/eventsource-stream">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/panic.html">#panic</a>
++<a href="/keywords/sse.html">#sse</a>
++<a href="/keywords/bom.html">#bom</a>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/jpopesculian/eventsource-stream/pull/10">
++https://github.com/jpopesculian/eventsource-stream/pull/10
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.2.0</code>
++</li>
+... (2494줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

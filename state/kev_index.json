@@ -1,8 +1,57 @@
 {
-  "catalogVersion": "2026.12.23",
-  "dateReleased": "2026-12-23T17:48:01.4745Z",
-  "count": 1867,
+  "catalogVersion": "2026.12.29",
+  "dateReleased": "2026-12-29T17:48:43.0698Z",
+  "count": 1874,
   "cves": {
+    "CVE-2026-161211": {
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "vendor": "Validator",
+      "product": "Nu.Validator",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-52728": {
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "vendor": "pluginsGLPI",
+      "product": "GenericObject",
+      "ransomware": "Unknown"
+    },
+    "CVE-2020-15175": {
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "vendor": "GLPI Project / Teclib",
+      "product": "GLPI",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-149358": {
+      "dateAdded": "2026-12-29",
+      "dueDate": "2027-01-01",
+      "vendor": "CAREL",
+      "product": "boss Supervisors",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-152654": {
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "vendor": "SonicWall",
+      "product": "SMA1000 Appliances",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-139968": {
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "vendor": "Six Apart",
+      "product": "Movable Type",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-155261": {
+      "dateAdded": "2026-12-28",
+      "dueDate": "2026-12-31",
+      "vendor": "Rocket Software",
+      "product": "Rocket Terminal Emulator",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-156442": {
       "dateAdded": "2026-12-23",
       "dueDate": "2026-12-26",

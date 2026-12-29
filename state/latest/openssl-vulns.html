@@ -854,6 +854,415 @@
     <h2 id="2026">2026</h2>
     
     
+      <a href="#CVE-2026-136763">
+        <h3 id="CVE-2026-136763">CVE-2026-136763</h3>
+      </a>
+
+      <div class="grid grid-cols-6 gap-2">
+
+
+
+    <div><span class="font-semibold">Severity</span></div>
+    <div class="col-span-5">Low</div>
+
+    <div><span class="font-semibold">Published at</span></div>
+    <div class="col-span-5">29 December 2026</div>
+
+    <div><span class="font-semibold">Title</span></div>
+    <div class="col-span-5">Client Certificate Verification Bypass in TLS Renegotiation with GOST Key Exchange</div>
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Found by</span></div>
+    <div class="col-span-5">Areg Gasparyan</div>
+
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Areg Gasparyan</div>
+
+
+    <div><span class="font-semibold">Affected</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        
+        
+        <li>from 3.5.0 before 3.5.11 </li>
+        
+        <li>from 3.0.0 before 3.0.25 </li>
+        
+        <li>from 1.1.1 before 1.1.1zl </li>
+        
+      </ul>
+    </div>
+    <div><span class="font-semibold">References</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-136763" target="_blank">CVE Record</a></li>
+        
+        <li><a href="https://openssl-library.org/news/secadv/20261229.txt" target="_blank">OpenSSL Advisory</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/03ac1828829ae7f5cc5a382cf91856ec474dd3b0" target="_blank">3.5.11 git commit</a></li>
+        
+      </ul>
+    </div>
+</div>
+
+
+      <p>Issue summary: A server that uses GOST key exchange cipher suites and requests
+a client certificate may complete a renegotiation without a CertificateVerify
+message, because a flag set during the GOST key exchange is not cleared for
+the next handshake.</p>
+<p>Impact summary: A client able to perform the GOST key exchange, against a
+server configured with GOST cipher suites and client certificate
+authentication, can present any certificate the server trusts in a
+renegotiation and be accepted as its owner without holding the corresponding
+private key.</p>
+<p>CWE: CWE-295: Improper Certificate Validation</p>
+<p>Description: In a TLS 1.2 or earlier handshake that requests a client
+certificate, the client proves possession of its private key with a
+CertificateVerify message. When the GOST key exchange is used, the client&rsquo;s
+certificate key is used in the key exchange itself, so the key exchange handler
+sets a flag recording that CertificateVerify may be skipped. OpenSSL does not
+clear that flag when the connection is renegotiated, so the second handshake
+completes without a CertificateVerify message.</p>
+<p>Only servers that use GOST key exchange cipher suites through the GOST engine,
+on TLS 1.2 or earlier, and request a client certificate in every handshake
+reach this code. The default OpenSSL TLS implementation does not offer GOST
+cipher suites; an application must load the GOST engine and configure them.</p>
+<p>An attacker who meets both conditions can present any certificate the server
+trusts in the renegotiation and be treated as its owner without the private
+key. The non-default configuration and the rare server application scenario
+limit the severity.</p>
+<p>FIPS impact: no
+The affected code is outside the FIPS module boundary.</p>
+
+    
+      <a href="#CVE-2026-107495">
+        <h3 id="CVE-2026-107495">CVE-2026-107495</h3>
+      </a>
+
+      <div class="grid grid-cols-6 gap-2">
+
+
+
+    <div><span class="font-semibold">Severity</span></div>
+    <div class="col-span-5">Low</div>
+
+    <div><span class="font-semibold">Published at</span></div>
+    <div class="col-span-5">29 December 2026</div>
+
+    <div><span class="font-semibold">Title</span></div>
+    <div class="col-span-5">CCM Authentication Bypass When AAD Is Split Across Update Calls</div>
+
+
+
+
+
+  
+
+  
+
+
+    <div><span class="font-semibold">Found by</span></div>
+    <div class="col-span-5">Jonathan Bateman (RIT Student) and Anthropic&#39;s OSS Scanner</div>
+
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Jonathan Bateman (RIT Student)</div>
+
+
+    <div><span class="font-semibold">Affected</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        
+        
+        <li>from 4.1.0 before 4.1.2 </li>
+        
+        <li>from 4.0.0 before 4.0.5 </li>
+        
+        <li>from 3.5.0 before 3.5.11 </li>
+        
+        <li>from 3.0.0 before 3.0.25 </li>
+        
+        <li>from 1.1.1 before 1.1.1zl </li>
+        
+        <li>from 1.0.2 before 1.0.2zu </li>
+        
+      </ul>
+    </div>
+    <div><span class="font-semibold">References</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-107495" target="_blank">CVE Record</a></li>
+        
+        <li><a href="https://openssl-library.org/news/secadv/20261229.txt" target="_blank">OpenSSL Advisory</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/77bd4ca5e559a92e4f0b2b23ce4b98a9d2975bbf" target="_blank">4.1.2 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/d16c7e8e8868bfd8b7b7d7ed6ece7e5a39a5dcbb" target="_blank">4.0.5 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/f89bf3e87a0927178b054f1de40df9b84c83b2f2" target="_blank">3.5.11 git commit</a></li>
+        
+      </ul>
+    </div>
+</div>
+
+
+      <p>Issue summary: When associated data (AAD) for a CCM cipher is supplied in more
+than one EVP_EncryptUpdate() or EVP_DecryptUpdate() call, only the final chunk
+is authenticated, and the call still reports success.</p>
+<p>Impact summary: An attacker able to modify or remove associated data in any
+chunk before the last one can have a forged message accepted by an application
+that supplies CCM AAD across multiple calls.</p>
+<p>CWE: CWE-354: Improper Validation of Integrity Check Value</p>
+<p>Description: A CCM cipher is expected to authenticate all of the associated
+data (AAD) supplied for a message, accumulating it across successive
+EVP_EncryptUpdate() and EVP_DecryptUpdate() calls. OpenSSL&rsquo;s CCM
+implementation does not do this. Each call to CRYPTO_ccm128_aad() restarts the
+CBC-MAC from Encrypt(Block_0), so earlier chunks are discarded and only the
+last one contributes to the tag. Nothing is placed on the error queue.</p>
+<p>Only applications that split AAD across more than one update call are exposed.
+OpenSSL&rsquo;s own TLS, QUIC and CMS implementations pass AAD in a single call and
+are not affected, and the default configuration does not reach the vulnerable
+path.</p>
+<p>An attacker who can alter or remove AAD in any chunk before the last one can
+have a forged message accepted by such an application. The severity is Low
+because the trigger is an unusual API usage pattern rather than a common one.</p>
+<p>FIPS impact: yes
+The FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue
+because AES-128/192/256-CCM are FIPS approved algorithms and the issue
+lies within the FIPS module boundary.</p>
+
+    
+      <a href="#CVE-2026-133887">
+        <h3 id="CVE-2026-133887">CVE-2026-133887</h3>
+      </a>
+
+      <div class="grid grid-cols-6 gap-2">
+
+
+
+    <div><span class="font-semibold">Severity</span></div>
+    <div class="col-span-5">Low</div>
+
+    <div><span class="font-semibold">Published at</span></div>
+    <div class="col-span-5">29 December 2026</div>
+
+    <div><span class="font-semibold">Title</span></div>
+    <div class="col-span-5">NULL Pointer Dereference in RSA X9.31 Signature Verification</div>
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Found by</span></div>
+    <div class="col-span-5">Chris Rohlf (Anthropic Research)</div>
+
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Jakub Zelenka</div>
+
+
+    <div><span class="font-semibold">Affected</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        
+        
+        <li>from 4.1.0 before 4.1.2 </li>
+        
+        <li>from 4.0.0 before 4.0.5 </li>
+        
+        <li>from 3.5.0 before 3.5.11 </li>
+        
+        <li>from 3.0.0 before 3.0.25 </li>
+        
+        <li>from 1.1.1 before 1.1.1zl </li>
+        
+        <li>from 1.0.2 before 1.0.2zu </li>
+        
+      </ul>
+    </div>
+    <div><span class="font-semibold">References</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-133887" target="_blank">CVE Record</a></li>
+        
+        <li><a href="https://openssl-library.org/news/secadv/20261229.txt" target="_blank">OpenSSL Advisory</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/0ce18774c6ee44d7cb3a471ec3cbc9e89dc0e04d" target="_blank">4.1.2 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/cec8771b3a0e1710c35e1b6b68bac69e6b93b736" target="_blank">4.0.5 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/1de0360563458bbcef1f0411bef00824f04601e1" target="_blank">3.5.11 git commit</a></li>
+        
+      </ul>
+    </div>
+</div>
+
+
+      <p>Issue summary: Verifying an RSA signature with X9.31 padding may dereference a
+NULL pointer when the RSA operation produces a zero result.</p>
+<p>Impact summary: An attacker can crash an application that verifies RSA
+signatures with X9.31 padding, causing a Denial of Service. Most affected
+configurations also require an attacker-controlled public key.</p>
+<p>CWE: CWE-476: NULL Pointer Dereference</p>
+<p>Description: X9.31 verification checks the low nibble of the recovered RSA
+block. A zero result may have no allocated BIGNUM words, but the check reads
+the first word without testing for that case. The read then dereferences a
+NULL pointer.</p>
+<p>An attacker can trigger this with a public key whose modulus is 1 and
+exponent is 0, together with a one-byte zero signature. The key is accepted by
+d2i_PUBKEY() and EVP_PKEY_verify_init(). Default builds of OpenSSL 3.0, 3.5,
+4.0 and 4.1 are affected through EVP_PKEY_verify() and RSA_public_decrypt().</p>
+<p>Default builds of OpenSSL 1.0.2 and 1.1.1 allocate a word for this zero result
+and do not crash. Both are affected when built with no-deprecated; OpenSSL
+1.1.1 is also affected with &ndash;api=1.1.0. In a no-deprecated OpenSSL 1.0.2
+build, an all-zero signature with an ordinary RSA key also crashes, so an
+attacker-controlled public key is not required.</p>
+<p>On Linux s390x, an ordinary key and an all-zero signature may also trigger the
+crash if RSA offloading to a Crypto Express adapter successfully returns zero.
+This result-handling path was reproduced under QEMU with a software ioctl
+implementation. A physical adapter has not been tested.</p>
+<p>Only applications that explicitly select X9.31 padding are exposed. OpenSSL&rsquo;s
+TLS, QUIC and CMS implementations do not select it by default. This uncommon
+usage limits the severity to Low. The fix allows the existing padding check
+to reject the signature normally.</p>
+<p>FIPS impact: yes
+The FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected because the
+vulnerable RSA X9.31 verification code is inside the FIPS module boundary.</p>
+
+    
+      <a href="#CVE-2026-72896">
+        <h3 id="CVE-2026-72896">CVE-2026-72896</h3>
+      </a>
+
+      <div class="grid grid-cols-6 gap-2">
+
+
+
+    <div><span class="font-semibold">Severity</span></div>
+    <div class="col-span-5">Low</div>
+
+    <div><span class="font-semibold">Published at</span></div>
+    <div class="col-span-5">29 December 2026</div>
+
+    <div><span class="font-semibold">Title</span></div>
+    <div class="col-span-5">Nonce Truncation in Provider CCM Ciphers After Post-Key Parameter Changes</div>
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Found by</span></div>
+    <div class="col-span-5">Enguerran Gillier</div>
+
+
+
+
+
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Daniel Kubec</div>
+
+
+    <div><span class="font-semibold">Affected</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        
+        
+        <li>from 4.1.0 before 4.1.2 </li>
+        
+        <li>from 4.0.0 before 4.0.5 </li>
+        
+        <li>from 3.5.0 before 3.5.11 </li>
+        
+        <li>from 3.0.0 before 3.0.25 </li>
+        
+      </ul>
+    </div>
+    <div><span class="font-semibold">References</span></div>
+    <div class="col-span-5 prose-li:m-0 prose-ul:m-0 prose-ul:ps-4">
+      <ul>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-72896" target="_blank">CVE Record</a></li>
+        
+        <li><a href="https://openssl-library.org/news/secadv/20261229.txt" target="_blank">OpenSSL Advisory</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/21f73c3321fd4e0da4ee4110731b91771acd89e7" target="_blank">4.1.2 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/f1e717457f34cf7aabbb05dc47683dc45d6c7b77" target="_blank">4.0.5 git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/9174ab1d126ac2b10b38c9ca825fa7330f4250f1" target="_blank">3.5.11 git commit</a></li>
+        
+      </ul>
+    </div>
+</div>
+
+
+      <p>Issue summary: An application that installs a CCM key before setting the IV
+length, tag length or L value may have its nonce silently truncated, so that
+distinct nonces produce identical ciphertext and tag.</p>
+<p>Impact summary: An attacker who observes the resulting ciphertexts and knows
+or guesses one plaintext can recover the other plaintext, because the reused
+keystream reduces to a two-time pad. Applications that set the CCM parameters
+before installing the key are not exposed.</p>
+<p>CWE: CWE-323: Reusing a Nonce, Key Pair in Encryption.</p>
+<p>Description: The provider CCM implementations for AES, ARIA and SM4 let an
+application set the IV length, tag length and L value with
+EVP_CIPHER_CTX_ctrl() before it supplies the nonce. When an application
+changes these parameters after the key has been installed, only the provider&rsquo;s
+copy is updated. The raw CCM state keeps the values that were baked in at key
+installation, so the nonce is silently truncated to 14 - L bytes and every
+call still returns success.</p>
+<p>Only applications that install the key first and configure the parameters
+afterwards are exposed; setting the parameters before the key, as the
+documentation&rsquo;s examples do, is not affected. OpenSSL&rsquo;s TLS implementation
+configures the CCM parameters before key installation and never reaches the
+vulnerable path. The tag length and L controls follow the same pattern.</p>
+<p>Two nonces that differ only in the discarded bytes then yield identical
+ciphertext and tag, and an attacker who observes both messages and knows one
+plaintext recovers the other. The severity is limited because the flaw depends
+on the application&rsquo;s call ordering and cannot be reached through TLS.</p>
+<p>FIPS impact: yes
+The FIPS modules in 4.1, 4.0, 3.5, 3.1 and 3.0 are affected by this issue
+because the AES-CCM is a FIPS approved algorithm and the issue lies within
+the FIPS module boundary.</p>
+
+    
       <a href="#CVE-2026-120664">
         <h3 id="CVE-2026-120664">CVE-2026-120664</h3>
       </a>
@@ -3102,7 +3511,16 @@ the OpenSSL FIPS module boundary.</p>
 
 
 
+  
 
+  
+
+
+  
+
+
+    <div><span class="font-semibold">Found by</span></div>
+    <div class="col-span-5">Alicja Kario (Red Hat), George Pantelakis (Red Hat) and Youngjae Choi (Korea University)</div>
 
 
 
@@ -3424,9 +3842,11 @@ Fixed by: Igor Ustinov</p>
 
   
 
+  
+
 
     <div><span class="font-semibold">Found by</span></div>
-    <div class="col-span-5">Filipe Casal (Trail of Bits), Brandon Luo and Luigino Camastra (Aisle Research)</div>
+    <div class="col-span-5">Filipe Casal (Trail of Bits), Brandon Luo, Luigino Camastra (Aisle Research) and Bhargava Shastry</div>
 
 
 
@@ -11818,7 +12238,7 @@ commonly used by applications.</p>
       <ul>
         <li><a href="https://www.cve.org/CVERecord?id=CVE-2023-1255" target="_blank">CVE Record</a></li>
         
-        <li><a href="https://www.openssl.org/news/secadv/20230419.txt" target="_blank">OpenSSL Advisory</a></li>
+        <li><a href="https://www.openssl.org/news/secadv/20230420.txt" target="_blank">OpenSSL Advisory</a></li>
         
         <li><a href="https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=bc2f61ad70971869b242fc1cb445b98bad50074a" target="_blank">3.1.1 git commit</a></li>
         
@@ -12801,13 +13221,22 @@ was corrected based on CVE-2023-0466.</p>
 
 
     <div><span class="font-semibold">Found by</span></div>
-    <div class="col-span-5">Alex Chernyakhovsky</div>
+    <div class="col-span-5">Alex Chernyakhovsky (Google)</div>
 
 
 
 
 
 
+  
+
+  
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Alex Chernyakhovsky (Google), David Benjamin (Google) and Alejandro Sedeño (Google)</div>
 
 
     <div><span class="font-semibold">Affected</span></div>
@@ -13248,6 +13677,13 @@ was corrected based on CVE-2023-0466.</p>
 
 
 
+  
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">David Benjamin (Google) and Tomáš Mráz</div>
 
 
     <div><span class="font-semibold">Affected</span></div>
@@ -13498,16 +13934,30 @@ was corrected based on CVE-2023-0466.</p>
 
   
 
+  
+
 
 
     <div><span class="font-semibold">Found by</span></div>
-    <div class="col-span-5">Ingo Schwarze</div>
+    <div class="col-span-5">Ingo Schwarze and David Benjamin (Google)</div>
 
 
 
+  
+
+
+      <div><span class="font-semibold">Analysed by</span></div>
+      <div class="col-span-5">Matt Caswell</div>
 
 
 
+  
+
+  
+
+
+    <div><span class="font-semibold">Fix developed by</span></div>
+    <div class="col-span-5">Ingo Schwarze and Matt Caswell</div>
 
 
     <div><span class="font-semibold">Affected</span></div>
@@ -13527,6 +13977,22 @@ was corrected based on CVE-2023-0466.</p>
         <li><a href="https://www.cve.org/CVERecord?id=CVE-2021-3712" target="_blank">CVE Record</a></li>
         
         <li><a href="https://www.openssl.org/news/secadv/20210824.txt" target="_blank">OpenSSL Advisory</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/d9d838ddc0ed083fb4c26dd067e71aad7c65ad16" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/174ba8048a7f2f5e1fca31cfb93b1730d9db8300" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/5f54e57406ca17731b9ade3afd561d3c652e07f2" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/23446958685a593d4d9434475734b99138902ed2" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/8393de42498f8be75cf0353f5c9f906a43a748d2" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/4de66925203ca99189c842136ec4a623137ea447" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/bb4d2ed4091408404e18b3326e3df67848ef63d0" target="_blank">1.1.1l git commit</a></li>
+        
+        <li><a href="https://github.com/openssl/openssl/commit/2d0e5d4a4a5d4332325b5e5cea492fad2be633e1" target="_blank">1.1.1l git commit</a></li>
         
         <li><a href="https://git.openssl.org/gitweb/?p=openssl.git;a=commitdiff;h=94d23fcff9b2a7a8368dfe52214d5c2569882c11" target="_blank">1.1.1l git commit</a></li>
         

@@ -1,5 +1,2569 @@
-<?xml version="1.0"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>RustSec Advisories</title><id>https://rustsec.org/feed.xml</id><updated>2026-12-27T12:00:00+00:00</updated><author><name>RustSec</name></author><icon>https://rustsec.org/favicon.ico</icon><link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml"/><link href="https://rustsec.org/" rel="alternate" type="text/html"/><subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle><entry><title>RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0722.html</id><updated>2026-12-27T12:00:00+00:00</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0722.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container"/><published>2026-12-27T12:00:00+00:00</published><summary xml:lang="en">Integer overflow allows an out-of-bounds copy in `String::remove_range`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>RustSec Advisories</title><id>https://rustsec.org/feed.xml</id><updated>2026-12-29T12:00:00Z</updated><author><name>RustSec</name></author><icon>https://rustsec.org/favicon.ico</icon><link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rustsec.org/" rel="alternate" type="text/html" /><subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle><entry><title>RUSTSEC-2026-0730: Vulnerability in tiny_http</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0730.html</id><updated>2026-12-29T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0730.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0730: Vulnerability in tiny_http" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">HTTP request smuggling because the value of `Transfer-Encoding` is ignored</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/tiny_http/RUSTSEC-2026-0730.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/tiny_http/RUSTSEC-2026-0730.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0730&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0730
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;HTTP request smuggling because the value of &lt;code&gt;Transfer-Encoding&lt;/code&gt; is ignored&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-07-26&quot;&gt;
+          July 26, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/tiny_http.html&quot;&gt;tiny_http&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/tiny_http&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/http.html&quot;&gt;#http&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/request-smuggling.html&quot;&gt;#request-smuggling&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/transfer-encoding.html&quot;&gt;#transfer-encoding&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://www.cve.org/CVERecord?id=CVE-2026-66752&quot;&gt;CVE-2026-66752&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-5hc2-r3jq-vc45&quot;&gt;GHSA-5hc2-r3jq-vc45&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/tiny-http/tiny-http/issues/287&quot;&gt;
+              https://github.com/tiny-http/tiny-http/issues/287
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-&quot;&gt;
+              https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;related&quot;&gt;Related&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://rustsec.org/advisories/RUSTSEC-2020-0031&quot;&gt;RUSTSEC-2020-0031&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;6.3 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Requirements&lt;/dt&gt;
+            &lt;dd&gt;Present&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L&quot;&gt;CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.12.2&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;&lt;code&gt;tiny_http&lt;/code&gt; only checks whether a request has a &lt;code&gt;Transfer-Encoding&lt;/code&gt; header. It does not look at the value. If the header is present, the body is always decoded as chunked and &lt;code&gt;Content-Length&lt;/code&gt; is ignored. This also happens for codings other than &lt;code&gt;chunked&lt;/code&gt;, such as &lt;code&gt;identity&lt;/code&gt;, and for lists where &lt;code&gt;chunked&lt;/code&gt; is not the last coding, such as &lt;code&gt;chunked, identity&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;RFC 9112 section 6.1 requires a server to reject a request whose final transfer coding is not &lt;code&gt;chunked&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;If &lt;code&gt;tiny_http&lt;/code&gt; runs behind a proxy that forwards such a request and uses &lt;code&gt;Content-Length&lt;/code&gt; to find the end of the body, the proxy and &lt;code&gt;tiny_http&lt;/code&gt; disagree on where the request ends. An attacker can use this to smuggle a request past the proxy.&lt;/p&gt;
+&lt;p&gt;A request with a &lt;code&gt;Transfer-Encoding&lt;/code&gt; other than &lt;code&gt;chunked&lt;/code&gt; and a body that is not chunked also makes the body read fail. The client then gets no response, and the connection stays open until it times out.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0729: Vulnerability in tiny_http</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0729.html</id><updated>2026-12-29T12:00:00Z</updated><category term="format-injection" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0729.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0729: Vulnerability in tiny_http" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">HTTP header injection because CR and LF are accepted in header values</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/tiny_http/RUSTSEC-2026-0729.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/tiny_http/RUSTSEC-2026-0729.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0729&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0729
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;HTTP header injection because CR and LF are accepted in header values&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-07-26&quot;&gt;
+          July 26, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/tiny_http.html&quot;&gt;tiny_http&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/tiny_http&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/format-injection.html&quot;&gt;format-injection&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/http.html&quot;&gt;#http&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/header-injection.html&quot;&gt;#header-injection&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/response-splitting.html&quot;&gt;#response-splitting&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/crlf.html&quot;&gt;#crlf&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://www.cve.org/CVERecord?id=CVE-2026-66753&quot;&gt;CVE-2026-66753&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-5wm6-g4fr-88x8&quot;&gt;GHSA-5wm6-g4fr-88x8&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/tiny-http/tiny-http/issues/288&quot;&gt;
+              https://github.com/tiny-http/tiny-http/issues/288
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/theopaid/HTTP-Header-Injection-via-Unvalidated-CR-and-LF-in-Header-Values-tiny_http-&quot;&gt;
+              https://github.com/theopaid/HTTP-Header-Injection-via-Unvalidated-CR-and-LF-in-Header-Values-tiny_http-
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;6.3 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Requirements&lt;/dt&gt;
+            &lt;dd&gt;Present&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact to the Subsequent System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact to the Vulnerable System&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N&quot;&gt;CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.12.2&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;tiny_http::Header::from_bytes&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;=0.12.1&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;&lt;code&gt;tiny_http&lt;/code&gt; does not reject carriage return (CR) and line feed (LF) bytes in header values, neither in requests nor in responses.&lt;/p&gt;
+&lt;p&gt;When parsing a request, a header line only ends at a CRLF pair. A CR or LF on its own is kept as part of the header value and is passed to the application.&lt;/p&gt;
+&lt;p&gt;When building a response, &lt;code&gt;Header::from_bytes&lt;/code&gt; only checks that the name and the value are ASCII, and the value is written to the connection unchanged. A value that contains CRLF ends the header and starts a new one. &lt;code&gt;Header::from_bytes&lt;/code&gt; does not check the header name for these bytes either.&lt;/p&gt;
+&lt;p&gt;An application is affected if it copies data from a request into a response header, or if it sends the headers of a request on to another server:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;An attacker who controls part of a response header value can add headers to the response or split it. This allows cache poisoning, session fixation with an injected &lt;code&gt;Set-Cookie&lt;/code&gt; header, and overriding security headers.&lt;/li&gt;
+&lt;li&gt;A lone LF in a forwarded request header can cause request smuggling if the receiving server accepts a lone LF as a line terminator.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0733: Vulnerability in eventsource-stream</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0733.html</id><updated>2026-12-29T12:00:00Z</updated><category term="denial-of-service" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0733.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0733: Vulnerability in eventsource-stream" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Panic when a stream starts with a UTF-8 byte order mark</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/eventsource-stream/RUSTSEC-2026-0733.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/eventsource-stream/RUSTSEC-2026-0733.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0733&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0733
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Panic when a stream starts with a UTF-8 byte order mark&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-01-25&quot;&gt;
+          January 25, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/eventsource-stream.html&quot;&gt;eventsource-stream&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/eventsource-stream&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/denial-of-service.html&quot;&gt;denial-of-service&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/panic.html&quot;&gt;#panic&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/sse.html&quot;&gt;#sse&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/bom.html&quot;&gt;#bom&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/jpopesculian/eventsource-stream/pull/10&quot;&gt;
+              https://github.com/jpopesculian/eventsource-stream/pull/10
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        no patched versions
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;unaffected&quot;&gt;Unaffected&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.2.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;&lt;code&gt;EventStream&lt;/code&gt; removes a leading U+FEFF BYTE ORDER MARK by slicing the first
+chunk at byte index 1. U+FEFF is three bytes long in UTF-8, so the slice does
+not fall on a character boundary and the call panics:&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-text&quot;&gt;start byte index 1 is not a char boundary; it is inside &apos;\u{feff}&apos; (bytes 0..3 of string)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Any stream whose first bytes are &lt;code&gt;EF BB BF&lt;/code&gt; triggers it. The event stream
+format allows a leading byte order mark, so such a stream is valid.&lt;/p&gt;
+&lt;p&gt;A server, or anything else that controls the start of the response body, can
+crash the task that reads the stream. Crates that pass a response body to this
+parser are affected in the same way.&lt;/p&gt;
+&lt;p&gt;The flaw was reported upstream, with a fix, by BrianHung in pull request 10 on
+2026-01-25. No release contains the fix. Until one does, remove a leading byte
+order mark from the first chunk before passing the stream to the parser.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0734: Vulnerability in rar</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0734.html</id><updated>2026-12-29T12:00:00Z</updated><category term="file-disclosure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0734.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0734: Vulnerability in rar" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Path traversal in `Archive::extract_all`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/rar/RUSTSEC-2026-0734.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/rar/RUSTSEC-2026-0734.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0734&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0734
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Path traversal in &lt;code&gt;Archive::extract_all&lt;/code&gt;&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/rar.html&quot;&gt;rar&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/rar&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/file-disclosure.html&quot;&gt;file-disclosure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/path-traversal.html&quot;&gt;#path-traversal&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/directory-traversal.html&quot;&gt;#directory-traversal&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/archive.html&quot;&gt;#archive&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-rv4j-vgr7-jmgj&quot;&gt;GHSA-rv4j-vgr7-jmgj&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/Roba1993/RAR/commit/08930eb78b71a6ee2120bcac112322bbbe121d30&quot;&gt;
+              https://github.com/Roba1993/RAR/commit/08930eb78b71a6ee2120bcac112322bbbe121d30
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/Roba1993/RAR/commit/d5d8e9824b83701f047193ca400b695de3968690&quot;&gt;
+              https://github.com/Roba1993/RAR/commit/d5d8e9824b83701f047193ca400b695de3968690
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;5.5 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Local&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;Required&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N&quot;&gt;CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.6.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;rar::Archive::extract_all&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.6.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Affected versions of this crate did not check the file names stored in an archive. Extracting a crafted RAR file with an entry such as &lt;code&gt;../file.txt&lt;/code&gt; could create or overwrite files outside the target folder.&lt;/p&gt;
+&lt;p&gt;The flaw was corrected in 0.6.0 by rejecting absolute names, names containing &lt;code&gt;..&lt;/code&gt;, and names with a Windows drive letter.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0735: Vulnerability in cggmp24</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0735.html</id><updated>2026-12-29T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0735.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0735: Vulnerability in cggmp24" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Range Zero-Knowledge proof can be skipped during the presignature generation</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/cggmp24/RUSTSEC-2026-0735.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/cggmp24/RUSTSEC-2026-0735.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0735&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0735
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Range Zero-Knowledge proof can be skipped during the presignature generation&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-03&quot;&gt;
+          December  3, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/cggmp24.html&quot;&gt;cggmp24&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/cggmp24&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/zk-proof.html&quot;&gt;#zk-proof&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/tss.html&quot;&gt;#tss&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-4rfx-jcfc-7v4p&quot;&gt;GHSA-4rfx-jcfc-7v4p&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;9.6 &lt;span class=&quot;tag critical&quot;&gt;
+        CRITICAL
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Changed&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&quot;&gt;CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.7.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Presignature generation protocol contains a control flaw that allows to skip validation of one
+Zero-Knowledge Proof. A discovered attack that exploits this weakness allows a single malicious
+party to reconstruct the full private key after one protocol run.&lt;/p&gt;
+&lt;p&gt;See details on &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-4rfx-jcfc-7v4p&quot;&gt;GitHub Advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-patches&quot;&gt;Patches&lt;a href=&quot;#user-content-patches&quot; aria-label=&quot;Link to heading &apos;Patches&apos;&quot; data-heading-content=&quot;Patches&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The bug is fixed in &lt;code&gt;cggmp24 v0.7.0&lt;/code&gt; release.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-exploit-detection&quot;&gt;Exploit detection&lt;a href=&quot;#user-content-exploit-detection&quot; aria-label=&quot;Link to heading &apos;Exploit detection&apos;&quot; data-heading-content=&quot;Exploit detection&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;(see the &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-4rfx-jcfc-7v4p&quot;&gt;GitHub Advisory&lt;/a&gt; for more context about the attack)&lt;/p&gt;
+&lt;p&gt;The attack can only be detected from logged signing messages. If you keep them, re-verify both range
+proofs of every party&apos;s first-round message with &lt;code&gt;v0.7.0&lt;/code&gt;. A message where either proof fails is an
+exploitation attempt: treat the key as compromised and rotate it to a new key generated with the
+patched version of the library.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-acknowledgements&quot;&gt;Acknowledgements&lt;a href=&quot;#user-content-acknowledgements&quot; aria-label=&quot;Link to heading &apos;Acknowledgements&apos;&quot; data-heading-content=&quot;Acknowledgements&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The same issue was found independently by the following people, listed in
+chronological order. We thank them for their responsible disclosure: Mike Voronov
+(&lt;a href=&quot;https://github.com/mikevoronov&quot;&gt;mikevoronov&lt;/a&gt;), Leon (&lt;a href=&quot;https://github.com/0xleonvibe&quot;&gt;0xleonvibe&lt;/a&gt;),
+and &lt;a href=&quot;https://github.com/0xalpharush&quot;&gt;0xalpharush&lt;/a&gt;.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0738: Vulnerability in cggmp24</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0738.html</id><updated>2026-12-29T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0738.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0738: Vulnerability in cggmp24" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Ring-Pedersen parameters Zero-Knowledge proof can be forged</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/cggmp24/RUSTSEC-2026-0738.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/cggmp24/RUSTSEC-2026-0738.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0738&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0738
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Ring-Pedersen parameters Zero-Knowledge proof can be forged&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-03&quot;&gt;
+          December  3, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/cggmp24.html&quot;&gt;cggmp24&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/cggmp24&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/zk-proof.html&quot;&gt;#zk-proof&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/tss.html&quot;&gt;#tss&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GHSA-8rvc-c42h-gjmq&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;9.6 &lt;span class=&quot;tag critical&quot;&gt;
+        CRITICAL
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Changed&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&quot;&gt;CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.7.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Auxiliary generation protocol uses faulty implementation of Ring-Pedersen parameters Zero-Knowledge
+proof. A discovered attack that exploits this flaw allows a single malicious party to reconstruct
+the full private key after one signing.&lt;/p&gt;
+&lt;p&gt;See details on &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GitHub Advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-patches&quot;&gt;Patches&lt;a href=&quot;#user-content-patches&quot; aria-label=&quot;Link to heading &apos;Patches&apos;&quot; data-heading-content=&quot;Patches&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ZK proof implementation is fixed in &lt;code&gt;cggmp24 v0.7.0&lt;/code&gt; release.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-exploit-detection&quot;&gt;Exploit detection&lt;a href=&quot;#user-content-exploit-detection&quot; aria-label=&quot;Link to heading &apos;Exploit detection&apos;&quot; data-heading-content=&quot;Exploit detection&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;(see the &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GitHub Advisory&lt;/a&gt; for more context about the attack)&lt;/p&gt;
+&lt;p&gt;A forged proof looks valid to the vulnerable verifier, but the parameters it lets through can be
+checked. Every key share stores the Ring-Pedersen parameters &lt;code&gt;(hat_N, s, t)&lt;/code&gt; of the other parties,
+so you can inspect them offline. Look for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;t = 1&lt;/code&gt; or &lt;code&gt;s = 1&lt;/code&gt;, or &lt;code&gt;t&lt;/code&gt; or &lt;code&gt;s&lt;/code&gt; of small order (&lt;code&gt;pow_mod(t, k, hat_N) == 1&lt;/code&gt; for a small &lt;code&gt;k&lt;/code&gt;).
+The reported attack uses &lt;code&gt;t=1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A smooth modulus &lt;code&gt;hat_N&lt;/code&gt;: run Pollard&apos;s &lt;code&gt;p - 1&lt;/code&gt; factoring algorithm on &lt;code&gt;hat_N&lt;/code&gt; with a search bound
+&lt;code&gt;B&lt;/code&gt;. The algorithm finds a prime factor &lt;code&gt;p&lt;/code&gt; of &lt;code&gt;hat_N&lt;/code&gt; whenever every prime factor of &lt;code&gt;p-1&lt;/code&gt; is
+at most &lt;code&gt;B&lt;/code&gt;, and its cost grows roughly linearly with &lt;code&gt;B&lt;/code&gt;, so pick &lt;code&gt;B&lt;/code&gt; as large as your compute
+budget allows. A factor found means &lt;code&gt;p-1&lt;/code&gt; is smooth, which is what makes the discrete logarithm
+easy for the attacker. Honest moduli built from safe primes never trigger it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If any check fails, treat the key as compromised: the party that published those parameters may
+already know the full private key. Rotate it to a new key generated with the patched version of
+the library.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-acknowledgements&quot;&gt;Acknowledgements&lt;a href=&quot;#user-content-acknowledgements&quot; aria-label=&quot;Link to heading &apos;Acknowledgements&apos;&quot; data-heading-content=&quot;Acknowledgements&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The same issue was found independently by the following people, listed in
+chronological order. We thank them for their responsible disclosure: Mike Voronov
+(&lt;a href=&quot;https://github.com/mikevoronov&quot;&gt;mikevoronov&lt;/a&gt;), Giovanni Deligios and Hubert Ritzdorf from
+ChainSecurity, &lt;a href=&quot;https://x.com/gosasu1&quot;&gt;sangsoo-osec&lt;/a&gt; from &lt;a href=&quot;https://osec.io/&quot;&gt;OtterSec&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/0xradarapp&quot;&gt;0xradarapp&lt;/a&gt;, &lt;a href=&quot;https://github.com/0xalpharush&quot;&gt;0xalpharush&lt;/a&gt;, Leon
+(&lt;a href=&quot;https://github.com/0xleonvibe&quot;&gt;0xleonvibe&lt;/a&gt;), and &lt;a href=&quot;https://x.com/realG14pppp&quot;&gt;Giap Vu&lt;/a&gt; from
+&lt;a href=&quot;https://zksecurity.xyz/&quot;&gt;zkSecurity&lt;/a&gt;.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0731: Unsoundness in libgit2-sys</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0731.html</id><updated>2026-12-29T12:00:00Z</updated><category term="memory-exposure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0731.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0731: Unsoundness in libgit2-sys" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Heap buffer over-read in `git_submodule_lookup` for a name made only of `/`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/libgit2-sys/RUSTSEC-2026-0731.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/libgit2-sys/RUSTSEC-2026-0731.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0731&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0731
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Heap buffer over-read in &lt;code&gt;git_submodule_lookup&lt;/code&gt; for a name made only of &lt;code&gt;/&lt;/code&gt;&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-11-05&quot;&gt;
+          November  5, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/libgit2-sys.html&quot;&gt;libgit2-sys&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/libgit2-sys&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;span class=&quot;tag info&quot;&gt;INFO&lt;/span&gt;
+        Unsound
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/memory-exposure.html&quot;&gt;memory-exposure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/out-of-bounds.html&quot;&gt;#out-of-bounds&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/libgit2.html&quot;&gt;#libgit2&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/libgit2/libgit2/issues/7460&quot;&gt;
+              https://github.com/libgit2/libgit2/issues/7460
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/libgit2/libgit2/pull/7470&quot;&gt;
+              https://github.com/libgit2/libgit2/pull/7470
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.18.9&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+    &lt;dl&gt;
+      &lt;dt&gt;Affected Functions&lt;/dt&gt;
+      &lt;dd&gt;Version&lt;/dd&gt;
+      
+      &lt;dt&gt;&lt;code&gt;libgit2_sys::git_submodule_lookup&lt;/code&gt;&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#60;0.18.9&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+    &lt;/dl&gt;
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;The bundled libgit2 strips trailing slashes from a submodule name in
+&lt;code&gt;git_submodule__lookup_with_cache&lt;/code&gt; with a loop that has no lower bound. When
+the name consists only of &lt;code&gt;/&lt;/code&gt; characters, every character is stripped and the
+next check reads &lt;code&gt;path.ptr[-1]&lt;/code&gt;, one byte before the heap allocation.&lt;/p&gt;
+&lt;p&gt;For example, &lt;code&gt;Repository::find_submodule(&amp;quot;/&amp;quot;)&lt;/code&gt; on a freshly initialized
+repository makes AddressSanitizer report a &lt;code&gt;heap-buffer-overflow&lt;/code&gt;
+(&lt;code&gt;READ of size 1&lt;/code&gt;) in &lt;code&gt;git_submodule__lookup_with_cache&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;This can be triggered through the safe public API of the &lt;code&gt;git2&lt;/code&gt; crate —
+&lt;code&gt;Repository::find_submodule()&lt;/code&gt; — with no &lt;code&gt;unsafe&lt;/code&gt; required from the caller.&lt;/p&gt;
+&lt;p&gt;The fix (libgit2 PR #7470) is in libgit2 1.9.8 and 2.0.0, which are bundled in
+&lt;code&gt;libgit2-sys&lt;/code&gt; 0.18.9 and 0.19.0. &lt;code&gt;libgit2-sys&lt;/code&gt; 0.18.9 still accepts a system
+libgit2 1.9.7, so builds that link to a system libgit2 also need libgit2 1.9.8
+or later.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0739: Vulnerability in cggmp21</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0739.html</id><updated>2026-12-29T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0739.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0739: Vulnerability in cggmp21" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Ring-Pedersen parameters Zero-Knowledge proof can be forged</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/cggmp21/RUSTSEC-2026-0739.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/cggmp21/RUSTSEC-2026-0739.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0739&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0739
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Ring-Pedersen parameters Zero-Knowledge proof can be forged&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-03&quot;&gt;
+          December  3, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/cggmp21.html&quot;&gt;cggmp21&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/cggmp21&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/zk-proof.html&quot;&gt;#zk-proof&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/tss.html&quot;&gt;#tss&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GHSA-8rvc-c42h-gjmq&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;9.6 &lt;span class=&quot;tag critical&quot;&gt;
+        CRITICAL
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Changed&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&quot;&gt;CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.6.4&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Auxiliary generation protocol uses faulty implementation of Ring-Pedersen parameters Zero-Knowledge
+proof. A discovered attack that exploits this flaw allows a single malicious party to reconstruct
+the full private key after one signing.&lt;/p&gt;
+&lt;p&gt;See details on &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GitHub Advisory&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-patches&quot;&gt;Patches&lt;a href=&quot;#user-content-patches&quot; aria-label=&quot;Link to heading &apos;Patches&apos;&quot; data-heading-content=&quot;Patches&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ZK proof implementation is fixed in &lt;code&gt;cggmp24 v0.7.0&lt;/code&gt; release.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-exploit-detection&quot;&gt;Exploit detection&lt;a href=&quot;#user-content-exploit-detection&quot; aria-label=&quot;Link to heading &apos;Exploit detection&apos;&quot; data-heading-content=&quot;Exploit detection&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;(see the &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq&quot;&gt;GitHub Advisory&lt;/a&gt; for more context about the attack)&lt;/p&gt;
+&lt;p&gt;A forged proof looks valid to the vulnerable verifier, but the parameters it lets through can be
+checked. Every key share stores the Ring-Pedersen parameters &lt;code&gt;(hat_N, s, t)&lt;/code&gt; of the other parties,
+so you can inspect them offline. Look for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;t = 1&lt;/code&gt; or &lt;code&gt;s = 1&lt;/code&gt;, or &lt;code&gt;t&lt;/code&gt; or &lt;code&gt;s&lt;/code&gt; of small order (&lt;code&gt;pow_mod(t, k, hat_N) == 1&lt;/code&gt; for a small &lt;code&gt;k&lt;/code&gt;).
+The reported attack uses &lt;code&gt;t=1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;A smooth modulus &lt;code&gt;hat_N&lt;/code&gt;: run Pollard&apos;s &lt;code&gt;p - 1&lt;/code&gt; factoring algorithm on &lt;code&gt;hat_N&lt;/code&gt; with a search bound
+&lt;code&gt;B&lt;/code&gt;. The algorithm finds a prime factor &lt;code&gt;p&lt;/code&gt; of &lt;code&gt;hat_N&lt;/code&gt; whenever every prime factor of &lt;code&gt;p-1&lt;/code&gt; is
+at most &lt;code&gt;B&lt;/code&gt;, and its cost grows roughly linearly with &lt;code&gt;B&lt;/code&gt;, so pick &lt;code&gt;B&lt;/code&gt; as large as your compute
+budget allows. A factor found means &lt;code&gt;p-1&lt;/code&gt; is smooth, which is what makes the discrete logarithm
+easy for the attacker. Honest moduli built from safe primes never trigger it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If any check fails, treat the key as compromised: the party that published those parameters may
+already know the full private key. Rotate it to a new key generated with the patched version of
+the library.&lt;/p&gt;
+&lt;h3 id=&quot;user-content-acknowledgements&quot;&gt;Acknowledgements&lt;a href=&quot;#user-content-acknowledgements&quot; aria-label=&quot;Link to heading &apos;Acknowledgements&apos;&quot; data-heading-content=&quot;Acknowledgements&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;The same issue was found independently by the following people, listed in
+chronological order. We thank them for their responsible disclosure: Mike Voronov
+(&lt;a href=&quot;https://github.com/mikevoronov&quot;&gt;mikevoronov&lt;/a&gt;), Giovanni Deligios and Hubert Ritzdorf from
+ChainSecurity, &lt;a href=&quot;https://x.com/gosasu1&quot;&gt;sangsoo-osec&lt;/a&gt; from &lt;a href=&quot;https://osec.io/&quot;&gt;OtterSec&lt;/a&gt;,
+&lt;a href=&quot;https://github.com/0xradarapp&quot;&gt;0xradarapp&lt;/a&gt;, &lt;a href=&quot;https://github.com/0xalpharush&quot;&gt;0xalpharush&lt;/a&gt;, Leon
+(&lt;a href=&quot;https://github.com/0xleonvibe&quot;&gt;0xleonvibe&lt;/a&gt;), and &lt;a href=&quot;https://x.com/realG14pppp&quot;&gt;Giap Vu&lt;/a&gt; from
+&lt;a href=&quot;https://zksecurity.xyz/&quot;&gt;zkSecurity&lt;/a&gt;.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0732: cggmp21 is unmaintained</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0732.html</id><updated>2026-12-29T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0732.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0732: cggmp21 is unmaintained" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">CGGMP21 Maintainance Notice</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/cggmp21/RUSTSEC-2026-0732.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/cggmp21/RUSTSEC-2026-0732.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0732&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0732
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;CGGMP21 Maintainance Notice&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-24&quot;&gt;
+          December 24, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/cggmp21.html&quot;&gt;cggmp21&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/cggmp21&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;span class=&quot;tag info&quot;&gt;INFO&lt;/span&gt;
+        Unmaintained
+        
+      &lt;/dd&gt;
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        no patched versions
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;cggmp21 crate is no longer actively maintained, it is deprectated in favor of &lt;a href=&quot;https://crates.io/crates/cggmp24&quot;&gt;cggmp24&lt;/a&gt;, newer
+version of protocol that has better performance and security. Follow &lt;a href=&quot;https://github.com/LFDT-Lockness/cggmp21/blob/7c7d49888a11f5e2ea7fd4df13a0c4793d30160a/CGGMP21_MIGRATION.md&quot;&gt;migration guidelines&lt;/a&gt; to
+switch to cggmp24.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0736: Vulnerability in html2text</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0736.html</id><updated>2026-12-29T12:00:00Z</updated><category term="format-injection" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0736.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0736: Vulnerability in html2text" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">Html2text unfiltered terminal output</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/html2text/RUSTSEC-2026-0736.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/html2text/RUSTSEC-2026-0736.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0736&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0736
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Html2text unfiltered terminal output&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/html2text.html&quot;&gt;html2text&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/html2text&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/format-injection.html&quot;&gt;format-injection&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/terminal.html&quot;&gt;#terminal&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.17.5&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;When HTML link footnotes are enabled (via &lt;code&gt;html2text::config::Config::link_footnotes(true)&lt;/code&gt;, which is set by default for &lt;code&gt;html2text::config::plain()&lt;/code&gt; and &lt;code&gt;html2text::from_read()&lt;/code&gt;), bytes from the &lt;code&gt;href&lt;/code&gt; attribute of an anchor/link (&lt;code&gt;&amp;lt;a&amp;gt;&lt;/code&gt; element in untrusted HTML could be written to stdout unfiltered as part of the footnote list; this could include terminal escape sequences which could alter the output or trigger unexpected terminal features if supported.&lt;/p&gt;
+&lt;p&gt;The issue is fixed in 0.17.5 by url-escaping the contents of the link.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0737: psutil is unmaintained</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0737.html</id><updated>2026-12-29T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0737.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0737: psutil is unmaintained" /><published>2026-12-29T12:00:00Z</published><summary xml:lang="en">psutil maintainance notice</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/psutil/RUSTSEC-2026-0737.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/psutil/RUSTSEC-2026-0737.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0737&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0737
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;psutil maintainance notice&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-26&quot;&gt;
+          December 26, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          December 29, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/psutil.html&quot;&gt;psutil&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/psutil&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;span class=&quot;tag info&quot;&gt;INFO&lt;/span&gt;
+        Unmaintained
+        
+      &lt;/dd&gt;
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        no patched versions
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;The &lt;code&gt;psutil&lt;/code&gt; crate is no longer maintained and the source code has been archived.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://github.com/borntyping/rust-psutil/blob/main/README.md&quot;&gt;README&lt;/a&gt; suggests other projects that serve similar purposes.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0726: Vulnerability in wsts</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0726.html</id><updated>2026-12-28T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0726.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0726: Vulnerability in wsts" /><published>2026-12-28T12:00:00Z</published><summary xml:lang="en">Coordinators accept DKG commitments for parties the sender does not own</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/wsts/RUSTSEC-2026-0726.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/wsts/RUSTSEC-2026-0726.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0726&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0726
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Coordinators accept DKG commitments for parties the sender does not own&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/wsts.html&quot;&gt;wsts&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/wsts&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/frost.html&quot;&gt;#frost&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/threshold-signature.html&quot;&gt;#threshold-signature&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/dkg.html&quot;&gt;#dkg&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/schnorr.html&quot;&gt;#schnorr&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-8vgq-2rfj-8jwm&quot;&gt;GHSA-8vgq-2rfj-8jwm&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/xoloki/wsts/pull/272&quot;&gt;
+              https://github.com/xoloki/wsts/pull/272
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;5.9 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:H&quot;&gt;CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:H&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=15.1.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Neither coordinator checked that the polynomial commitments in a
+&lt;code&gt;DkgPublicShares&lt;/code&gt; message are for parties that the sending signer owns. A signer
+that can deliver a different &lt;code&gt;DkgPublicShares&lt;/code&gt; to the coordinator than to the
+other signers could therefore make the coordinator complete DKG and report an
+aggregate public key that differs from the key the signers hold. With the FROST
+coordinator this can be a key whose private key that one signer knows.&lt;/p&gt;
+&lt;p&gt;The attacker must control a signer that is a member of the DKG, and must be able
+to send the coordinator a different message than it sends the other signers, on
+a transport that does not enforce broadcast. The coordinator is honest. An
+application is affected if it takes the group key from the coordinator, whether
+from &lt;code&gt;OperationResult::Dkg&lt;/code&gt;, from &lt;code&gt;get_aggregate_public_key&lt;/code&gt; or from a saved
+state, and relies on it, for example by sending funds to it, without first
+checking a signature under it. No key material of an honest signer is disclosed
+and no signature is forged.&lt;/p&gt;
+&lt;p&gt;Version 15.1.0 adds &lt;code&gt;Aggregator::signer_owns_party&lt;/code&gt;, implemented for &lt;code&gt;v1&lt;/code&gt; and
+&lt;code&gt;v2&lt;/code&gt; with the signers&apos; own rule. Both coordinators call it when a
+&lt;code&gt;DkgPublicShares&lt;/code&gt; message arrives and refuse the whole message if any commitment
+is for a party its sender does not own. The new trait method has a default body
+that accepts every party, so that existing implementations of &lt;code&gt;Aggregator&lt;/code&gt; keep
+compiling. An application with its own &lt;code&gt;Aggregator&lt;/code&gt; is not protected until it
+overrides &lt;code&gt;signer_owns_party&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Upgrade to 15.1.0, and override &lt;code&gt;signer_owns_party&lt;/code&gt; in any custom &lt;code&gt;Aggregator&lt;/code&gt;.
+Whether or not you can upgrade: complete one signing round under a newly
+generated key and check that the signature verifies under the key the
+coordinator reported, or compare the coordinator&apos;s aggregate key with the group
+key each signer computed.&lt;/p&gt;
+&lt;p&gt;Versions 14.0.0 to 15.0.3 are affected. Earlier versions were not assessed and
+should be assumed affected. The GitHub advisory describes one related case that
+is not closed in 15.x.&lt;/p&gt;
+&lt;p&gt;The missing ownership check was pointed out by hokvo (Gleb) in the report behind
+GHSA-whwx-jj37-4gg5 (RUSTSEC-2026-0601).&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0727: Vulnerability in wsts</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0727.html</id><updated>2026-12-28T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0727.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0727: Vulnerability in wsts" /><published>2026-12-28T12:00:00Z</published><summary xml:lang="en">FIRE coordinator can report a different key than the one its signers hold</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/wsts/RUSTSEC-2026-0727.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/wsts/RUSTSEC-2026-0727.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0727&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0727
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;FIRE coordinator can report a different key than the one its signers hold&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/wsts.html&quot;&gt;wsts&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/wsts&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/frost.html&quot;&gt;#frost&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/threshold-signature.html&quot;&gt;#threshold-signature&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/dkg.html&quot;&gt;#dkg&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/schnorr.html&quot;&gt;#schnorr&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-wwwr-7cx6-j2xj&quot;&gt;GHSA-wwwr-7cx6-j2xj&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/xoloki/wsts/pull/273&quot;&gt;
+              https://github.com/xoloki/wsts/pull/273
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;6.5 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Network&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H&quot;&gt;CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=15.1.0&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Nothing refused a &lt;code&gt;DkgPublicShares&lt;/code&gt; message that listed the same party ID more
+than once. For such a message the FIRE coordinator
+(&lt;code&gt;state_machine::coordinator::fire::Coordinator&lt;/code&gt;) reports DKG success with an
+aggregate public key that is not the key the signers hold, and not the key its
+own aggregator checks signatures against. Any signer in the DKG can send one.
+The FROST coordinator is not affected.&lt;/p&gt;
+&lt;p&gt;The attacker must control a signer that is a member of the DKG. Nothing else is
+required: the coordinator is honest and the transport may be a true broadcast. A
+signing round that completes is not evidence that the reported key is right,
+because the round runs under the signers&apos; key. An application is affected if it
+takes the group key from the FIRE coordinator, whether from
+&lt;code&gt;OperationResult::Dkg&lt;/code&gt;, from &lt;code&gt;get_aggregate_public_key&lt;/code&gt; or from a saved state,
+and relies on it, for example by sending funds to it, without checking that a
+signature verifies under that exact key. No key material of an honest signer is
+disclosed and no signature is forged.&lt;/p&gt;
+&lt;p&gt;Version 15.1.0 makes two changes. Both coordinators refuse a &lt;code&gt;DkgPublicShares&lt;/code&gt;
+message that lists a party ID more than once. The FIRE coordinator computes the
+key it reports from the same one-commitment-per-party set that it gives its
+aggregator, as the FROST coordinator already did.&lt;/p&gt;
+&lt;p&gt;Upgrade to 15.1.0. If you cannot: after DKG, check that a signature verifies
+under the key the coordinator reported, with your own verifier and not by the
+signing round&apos;s result alone, or compare the coordinator&apos;s aggregate key with
+the group key each signer computed.&lt;/p&gt;
+&lt;p&gt;Versions 14.0.0 to 15.0.3 are affected. The FIRE coordinator has computed its
+key this way since 7.0.0; how signers before 14.0.0 treat a repeated party was
+not assessed, and those versions should be assumed affected.&lt;/p&gt;
+&lt;p&gt;This was found by reading the code, and the attack as a whole has not been run.
+Found and fixed by the wsts maintainers while reviewing the fix for
+GHSA-8vgq-2rfj-8jwm.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0728: Vulnerability in zlink</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0728.html</id><updated>2026-12-29T12:00:00Z</updated><category term="denial-of-service" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0728.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0728: Vulnerability in zlink" /><published>2026-12-28T12:00:00Z</published><summary xml:lang="en">Clients can stop a Varlink service, or keep its other clients waiting</summary><content xml:lang="en" type="html">  &lt;article&gt;
+    
+        &lt;span class=&quot;floating-menu&quot;&gt;
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/zlink/RUSTSEC-2026-0728.md&quot;&gt;History&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/zlink/RUSTSEC-2026-0728.md&quot;&gt;Edit&lt;/a&gt; ⋅
+          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0728&quot;&gt;JSON (OSV)&lt;/a&gt;
+        &lt;/span&gt;
+    
+
+    &lt;header&gt;
+      &lt;h1&gt;
+        
+        RUSTSEC-2026-0728
+        
+      &lt;/h1&gt;
+      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Clients can stop a Varlink service, or keep its other clients waiting&lt;/p&gt;
+&lt;/span&gt;
+    &lt;/header&gt;
+
+    
+
+    &lt;dl&gt;
+      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-27&quot;&gt;
+          December 27, 2026
+        &lt;/time&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;time datetime=&quot;2026-12-28&quot;&gt;
+          December 28, 2026
+        &lt;/time&gt;
+        
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          (last modified: December 29, 2026)
+        &lt;/time&gt;
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        
+        &lt;a href=&quot;/packages/zlink.html&quot;&gt;zlink&lt;/a&gt;
+           
+          (&lt;a href=&quot;https://crates.io/crates/zlink&quot;&gt;crates.io&lt;/a&gt;)
+          
+        
+        
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        Vulnerability
+        
+      &lt;/dd&gt;
+
+      
+      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;a href=&quot;/categories/denial-of-service.html&quot;&gt;denial-of-service&lt;/a&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
+      &lt;dd&gt;
+        
+          &lt;a href=&quot;/keywords/varlink.html&quot;&gt;#varlink&lt;/a&gt;
+        
+          &lt;a href=&quot;/keywords/ipc.html&quot;&gt;#ipc&lt;/a&gt;
+        
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+          
+          &lt;li&gt;
+            
+            &lt;a href=&quot;https://github.com/advisories/GHSA-wh3p-r34g-g9cj&quot;&gt;GHSA-wh3p-r34g-g9cj&lt;/a&gt;
+            
+          &lt;/li&gt;
+          
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;ul&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1&quot;&gt;
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/465&quot;&gt;
+              https://github.com/z-galaxy/zlink/pull/465
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/467&quot;&gt;
+              https://github.com/z-galaxy/zlink/pull/467
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/471&quot;&gt;
+              https://github.com/z-galaxy/zlink/pull/471
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/pull/476&quot;&gt;
+              https://github.com/z-galaxy/zlink/pull/476
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+          &lt;li&gt;
+            &lt;a href=&quot;https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0&quot;&gt;
+              https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0
+            &lt;/a&gt;
+          &lt;/li&gt;
+        
+        &lt;/ul&gt;
+      &lt;/dd&gt;
+      
+
+      
+
+      
+      &lt;dt id=&quot;cvss_score&quot;&gt;CVSS Score&lt;/dt&gt;
+      &lt;dd&gt;5.5 &lt;span class=&quot;tag medium&quot;&gt;
+        MEDIUM
+      &lt;/span&gt;&lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss_details&quot;&gt;CVSS Details&lt;/dt&gt;
+      &lt;dd&gt;
+        &lt;dl&gt;
+          
+            &lt;dt&gt;Attack Vector&lt;/dt&gt;
+            &lt;dd&gt;Local&lt;/dd&gt;
+          
+            &lt;dt&gt;Attack Complexity&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;Privileges Required&lt;/dt&gt;
+            &lt;dd&gt;Low&lt;/dd&gt;
+          
+            &lt;dt&gt;User Interaction&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Scope&lt;/dt&gt;
+            &lt;dd&gt;Unchanged&lt;/dd&gt;
+          
+            &lt;dt&gt;Confidentiality Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Integrity Impact&lt;/dt&gt;
+            &lt;dd&gt;None&lt;/dd&gt;
+          
+            &lt;dt&gt;Availability Impact&lt;/dt&gt;
+            &lt;dd&gt;High&lt;/dd&gt;
+          
+        &lt;/dl&gt;
+      &lt;/dd&gt;
+
+      &lt;dt id=&quot;cvss&quot;&gt;CVSS Vector&lt;/dt&gt;
+
+      
+          &lt;dd&gt;&lt;a href=&quot;https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H&quot;&gt;CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H&lt;/a&gt;&lt;/dd&gt;
+        
+
+      
+
+      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
+      &lt;dd&gt;
+        
+        &lt;ul&gt;
+          
+          &lt;li&gt;&lt;code&gt;&amp;#62;=0.11.1&lt;/code&gt;&lt;/li&gt;
+          
+        &lt;/ul&gt;
+        
+      &lt;/dd&gt;
+
+      
+
+      
+      
+    &lt;/dl&gt;
+
+    
+    
+
+    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
+    &lt;p&gt;Any client that can connect to a service built with an affected version of &lt;code&gt;zlink&lt;/code&gt; can stop the
+service, or keep its other clients waiting for their replies:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Panic on a crafted call&lt;/strong&gt; (0.4.0 to 0.10.2): a service that uses the &lt;code&gt;zlink::service&lt;/code&gt; attribute
+macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does
+a service that implements &lt;code&gt;zlink::Service&lt;/code&gt; by hand and passes its calls on to a type that uses
+the &lt;code&gt;zlink::interface&lt;/code&gt; macro. This doesn&apos;t affect services that use the &lt;code&gt;zlink::Service&lt;/code&gt; derive.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Too many open files&lt;/strong&gt; (all versions before 0.11.1): &lt;code&gt;zlink::Server&lt;/code&gt; and &lt;code&gt;zlink::MultiServer&lt;/code&gt;
+stop with an error once clients have used up the file descriptors that the process can have open,
+1,024 by default on most Linux systems. Before 0.11.0, it&apos;s enough to open many connections. With
+0.11.0, clients can still stop a service that has methods that accept file descriptors, by sending
+many of them. A single user can also keep the clients of all other users out of 0.11.0, by holding
+all the connections that a server allows.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Unread replies&lt;/strong&gt; (all versions before 0.11.0): &lt;code&gt;zlink::Server&lt;/code&gt; waits for a client that doesn&apos;t
+read its replies, and answers no other client in the meantime.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The flaws were corrected in 0.11.1. The &lt;code&gt;service&lt;/code&gt; macro, deprecated since 0.9.0, is gone, so a
+service that uses it has to move to &lt;code&gt;interface&lt;/code&gt; and the &lt;code&gt;Service&lt;/code&gt; derive, which also avoids the
+panic from 0.9.0 on. The servers limit the connections and the file descriptors that all clients
+take up together. The clients of one user can take up three quarters of what the others leave.
+&lt;code&gt;zlink::Server&lt;/code&gt; sends the rest of an unread reply in the background.&lt;/p&gt;
+&lt;p&gt;The limits don&apos;t count the files that a service opens itself. The limit for each user needs the
+credentials of the clients. The Unix socket listeners of zlink fetch these.&lt;/p&gt;
+&lt;p&gt;If you can&apos;t upgrade a service yet, let only trusted users connect to its socket.&lt;/p&gt;
+
+
+    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
+    license.
+
+    
+    &lt;/p&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0722.html</id><updated>2026-12-27T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0722.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0722: Unsoundness in iceoryx2-bb-container" /><published>2026-12-27T12:00:00Z</published><summary xml:lang="en">Integer overflow allows an out-of-bounds copy in `String::remove_range`</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0722.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -231,7 +2795,7 @@
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0723.html</id><updated>2026-12-27T12:00:00+00:00</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0723.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container"/><published>2026-12-27T12:00:00+00:00</published><summary xml:lang="en">Possible double-free on unwind in `Vector::truncate`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0723.html</id><updated>2026-12-27T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0723.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0723: Unsoundness in iceoryx2-bb-container" /><published>2026-12-27T12:00:00Z</published><summary xml:lang="en">Possible double-free on unwind in `Vector::truncate`</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/iceoryx2-bb-container/RUSTSEC-2026-0723.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -464,7 +3028,7 @@ Any application or service calling Vector::truncate on element types whose Drop 
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0724: Vulnerability in zbus</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0724.html</id><updated>2026-12-28T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0724.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0724: Vulnerability in zbus"/><published>2026-12-27T12:00:00+00:00</published><summary xml:lang="en">A message with an unknown header field can cut a program off from D-Bus</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0724: Vulnerability in zbus</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0724.html</id><updated>2026-12-28T12:00:00Z</updated><category term="denial-of-service" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0724.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0724: Vulnerability in zbus" /><published>2026-12-27T12:00:00Z</published><summary xml:lang="en">A message with an unknown header field can cut a program off from D-Bus</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0724.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -677,7 +3241,7 @@ versions of dbus-daemon pass on too.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0725: Unsoundness in z3</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0725.html</id><updated>2026-12-27T12:00:00+00:00</updated><category term="memory-corruption"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0725.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0725: Unsoundness in z3"/><published>2026-12-27T12:00:00+00:00</published><summary xml:lang="en">Use-after-free when objects from two contexts are mixed</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0725: Unsoundness in z3</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0725.html</id><updated>2026-12-27T12:00:00Z</updated><category term="memory-corruption" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0725.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0725: Unsoundness in z3" /><published>2026-12-27T12:00:00Z</published><summary xml:lang="en">Use-after-free when objects from two contexts are mixed</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/z3/RUSTSEC-2026-0725.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -816,7 +3380,7 @@ freed, so safe code can read freed memory.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0720: Vulnerability in etherparse</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0720.html</id><updated>2026-12-24T12:00:00+00:00</updated><category term="memory-exposure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0720.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0720: Vulnerability in etherparse"/><published>2026-12-24T12:00:00+00:00</published><summary xml:lang="en">Uninitialized address buffers passed to readers in `ArpPacket::read`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0720: Vulnerability in etherparse</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0720.html</id><updated>2026-12-24T12:00:00Z</updated><category term="memory-exposure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0720.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0720: Vulnerability in etherparse" /><published>2026-12-24T12:00:00Z</published><summary xml:lang="en">Uninitialized address buffers passed to readers in `ArpPacket::read`</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0720.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1036,7 +3600,7 @@ zero-initializing the address buffers before passing them to the reader.&lt;/p&g
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0721: Vulnerability in etherparse</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0721.html</id><updated>2026-12-24T12:00:00+00:00</updated><category term="memory-exposure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0721.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0721: Vulnerability in etherparse"/><published>2026-12-24T12:00:00+00:00</published><summary xml:lang="en">Uninitialized or stale bytes exposed during IP fragment reassembly</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0721: Vulnerability in etherparse</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0721.html</id><updated>2026-12-24T12:00:00Z</updated><category term="memory-exposure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0721.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0721: Vulnerability in etherparse" /><published>2026-12-24T12:00:00Z</published><summary xml:lang="en">Uninitialized or stale bytes exposed during IP fragment reassembly</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0721.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1256,7 +3820,7 @@ fragment reassembly are affected.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0717: Unsoundness in tao</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0717.html</id><updated>2026-12-23T12:00:00+00:00</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0717.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0717: Unsoundness in tao"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Null pointer dereference if no X11 display can be opened</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0717: Unsoundness in tao</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0717.html</id><updated>2026-12-23T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0717.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0717: Unsoundness in tao" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">Null pointer dereference if no X11 display can be opened</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/tao/RUSTSEC-2026-0717.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1411,7 +3975,7 @@ fragment reassembly are affected.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0718: Unsoundness in croaring</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0718.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="memory-corruption"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0718.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0718: Unsoundness in croaring"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">`Bitset::as_raw_mut` gave safe code mutable access to raw pointers</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0718: Unsoundness in croaring</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0718.html</id><updated>2026-12-23T12:00:00Z</updated><category term="memory-corruption" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0718.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0718: Unsoundness in croaring" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">`Bitset::as_raw_mut` gave safe code mutable access to raw pointers</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/croaring/RUSTSEC-2026-0718.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1571,7 +4135,7 @@ fragment reassembly are affected.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2024-0451: Unsoundness in perpetual</title><id>https://rustsec.org/advisories/RUSTSEC-2024-0451.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="memory-corruption"/><category term="thread-safety"/><link href="https://rustsec.org/advisories/RUSTSEC-2024-0451.html" rel="alternate" type="text/html" title="RUSTSEC-2024-0451: Unsoundness in perpetual"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Missing bounds checks and incorrect `Sync` impl in `perpetual::histogram`</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2024-0451: Unsoundness in perpetual</title><id>https://rustsec.org/advisories/RUSTSEC-2024-0451.html</id><updated>2026-12-23T12:00:00Z</updated><category term="memory-corruption" /><category term="thread-safety" /><link href="https://rustsec.org/advisories/RUSTSEC-2024-0451.html" rel="alternate" type="text/html" title="RUSTSEC-2024-0451: Unsoundness in perpetual" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">Missing bounds checks and incorrect `Sync` impl in `perpetual::histogram`</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/perpetual/RUSTSEC-2024-0451.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1728,7 +4292,7 @@ fragment reassembly are affected.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0716: Vulnerability in ammonia</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0716.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="format-injection"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0716.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0716: Vulnerability in ammonia"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Incorrect handling of namespaces on `set` tag leads to XSS</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0716: Vulnerability in ammonia</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0716.html</id><updated>2026-12-23T12:00:00Z</updated><category term="format-injection" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0716.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0716: Vulnerability in ammonia" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">Incorrect handling of namespaces on `set` tag leads to XSS</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/ammonia/RUSTSEC-2026-0716.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -1892,7 +4456,7 @@ animation-tag-specific rules. So a &lt;code&gt;javascript:&lt;/code&gt; URL was 
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0715: Vulnerability in serde_bencode</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0715.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0715.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0715: Vulnerability in serde_bencode"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Stack overflow when deserializing deeply nested bencode</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0715: Vulnerability in serde_bencode</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0715.html</id><updated>2026-12-23T12:00:00Z</updated><category term="denial-of-service" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0715.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0715: Vulnerability in serde_bencode" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">Stack overflow when deserializing deeply nested bencode</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/serde_bencode/RUSTSEC-2026-0715.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -2075,7 +4639,7 @@ no reliable workaround other than upgrading.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0719: Vulnerability in hdf5-metno</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0719.html</id><updated>2026-12-23T12:00:00+00:00</updated><category term="memory-corruption"/><category term="code-execution"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0719.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0719: Vulnerability in hdf5-metno"/><published>2026-12-23T12:00:00+00:00</published><summary xml:lang="en">Stack buffer overflow in `Datatype::to_descriptor` when reading an enum datatype from a file</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0719: Vulnerability in hdf5-metno</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0719.html</id><updated>2026-12-23T12:00:00Z</updated><category term="memory-corruption" /><category term="code-execution" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0719.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0719: Vulnerability in hdf5-metno" /><published>2026-12-23T12:00:00Z</published><summary xml:lang="en">Stack buffer overflow in `Datatype::to_descriptor` when reading an enum datatype from a file</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/hdf5-metno/RUSTSEC-2026-0719.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -2294,7 +4858,7 @@ type contains an enum,&lt;/li&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="memory-corruption"/><category term="code-execution"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id><updated>2026-12-22T12:00:00Z</updated><category term="memory-corruption" /><category term="code-execution" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -2476,20 +5040,46 @@ vendored snapshot is in fact affected by the issues below.&lt;/p&gt;
 &lt;p&gt;The following upstream fixes are absent from the snapshot vendored by 0.14.0.
 Each was verified to reproduce against it, by building the vendored sources with
 &lt;code&gt;-DQJS_ENABLE_ASAN=ON&lt;/code&gt; and running upstream&apos;s own regression tests:&lt;/p&gt;
-&lt;p&gt;| upstream fix | issue |
-|---|---|
-| &lt;code&gt;b15a5f1&lt;/code&gt; | use-after-free in &lt;code&gt;Map.prototype.clear&lt;/code&gt; and &lt;code&gt;Set.prototype.clear&lt;/code&gt; |
-| &lt;code&gt;b3f3934&lt;/code&gt; | use-after-free in &lt;code&gt;FinalizationRegistry.prototype.unregister&lt;/code&gt; |
-| &lt;code&gt;9520aeb&lt;/code&gt; | use-after-free of a generator captured during its prologue |
-| &lt;code&gt;691775b&lt;/code&gt; | out-of-bounds &lt;code&gt;var_refs&lt;/code&gt; read, direct &lt;code&gt;eval&lt;/code&gt; past 65535 closure variables |
-| &lt;code&gt;4589fdb&lt;/code&gt; | invalid variable index, direct &lt;code&gt;eval&lt;/code&gt; in an empty argument scope |
-| &lt;code&gt;16ae782&lt;/code&gt; | heap buffer overflow, long substring interned as an atom |&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;upstream fix&lt;/th&gt;
+&lt;th&gt;issue&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;b15a5f1&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;use-after-free in &lt;code&gt;Map.prototype.clear&lt;/code&gt; and &lt;code&gt;Set.prototype.clear&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;b3f3934&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;use-after-free in &lt;code&gt;FinalizationRegistry.prototype.unregister&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;9520aeb&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;use-after-free of a generator captured during its prologue&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;691775b&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;out-of-bounds &lt;code&gt;var_refs&lt;/code&gt; read, direct &lt;code&gt;eval&lt;/code&gt; past 65535 closure variables&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;4589fdb&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;invalid variable index, direct &lt;code&gt;eval&lt;/code&gt; in an empty argument scope&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;16ae782&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;heap buffer overflow, long substring interned as an atom&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;The first two are reachable from under 300 bytes of ordinary JavaScript, with no
 &lt;code&gt;eval&lt;/code&gt;, no typed arrays and no &lt;code&gt;SharedArrayBuffer&lt;/code&gt;. Both reach a &lt;code&gt;list_del()&lt;/code&gt; on
 freed memory, where the &lt;code&gt;prev&lt;/code&gt; and &lt;code&gt;next&lt;/code&gt; operands are read out of the freed
 allocation; if that allocation is reclaimed with attacker-controlled contents,
 this writes a chosen pointer to a chosen address rather than merely crashing.&lt;/p&gt;
-&lt;h2&gt;Impact&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-impact&quot;&gt;Impact&lt;a href=&quot;#user-content-impact&quot; aria-label=&quot;Link to heading &apos;Impact&apos;&quot; data-heading-content=&quot;Impact&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;This matters most to embedders that evaluate untrusted or model-generated
 JavaScript in-process. &lt;code&gt;rquickjs&lt;/code&gt; can be configured with no host access at all —
 no &lt;code&gt;std&lt;/code&gt;, no &lt;code&gt;os&lt;/code&gt;, no module loader, no host functions, and limits on steps,
@@ -2501,7 +5091,7 @@ contained fault.&lt;/p&gt;
 wild against a production service in December 2026, reaching native code
 execution in the host process. The specific bug used is not known: the payload
 was not retained.&lt;/p&gt;
-&lt;h2&gt;Mitigation&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-mitigation&quot;&gt;Mitigation&lt;a href=&quot;#user-content-mitigation&quot; aria-label=&quot;Link to heading &apos;Mitigation&apos;&quot; data-heading-content=&quot;Mitigation&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Upgrade to &lt;code&gt;rquickjs-sys&lt;/code&gt; 0.15.0 or later, which vendors a snapshot containing
 all six fixes. Note that the upstream fixes are not present in any tagged
 quickjs-ng release either, including &lt;code&gt;v0.18.0&lt;/code&gt;, so embedders linking a system
@@ -2516,7 +5106,7 @@ compromise the host.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0710: Vulnerability in orion</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0710.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0710.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0710: Vulnerability in orion"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">LLVM introduces timing-vulnerable optimizations in ML-DSA&amp;apos;s FieldElement decompose</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0710: Vulnerability in orion</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0710.html</id><updated>2026-12-22T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0710.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0710: Vulnerability in orion" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">LLVM introduces timing-vulnerable optimizations in ML-DSA&apos;s FieldElement decompose</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0710.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -2656,12 +5246,12 @@ compromise the host.&lt;/p&gt;
     
 
     &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;h2&gt;Summary&lt;/h2&gt;
+    &lt;h2 id=&quot;user-content-summary&quot;&gt;Summary&lt;a href=&quot;#user-content-summary&quot; aria-label=&quot;Link to heading &apos;Summary&apos;&quot; data-heading-content=&quot;Summary&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;LLVM introduces conditional jumps in the ML-DSA &lt;code&gt;FieldElement::decompose()&lt;/code&gt; logic. This can leak information about the signing key.&lt;/p&gt;
-&lt;h2&gt;Impact&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-impact&quot;&gt;Impact&lt;a href=&quot;#user-content-impact&quot; aria-label=&quot;Link to heading &apos;Impact&apos;&quot; data-heading-content=&quot;Impact&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;The variable-time jumps have been observed for ML-DSA on &lt;code&gt;x86_64-unknown-linux-gnu&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets. The practicality of exploiting the leakage depends on the compiler, target CPU used and how &amp;quot;close&amp;quot; to the process using the vulnerable functions the attacker is.&lt;/p&gt;
-&lt;h2&gt;Resolution&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-resolution&quot;&gt;Resolution&lt;a href=&quot;#user-content-resolution&quot; aria-label=&quot;Link to heading &apos;Resolution&apos;&quot; data-heading-content=&quot;Resolution&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Upgrade to &lt;code&gt;v0.18.2&lt;/code&gt;. &lt;code&gt;FieldElement::decompose()&lt;/code&gt; has been re-written to take conditional-move/jump ops availability into account.&lt;/p&gt;
 
 
@@ -2670,7 +5260,7 @@ compromise the host.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0705: Vulnerability in orion</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0705.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0705.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0705: Vulnerability in orion"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">Variable-time conditional-select for X25519 on some platforms</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0705: Vulnerability in orion</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0705.html</id><updated>2026-12-22T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0705.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0705: Vulnerability in orion" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">Variable-time conditional-select for X25519 on some platforms</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0705.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -2816,12 +5406,12 @@ compromise the host.&lt;/p&gt;
     
 
     &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;h2&gt;Summary&lt;/h2&gt;
+    &lt;h2 id=&quot;user-content-summary&quot;&gt;Summary&lt;a href=&quot;#user-content-summary&quot; aria-label=&quot;Link to heading &apos;Summary&apos;&quot; data-heading-content=&quot;Summary&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;On platforms that do not support conditional-move/select, LLVM introduces variable-time code into &lt;code&gt;fiat-crypto&lt;/code&gt;-provided &lt;code&gt;FieldElement::conditional_swap()&lt;/code&gt; logic.&lt;/p&gt;
-&lt;h2&gt;Impact&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-impact&quot;&gt;Impact&lt;a href=&quot;#user-content-impact&quot; aria-label=&quot;Link to heading &apos;Impact&apos;&quot; data-heading-content=&quot;Impact&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets.&lt;/p&gt;
 &lt;p&gt;The practicality of exploiting the leakage depends on the compiler, target CPU used and how &amp;quot;close&amp;quot; to the process using the vulnerable functions the attacker is.&lt;/p&gt;
-&lt;h2&gt;Resolution&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-resolution&quot;&gt;Resolution&lt;a href=&quot;#user-content-resolution&quot; aria-label=&quot;Link to heading &apos;Resolution&apos;&quot; data-heading-content=&quot;Resolution&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Upgrade to &lt;code&gt;v0.18.2&lt;/code&gt;. &lt;code&gt;FieldElement::conditional_swap()&lt;/code&gt; has been re-written to take conditional-move/jump ops availability into account.&lt;/p&gt;
 
 
@@ -2830,7 +5420,7 @@ compromise the host.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0711: Unsoundness in cdshealpix</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0711.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="memory-exposure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0711.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0711: Unsoundness in cdshealpix"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0711: Unsoundness in cdshealpix</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0711.html</id><updated>2026-12-22T12:00:00Z</updated><category term="memory-exposure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0711.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0711: Unsoundness in cdshealpix" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/cdshealpix/RUSTSEC-2026-0711.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3008,7 +5598,7 @@ slice. In builds with overflow checks the subtraction panicked instead.&lt;/p&gt
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0712: Vulnerability in maxminddb</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0712.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="denial-of-service"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0712.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0712: Vulnerability in maxminddb"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">Denial of service from excessive data expansion when decoding a crafted database</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0712: Vulnerability in maxminddb</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0712.html</id><updated>2026-12-22T12:00:00Z</updated><category term="denial-of-service" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0712.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0712: Vulnerability in maxminddb" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">Denial of service from excessive data expansion when decoding a crafted database</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/maxminddb/RUSTSEC-2026-0712.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3166,7 +5756,7 @@ a database exceeds a limit.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0706: Unsoundness in git2</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0706.html</id><updated>2026-12-22T12:00:00+00:00</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0706.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0706: Unsoundness in git2"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">Potential undefined behavior when calling DiffBinaryFile::data()</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0706: Unsoundness in git2</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0706.html</id><updated>2026-12-22T12:00:00Z</updated><link href="https://rustsec.org/advisories/RUSTSEC-2026-0706.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0706: Unsoundness in git2" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">Potential undefined behavior when calling DiffBinaryFile::data()</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/git2/RUSTSEC-2026-0706.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3286,7 +5876,7 @@ a database exceeds a limit.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0707: Vulnerability in fips204</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0707.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0707.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0707: Vulnerability in fips204"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">Compiler-introduced branches on secret coefficients on some targets</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0707: Vulnerability in fips204</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0707.html</id><updated>2026-12-22T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0707.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0707: Vulnerability in fips204" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">Compiler-introduced branches on secret coefficients on some targets</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/fips204/RUSTSEC-2026-0707.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3484,7 +6074,7 @@ M4, M33 or wasm32 with rustc 1.100.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0708: Vulnerability in starship</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0708.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="code-execution"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0708.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0708: Vulnerability in starship"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">Starship executes repository code during Erlang, Elixir, and Nimble version detection</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0708: Vulnerability in starship</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0708.html</id><updated>2026-12-29T12:00:00Z</updated><category term="code-execution" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0708.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0708: Vulnerability in starship" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">Starship executes repository code during Erlang, Elixir, and Nimble version detection</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/starship/RUSTSEC-2026-0708.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3517,6 +6107,10 @@ M4, M33 or wasm32 with rustc 1.100.&lt;/p&gt;
       &lt;dd&gt;
         &lt;time datetime=&quot;2026-12-22&quot;&gt;
           December 22, 2026
+        &lt;/time&gt;
+        
+        &lt;time datetime=&quot;2026-12-29&quot;&gt;
+          (last modified: December 29, 2026)
         &lt;/time&gt;
         
       &lt;/dd&gt;
@@ -3579,12 +6173,6 @@ M4, M33 or wasm32 with rustc 1.100.&lt;/p&gt;
             &lt;/a&gt;
           &lt;/li&gt;
         
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/starship/starship/security/advisories/GHSA-m9f3-8c77-j6v5&quot;&gt;
-              https://github.com/starship/starship/security/advisories/GHSA-m9f3-8c77-j6v5
-            &lt;/a&gt;
-          &lt;/li&gt;
         
         &lt;/ul&gt;
       &lt;/dd&gt;
@@ -3682,7 +6270,7 @@ M4, M33 or wasm32 with rustc 1.100.&lt;/p&gt;
         
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0713: Vulnerability in trillium-client</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0713.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0713.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0713: Vulnerability in trillium-client"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">HTTP/3 alternatives are not authenticated against the origin hostname</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0713: Vulnerability in trillium-client</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0713.html</id><updated>2026-12-22T12:00:00Z</updated><category term="crypto-failure" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0713.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0713: Vulnerability in trillium-client" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">HTTP/3 alternatives are not authenticated against the origin hostname</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/trillium-client/RUSTSEC-2026-0713.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -3884,7 +6472,7 @@ the &lt;code&gt;hickory&lt;/code&gt; feature and an encrypted DNS resolver confi
 &lt;code&gt;Client::new&lt;/code&gt;, which disables HTTP/3.&lt;/p&gt;
 &lt;p&gt;The certificate must now be valid for the origin. If it isn&apos;t, the client falls back to HTTP/2 or
 HTTP/1.1.&lt;/p&gt;
-&lt;h2&gt;Credit&lt;/h2&gt;
+&lt;h2 id=&quot;user-content-credit&quot;&gt;Credit&lt;a href=&quot;#user-content-credit&quot; aria-label=&quot;Link to heading &apos;Credit&apos;&quot; data-heading-content=&quot;Credit&quot; class=&quot;anchor&quot;&gt;&lt;/a&gt;&lt;/h2&gt;
 &lt;p&gt;Discovered and reported by &lt;a href=&quot;https://uc.surf&quot;&gt;Ugur Celik (ucsurf)&lt;/a&gt;&lt;/p&gt;
 
 
@@ -3893,7 +6481,7 @@ HTTP/1.1.&lt;/p&gt;
 
     
     &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0714: Vulnerability in rusty_paseto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0714.html</id><updated>2026-12-22T12:00:00+00:00</updated><category term="privilege-escalation"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0714.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0714: Vulnerability in rusty_paseto"/><published>2026-12-22T12:00:00+00:00</published><summary xml:lang="en">rusty_paseto could skip exact claim checks when a validator used the same key</summary><content xml:lang="en" type="html">  &lt;article&gt;
+  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0714: Vulnerability in rusty_paseto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0714.html</id><updated>2026-12-22T12:00:00Z</updated><category term="privilege-escalation" /><link href="https://rustsec.org/advisories/RUSTSEC-2026-0714.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0714: Vulnerability in rusty_paseto" /><published>2026-12-22T12:00:00Z</published><summary xml:lang="en">rusty_paseto could skip exact claim checks when a validator used the same key</summary><content xml:lang="en" type="html">  &lt;article&gt;
     
         &lt;span class=&quot;floating-menu&quot;&gt;
           &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/rusty_paseto/RUSTSEC-2026-0714.md&quot;&gt;History&lt;/a&gt; ⋅
@@ -4040,981 +6628,6 @@ could skip an additional exact match on &lt;code&gt;exp&lt;/code&gt; or &lt;code
 &lt;p&gt;The fix enforces validators and exact checks independently. Applications
 that cannot upgrade immediately should verify required claims against the
 authenticated payload before granting access.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0699: Vulnerability in matrix-sdk-crypto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0699.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0699.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0699: Vulnerability in matrix-sdk-crypto"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">Additional unverified keys are allowed in a user identity to act as a master-signing key</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0699.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0699.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0699&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0699
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Additional unverified keys are allowed in a user identity to act as a master-signing key&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk-crypto.html&quot;&gt;matrix-sdk-crypto&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk-crypto&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/verification.html&quot;&gt;#verification&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-88h7-52fr-r3r8&quot;&gt;GHSA-88h7-52fr-r3r8&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys
-during emoji verification, allowing a malicious homeserver to inject an
-additional master signing key (MSK) into the user&apos;s identity, confusing the
-crate into trusting the injected MSK. This can be exploited by the homeserver
-to steal E2EE secrets and access message history in encrypted rooms.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0700: Vulnerability in matrix-sdk-crypto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0700.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0700.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0700: Vulnerability in matrix-sdk-crypto"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">An in-progress emoji (SAS) verification can be replaced with a different one</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0700.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0700.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0700&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0700
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;An in-progress emoji (SAS) verification can be replaced with a different one&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk-crypto.html&quot;&gt;matrix-sdk-crypto&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk-crypto&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/verification.html&quot;&gt;#verification&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-45gv-27rj-p9hg&quot;&gt;GHSA-45gv-27rj-p9hg&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted
-messages to confuse the crate into replacing an already started emoji (SAS)
-verification with a different one. This can in certain circumstances be
-exploited by the homeserver to steal E2EE secrets and access message history
-in encrypted rooms.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0702: Vulnerability in matrix-sdk-crypto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0702.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0702.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0702: Vulnerability in matrix-sdk-crypto"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0702.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0702.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0702&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0702
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk-crypto.html&quot;&gt;matrix-sdk-crypto&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk-crypto&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/cross-signing.html&quot;&gt;#cross-signing&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-f7mj-mq4w-h54w&quot;&gt;GHSA-f7mj-mq4w-h54w&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-
-      
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-    &lt;dl&gt;
-      &lt;dt&gt;Affected Functions&lt;/dt&gt;
-      &lt;dd&gt;Version&lt;/dd&gt;
-      
-      &lt;dt&gt;&lt;code&gt;matrix_sdk_crypto::OlmMachine::import_cross_signing_keys&lt;/code&gt;&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#60;0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-      &lt;dt&gt;&lt;code&gt;matrix_sdk_crypto::store::Store::import_cross_signing_keys&lt;/code&gt;&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#60;0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-    &lt;/dl&gt;
-    
-
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;In matrix-sdk-crypto before 0.20.1, when a user enters their recovery key, the
-server-supplied cryptographic user identity for that user is marked as
-verified, even if no private cross-signing keys were successfully imported from
-secret storage.&lt;/p&gt;
-&lt;p&gt;A malicious homeserver can convince the crate to import a server-controlled
-cryptographic user identity as its own when recovering using a recovery key.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0701: Vulnerability in matrix-sdk-crypto</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0701.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0701.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0701: Vulnerability in matrix-sdk-crypto"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">A malicious homeserver can inject its own master signing key during QR verification of own devices</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0701.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk-crypto/RUSTSEC-2026-0701.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0701&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0701
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;A malicious homeserver can inject its own master signing key during QR verification of own devices&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk-crypto.html&quot;&gt;matrix-sdk-crypto&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk-crypto&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/verification.html&quot;&gt;#verification&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-847h-2gmw-xp5h&quot;&gt;GHSA-847h-2gmw-xp5h&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;In matrix-sdk-crypto before 0.20.1, a malicious homeserver is able to inject
-its own master signing key (MSK) during QR verification of own devices and
-convince the crate to trust it as if it was supplied by the user&apos;s existing
-trusted device. This can be exploited by the homeserver to steal E2EE secrets
-and access message history in encrypted rooms.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0704: Vulnerability in matrix-sdk</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0704.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0704.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0704: Vulnerability in matrix-sdk"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">Messages can be sent unencrypted in a newly created encrypted room</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk/RUSTSEC-2026-0704.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk/RUSTSEC-2026-0704.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0704&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0704
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Messages can be sent unencrypted in a newly created encrypted room&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk.html&quot;&gt;matrix-sdk&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-pmx6-3xfv-mh87&quot;&gt;GHSA-pmx6-3xfv-mh87&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/fe35ad5c8d4cccb0e36cdd69b547e120b21aad4d&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/fe35ad5c8d4cccb0e36cdd69b547e120b21aad4d
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-
-      
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-    &lt;dl&gt;
-      &lt;dt&gt;Affected Functions&lt;/dt&gt;
-      &lt;dd&gt;Version&lt;/dd&gt;
-      
-      &lt;dt&gt;&lt;code&gt;matrix_sdk::Client::create_room&lt;/code&gt;&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#60;0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-    &lt;/dl&gt;
-    
-
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;When creating a room using &lt;code&gt;Client::create_room()&lt;/code&gt; with the &lt;code&gt;m.room.encryption&lt;/code&gt;
-event in the room&apos;s initial state, matrix-sdk before 0.20.1 did not record the
-fact that the room is encrypted locally and instead relied on the homeserver&apos;s
-report of the room&apos;s state. If the server then withheld the
-&lt;code&gt;m.room.encryption&lt;/code&gt; event, the SDK would consider the room to be unencrypted.&lt;/p&gt;
-
-
-    &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
-    license.
-
-    
-    &lt;/p&gt;
-  &lt;/article&gt;</content></entry><entry><title>RUSTSEC-2026-0703: Vulnerability in matrix-sdk</title><id>https://rustsec.org/advisories/RUSTSEC-2026-0703.html</id><updated>2026-12-21T12:00:00+00:00</updated><category term="crypto-failure"/><link href="https://rustsec.org/advisories/RUSTSEC-2026-0703.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0703: Vulnerability in matrix-sdk"/><published>2026-12-21T12:00:00+00:00</published><summary xml:lang="en">Malicious homeservers can exploit in-room verification invites to access encrypted room history</summary><content xml:lang="en" type="html">  &lt;article&gt;
-    
-        &lt;span class=&quot;floating-menu&quot;&gt;
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/commits/main/crates/matrix-sdk/RUSTSEC-2026-0703.md&quot;&gt;History&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://github.com/RustSec/advisory-db/edit/main/crates/matrix-sdk/RUSTSEC-2026-0703.md&quot;&gt;Edit&lt;/a&gt; ⋅
-          &lt;a href=&quot;https://api.osv.dev/v1/vulns/RUSTSEC-2026-0703&quot;&gt;JSON (OSV)&lt;/a&gt;
-        &lt;/span&gt;
-    
-
-    &lt;header&gt;
-      &lt;h1&gt;
-        
-        RUSTSEC-2026-0703
-        
-      &lt;/h1&gt;
-      &lt;span class=&quot;subtitle&quot;&gt;&lt;p&gt;Malicious homeservers can exploit in-room verification invites to access encrypted room history&lt;/p&gt;
-&lt;/span&gt;
-    &lt;/header&gt;
-
-    
-
-    &lt;dl&gt;
-      &lt;dt id=&quot;reported&quot;&gt;Reported&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-17&quot;&gt;
-          December 17, 2026
-        &lt;/time&gt;
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;issued&quot;&gt;Issued&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;time datetime=&quot;2026-12-21&quot;&gt;
-          December 21, 2026
-        &lt;/time&gt;
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;package&quot;&gt;Package&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        
-        &lt;a href=&quot;/packages/matrix-sdk.html&quot;&gt;matrix-sdk&lt;/a&gt;
-           
-          (&lt;a href=&quot;https://crates.io/crates/matrix-sdk&quot;&gt;crates.io&lt;/a&gt;)
-          
-        
-        
-      &lt;/dd&gt;
-
-      &lt;dt id=&quot;type&quot;&gt;Type&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        Vulnerability
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;categories&quot;&gt;Categories&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;a href=&quot;/categories/crypto-failure.html&quot;&gt;crypto-failure&lt;/a&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;keywords&quot;&gt;Keywords&lt;/dt&gt;
-      &lt;dd&gt;
-        
-          &lt;a href=&quot;/keywords/matrix.html&quot;&gt;#matrix&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/e2ee.html&quot;&gt;#e2ee&lt;/a&gt;
-        
-          &lt;a href=&quot;/keywords/verification.html&quot;&gt;#verification&lt;/a&gt;
-        
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;aliases&quot;&gt;Aliases&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;
-            
-            &lt;a href=&quot;https://github.com/advisories/GHSA-5wm5-prvm-whmh&quot;&gt;GHSA-5wm5-prvm-whmh&lt;/a&gt;
-            
-          &lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      &lt;dt id=&quot;details&quot;&gt;References&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-rust-sdk/commit/a9279366ad278dcce35424bf5770a253874ccbc1&quot;&gt;
-              https://github.com/matrix-org/matrix-rust-sdk/commit/a9279366ad278dcce35424bf5770a253874ccbc1
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        
-          &lt;li&gt;
-            &lt;a href=&quot;https://github.com/matrix-org/matrix-spec-proposals/pull/4268&quot;&gt;
-              https://github.com/matrix-org/matrix-spec-proposals/pull/4268
-            &lt;/a&gt;
-          &lt;/li&gt;
-        
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-
-      
-      
-
-      &lt;dt id=&quot;patched&quot;&gt;Patched&lt;/dt&gt;
-      &lt;dd&gt;
-        
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#62;=0.20.1&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-        
-      &lt;/dd&gt;
-
-      
-      &lt;dt id=&quot;unaffected&quot;&gt;Unaffected&lt;/dt&gt;
-      &lt;dd&gt;
-        &lt;ul&gt;
-          
-          &lt;li&gt;&lt;code&gt;&amp;#60;0.12.0&lt;/code&gt;&lt;/li&gt;
-          
-        &lt;/ul&gt;
-      &lt;/dd&gt;
-      
-
-      
-      
-    &lt;/dl&gt;
-
-    
-    
-
-    &lt;h3 id=&quot;description&quot;&gt;Description&lt;/h3&gt;
-    &lt;p&gt;Requesting verification of another user may cause matrix-sdk to automatically
-create a room and invite that user to it. In versions before 0.20.1, a
-malicious homeserver could trick the SDK into inviting that user to an existing
-room instead. In combination with MSC4268: Sharing room keys for past messages,
-this could disclose the history of an encrypted room to the malicious
-homeserver.&lt;/p&gt;
-&lt;p&gt;Clients are affected if history sharing on invite is enabled, which is the
-default since 0.17.0 and opt-in since 0.12.0, and the user requests a
-verification with another user. History sharing on invite can be disabled with
-&lt;code&gt;ClientBuilder::with_enable_share_history_on_invite(false)&lt;/code&gt;, which also
-disables history sharing for explicit invites.&lt;/p&gt;
 
 
     &lt;p id=&quot;license&quot; class=&quot;license&quot;&gt;Advisory available under &lt;a href=&quot;https://spdx.org/licenses/CC0-1.0.html&quot;&gt;CC0-1.0&lt;/a&gt;
