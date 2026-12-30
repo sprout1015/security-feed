@@ -1,0 +1,15 @@
+--- yesterday
++++ 2026-12-31
+@@ -33,4 +33,5 @@
+ <https://docs.djangoproject.com/en/1.9/releases/security/> 1.9
+ <https://docs.djangoproject.com/en/1.8/releases/security/> 1.8
++Contents
+ Archive of security issues <#archive-of-security-issues> ¶
+ Django’s development team is strongly committed to responsible
+@@ -1176,5 +1177,5 @@
+ Additional Information
+ Support Django!
+-Josh Smeaton donated to the Django Software Foundation to support Django development. Donate today!
++Will donated to the Django Software Foundation to support Django development. Donate today!
+ Contents
+ Archive of security issues

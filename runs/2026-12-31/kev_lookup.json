@@ -1,0 +1,10 @@
+{
+  "count": 4,
+  "kev_listed": 0,
+  "cves": {
+    "CVE-2025-71507": null,
+    "CVE-2026-144776": null,
+    "CVE-2026-161750": null,
+    "CVE-2026-162207": null
+  }
+}

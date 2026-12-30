@@ -1,0 +1,401 @@
+--- yesterday
++++ 2026-12-31
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-29T12:00:00Z</updated>
++<updated>2026-12-30T12:00:00Z</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,82 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html" />
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0742: http-types is unmaintained</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0742.html</id>
++<updated>2026-12-30T12:00:00Z</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0742.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0742: http-types is unmaintained" />
++<published>2026-12-30T12:00:00Z</published>
++<summary xml:lang="en">`http-types` is unmaintained</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/http-types/RUSTSEC-2026-0742.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/http-types/RUSTSEC-2026-0742.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0742">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0742
++</h1>
++<span class="subtitle">
++<p>
++<code>http-types</code> is unmaintained</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-06-01">
++June 1, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-30">
++December 30, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/http-types.html">http-types</a>
++(<a href="https://crates.io/crates/http-types">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++<span class="tag info">INFO</span>
++Unmaintained
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/http-rs/http-types/issues/534#issuecomment-4594751376">
++https://github.com/http-rs/http-types/issues/534#issuecomment-4594751376
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++no patched versions
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>The <code>http-types</code> crate is no longer actively maintained.</p>
++<p>Users should consider migrating to the <a href="https://crates.io/crates/http">
++<code>http</code>
++</a>
++crate for core HTTP types and <a href="https://crates.io/crates/headers">
++<code>headers</code>
++</a>
++for typed HTTP headers.</p>
++<p>Neither is a drop-in replacement. Additional dependencies may be
++required depending on the functionality used.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
+ <entry>
+ <title>RUSTSEC-2026-0730: Vulnerability in tiny_http</title>
+@@ -842,4 +920,280 @@
+ (<a href="https://github.com/0xleonvibe">0xleonvibe</a>), and <a href="https://x.com/realG14pppp">Giap Vu</a> from
+ <a href="https://zksecurity.xyz/">zkSecurity</a>.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0740: Vulnerability in zbus</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0740.html</id>
++<updated>2026-12-29T12:00:00Z</updated>
++<category term="denial-of-service" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0740.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0740: Vulnerability in zbus" />
++<published>2026-12-29T12:00:00Z</published>
++<summary xml:lang="en">One message can cut a program off from D-Bus or use up its memory</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0740.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zbus/RUSTSEC-2026-0740.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0740">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0740
++</h1>
++<span class="subtitle">
++<p>One message can cut a program off from D-Bus or use up its memory</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/zbus.html">zbus</a>
++(<a href="https://crates.io/crates/zbus">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/dbus.html">#dbus</a>
++<a href="/keywords/ipc.html">#ipc</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/z-galaxy/zbus/pull/2272">
++https://github.com/z-galaxy/zbus/pull/2272
++</a>
++</li>
++<li>
++<a href="https://github.com/z-galaxy/zbus/pull/2273">
++https://github.com/z-galaxy/zbus/pull/2273
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.5 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>^5.19.2</code>
++</li>
++<li>
++<code>&#62;=6.10.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>On a bus, a single message from any peer that may send messages to a program can do one of these to
++affected versions of <code>zbus</code>:</p>
++<ul>
++<li>Make a service use up to 3 GiB of memory, through a method call of 1 MiB (zbus 5 and 6).</li>
++<li>End the program's connection to the bus, if the bus passes on a message that <code>zbus</code> finds
++invalid. dbus-daemon passes on some of them. A service then answers no more calls.</li>
++<li>Cause a panic, if the program converts a structure to a type with more fields.</li>
++</ul>
++<p>On a system bus, any local user who may send messages to a service can do this, even if the service
++runs as root.</p>
++<p>The peer of a peer-to-peer connection can also end the connection with a message of an unknown
++type, cause panics in <code>zbus</code> itself, and use up memory during the handshake.</p>
++<p>Fixed versions ignore such messages and return errors instead of panicking. They also limit the
++memory that a message and a handshake take. A service that can't upgrade yet can exit when
++<code>zbus::Connection::closed()</code> (available since zbus 5.18) returns, so that systemd restarts it. There
++is no workaround for the memory.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0741: Vulnerability in zvariant</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0741.html</id>
++<updated>2026-12-29T12:00:00Z</updated>
++<category term="denial-of-service" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0741.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0741: Vulnerability in zvariant" />
++<published>2026-12-29T12:00:00Z</published>
++<summary xml:lang="en">Untrusted data can use up memory or cause a panic</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zvariant/RUSTSEC-2026-0741.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zvariant/RUSTSEC-2026-0741.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0741">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0741
++</h1>
++<span class="subtitle">
++<p>Untrusted data can use up memory or cause a panic</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-29">
++December 29, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/zvariant.html">zvariant</a>
++(<a href="https://crates.io/crates/zvariant">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/dbus.html">#dbus</a>
++<a href="/keywords/gvariant.html">#gvariant</a>
++<a href="/keywords/serialization.html">#serialization</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/z-galaxy/zbus/pull/2273">
++https://github.com/z-galaxy/zbus/pull/2273
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.5 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=5.15.2</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In <code>zvariant</code> 5.0.0 to 5.15.1, each container in a deserialized <code>Value</code> holds a copy of its own
++signature. So 1 MiB of data with many small containers can take up 1 GiB of memory.</p>
++<p>Versions before 5.15.2 also panic on some conversions. An example is that of a <code>Structure</code> to a type
++with more fields, such as a tuple. How many fields a deserialized <code>Structure</code> has depends on the
++data.</p>
++<p>In fixed versions, the containers share one signature, and such a conversion returns an error.
++Programs that use <code>zvariant</code> through <code>zbus</code> 5 get the fixes with <code>zbus</code> 5.19.2.</p>
+ <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+ license.
+@@ -3429,1276 +3783,3 @@
+ </content>
+ </entry>
+-<entry>
+-<title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title>
+-<id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id>
+-<updated>2026-12-22T12:00:00Z</updated>
+-<category term="memory-corruption" />
+-<category term="code-execution" />
+-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys" />
+-<published>2026-12-22T12:00:00Z</published>
+-<summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary>
+-<content xml:lang="en" type="html">
+-<article>
+-<span class="floating-menu">
+-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">History</a> ⋅
+-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">Edit</a> ⋅
+-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0709">JSON (OSV)</a>
+-</span>
+-<header>
+-<h1>
+-RUSTSEC-2026-0709
+-</h1>
+-<span class="subtitle">
+-<p>
+-<code>rquickjs-sys</code> before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</p>
+-</span>
+... (1250줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

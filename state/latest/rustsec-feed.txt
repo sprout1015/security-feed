@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-12-29T12:00:00Z</updated>
+<updated>2026-12-30T12:00:00Z</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,84 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml" />
 <link href="https://rustsec.org/" rel="alternate" type="text/html" />
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2026-0742: http-types is unmaintained</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0742.html</id>
+<updated>2026-12-30T12:00:00Z</updated>
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0742.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0742: http-types is unmaintained" />
+<published>2026-12-30T12:00:00Z</published>
+<summary xml:lang="en">`http-types` is unmaintained</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/http-types/RUSTSEC-2026-0742.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/http-types/RUSTSEC-2026-0742.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0742">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0742
+</h1>
+<span class="subtitle">
+<p>
+<code>http-types</code> is unmaintained</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-06-01">
+June 1, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-30">
+December 30, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/http-types.html">http-types</a>
+(<a href="https://crates.io/crates/http-types">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unmaintained
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/http-rs/http-types/issues/534#issuecomment-4594751376">
+https://github.com/http-rs/http-types/issues/534#issuecomment-4594751376
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+no patched versions
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>The <code>http-types</code> crate is no longer actively maintained.</p>
+<p>Users should consider migrating to the <a href="https://crates.io/crates/http">
+<code>http</code>
+</a>
+crate for core HTTP types and <a href="https://crates.io/crates/headers">
+<code>headers</code>
+</a>
+for typed HTTP headers.</p>
+<p>Neither is a drop-in replacement. Additional dependencies may be
+required depending on the functionality used.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0730: Vulnerability in tiny_http</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0730.html</id>
@@ -841,6 +919,282 @@ ChainSecurity, <a href="https://x.com/gosasu1">sangsoo-osec</a> from <a href="ht
 <a href="https://github.com/0xradarapp">0xradarapp</a>, <a href="https://github.com/0xalpharush">0xalpharush</a>, Leon
 (<a href="https://github.com/0xleonvibe">0xleonvibe</a>), and <a href="https://x.com/realG14pppp">Giap Vu</a> from
 <a href="https://zksecurity.xyz/">zkSecurity</a>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0740: Vulnerability in zbus</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0740.html</id>
+<updated>2026-12-29T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0740.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0740: Vulnerability in zbus" />
+<published>2026-12-29T12:00:00Z</published>
+<summary xml:lang="en">One message can cut a program off from D-Bus or use up its memory</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0740.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zbus/RUSTSEC-2026-0740.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0740">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0740
+</h1>
+<span class="subtitle">
+<p>One message can cut a program off from D-Bus or use up its memory</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-29">
+December 29, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-29">
+December 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/zbus.html">zbus</a>
+(<a href="https://crates.io/crates/zbus">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/dbus.html">#dbus</a>
+<a href="/keywords/ipc.html">#ipc</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/z-galaxy/zbus/pull/2272">
+https://github.com/z-galaxy/zbus/pull/2272
+</a>
+</li>
+<li>
+<a href="https://github.com/z-galaxy/zbus/pull/2273">
+https://github.com/z-galaxy/zbus/pull/2273
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>^5.19.2</code>
+</li>
+<li>
+<code>&#62;=6.10.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>On a bus, a single message from any peer that may send messages to a program can do one of these to
+affected versions of <code>zbus</code>:</p>
+<ul>
+<li>Make a service use up to 3 GiB of memory, through a method call of 1 MiB (zbus 5 and 6).</li>
+<li>End the program's connection to the bus, if the bus passes on a message that <code>zbus</code> finds
+invalid. dbus-daemon passes on some of them. A service then answers no more calls.</li>
+<li>Cause a panic, if the program converts a structure to a type with more fields.</li>
+</ul>
+<p>On a system bus, any local user who may send messages to a service can do this, even if the service
+runs as root.</p>
+<p>The peer of a peer-to-peer connection can also end the connection with a message of an unknown
+type, cause panics in <code>zbus</code> itself, and use up memory during the handshake.</p>
+<p>Fixed versions ignore such messages and return errors instead of panicking. They also limit the
+memory that a message and a handshake take. A service that can't upgrade yet can exit when
+<code>zbus::Connection::closed()</code> (available since zbus 5.18) returns, so that systemd restarts it. There
+is no workaround for the memory.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0741: Vulnerability in zvariant</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0741.html</id>
+<updated>2026-12-29T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0741.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0741: Vulnerability in zvariant" />
+<published>2026-12-29T12:00:00Z</published>
+<summary xml:lang="en">Untrusted data can use up memory or cause a panic</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zvariant/RUSTSEC-2026-0741.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zvariant/RUSTSEC-2026-0741.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0741">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0741
+</h1>
+<span class="subtitle">
+<p>Untrusted data can use up memory or cause a panic</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-29">
+December 29, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2026-12-29">
+December 29, 2026
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/zvariant.html">zvariant</a>
+(<a href="https://crates.io/crates/zvariant">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/dbus.html">#dbus</a>
+<a href="/keywords/gvariant.html">#gvariant</a>
+<a href="/keywords/serialization.html">#serialization</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/z-galaxy/zbus/pull/2273">
+https://github.com/z-galaxy/zbus/pull/2273
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=5.15.2</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>In <code>zvariant</code> 5.0.0 to 5.15.1, each container in a deserialized <code>Value</code> holds a copy of its own
+signature. So 1 MiB of data with many small containers can take up 1 GiB of memory.</p>
+<p>Versions before 5.15.2 also panic on some conversions. An example is that of a <code>Structure</code> to a type
+with more fields, such as a tuple. How many fields a deserialized <code>Structure</code> has depends on the
+data.</p>
+<p>In fixed versions, the containers share one signature, and such a conversion returns an error.
+Programs that use <code>zvariant</code> through <code>zbus</code> 5 get the fixes with <code>zbus</code> 5.19.2.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>
@@ -3422,1279 +3776,6 @@ type contains an enum,</li>
 <code>Dataset::fill_value</code>,</li>
 <li>formatting a <code>Datatype</code> with <code>Debug</code>.</li>
 </ul>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0709: Vulnerability in rquickjs-sys</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0709.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="memory-corruption" />
-<category term="code-execution" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0709.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0709: Vulnerability in rquickjs-sys" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rquickjs-sys/RUSTSEC-2026-0709.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0709">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0709
-</h1>
-<span class="subtitle">
-<p>
-<code>rquickjs-sys</code> before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-21">
-December 21, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/rquickjs-sys.html">rquickjs-sys</a>
-(<a href="https://crates.io/crates/rquickjs-sys">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/memory-corruption.html">memory-corruption</a>
-</li>
-<li>
-<a href="/categories/code-execution.html">code-execution</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/quickjs.html">#quickjs</a>
-<a href="/keywords/javascript.html">#javascript</a>
-<a href="/keywords/use-after-free.html">#use-after-free</a>
-<a href="/keywords/sandbox-escape.html">#sandbox-escape</a>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/issues/2051">
-https://github.com/quickjs-ng/quickjs/issues/2051
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/b15a5f1">
-https://github.com/quickjs-ng/quickjs/commit/b15a5f1
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/b3f3934">
-https://github.com/quickjs-ng/quickjs/commit/b3f3934
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/9520aeb">
-https://github.com/quickjs-ng/quickjs/commit/9520aeb
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/691775b">
-https://github.com/quickjs-ng/quickjs/commit/691775b
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/4589fdb">
-https://github.com/quickjs-ng/quickjs/commit/4589fdb
-</a>
-</li>
-<li>
-<a href="https://github.com/quickjs-ng/quickjs/commit/16ae782">
-https://github.com/quickjs-ng/quickjs/commit/16ae782
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.15.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>
-<code>rquickjs-sys</code> vendors the quickjs-ng C sources rather than linking a system
-library. Versions before 0.15.0 vendor an untagged upstream snapshot that
-predates a batch of memory-safety fixes landed upstream on 2026-11-15, and are
-affected by all of them.</p>
-<p>In 0.14.0 the vendored tree is upstream commit <code>3a50dc5</code> (2026-09-13), which can
-be confirmed by hashing the vendored source:</p>
-<pre>
-<code>$ git -C quickjs-ng hash-object rquickjs-sys-0.14.0/quickjs/quickjs.c
-508a3ca0843169eaea11837bce8046edc50aad1b
-$ git -C quickjs-ng rev-parse 3a50dc5:quickjs.c
-508a3ca0843169eaea11837bce8046edc50aad1b
-</code>
-</pre>
-<p>The bundled <code>quickjs.h</code> in that version reports <code>QJS_VERSION</code> 0.16.2, which does
-not correspond to the vendored tree. Auditing exposure by that reported version
-gives a wrong answer: no published quickjs-ng advisory matches 0.16.2, while the
-vendored snapshot is in fact affected by the issues below.</p>
-<p>The following upstream fixes are absent from the snapshot vendored by 0.14.0.
-Each was verified to reproduce against it, by building the vendored sources with
-<code>-DQJS_ENABLE_ASAN=ON</code> and running upstream's own regression tests:</p>
-<table>
-<thead>
-<tr>
-<th>upstream fix</th>
-<th>issue</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<code>b15a5f1</code>
-</td>
-<td>use-after-free in <code>Map.prototype.clear</code> and <code>Set.prototype.clear</code>
-</td>
-</tr>
-<tr>
-<td>
-<code>b3f3934</code>
-</td>
-<td>use-after-free in <code>FinalizationRegistry.prototype.unregister</code>
-</td>
-</tr>
-<tr>
-<td>
-<code>9520aeb</code>
-</td>
-<td>use-after-free of a generator captured during its prologue</td>
-</tr>
-<tr>
-<td>
-<code>691775b</code>
-</td>
-<td>out-of-bounds <code>var_refs</code> read, direct <code>eval</code> past 65535 closure variables</td>
-</tr>
-<tr>
-<td>
-<code>4589fdb</code>
-</td>
-<td>invalid variable index, direct <code>eval</code> in an empty argument scope</td>
-</tr>
-<tr>
-<td>
-<code>16ae782</code>
-</td>
-<td>heap buffer overflow, long substring interned as an atom</td>
-</tr>
-</tbody>
-</table>
-<p>The first two are reachable from under 300 bytes of ordinary JavaScript, with no
-<code>eval</code>, no typed arrays and no <code>SharedArrayBuffer</code>. Both reach a <code>list_del()</code> on
-freed memory, where the <code>prev</code> and <code>next</code> operands are read out of the freed
-allocation; if that allocation is reclaimed with attacker-controlled contents,
-this writes a chosen pointer to a chosen address rather than merely crashing.</p>
-<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor">
-</a>
-</h2>
-<p>This matters most to embedders that evaluate untrusted or model-generated
-JavaScript in-process. <code>rquickjs</code> can be configured with no host access at all —
-no <code>std</code>, no <code>os</code>, no module loader, no host functions, and limits on steps,
-memory, stack and time — but that configuration is enforced by the engine's own
-memory safety. A memory-corruption bug in the engine is therefore a full escape
-for such an embedder, giving native code execution in the host process, not a
-contained fault.</p>
-<p>Bugs of this class, in the snapshot vendored by 0.14.0, were exploited in the
-wild against a production service in December 2026, reaching native code
-execution in the host process. The specific bug used is not known: the payload
-was not retained.</p>
-<h2 id="user-content-mitigation">Mitigation<a href="#user-content-mitigation" aria-label="Link to heading 'Mitigation'" data-heading-content="Mitigation" class="anchor">
-</a>
-</h2>
-<p>Upgrade to <code>rquickjs-sys</code> 0.15.0 or later, which vendors a snapshot containing
-all six fixes. Note that the upstream fixes are not present in any tagged
-quickjs-ng release either, including <code>v0.18.0</code>, so embedders linking a system
-quickjs-ng built from a release tarball remain affected.</p>
-<p>Embedders that cannot upgrade and that evaluate untrusted JavaScript should run
-the engine outside the host process, so that corrupting engine memory does not
-compromise the host.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0710: Vulnerability in orion</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0710.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="crypto-failure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0710.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0710: Vulnerability in orion" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0710.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/orion/RUSTSEC-2026-0710.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0710">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0710
-</h1>
-<span class="subtitle">
-<p>LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-19">
-December 19, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/orion.html">orion</a>
-(<a href="https://crates.io/crates/orion">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/crypto-failure.html">crypto-failure</a>
-</li>
-</ul>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-43q9-cfqw-qrgw">GHSA-43q9-cfqw-qrgw</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b">
-https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.18.2</code>
-</li>
-</ul>
-</dd>
-<dt>Affected Architectures</dt>
-<dd>
-<ul>
-<li>
-<code>x86_64</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor">
-</a>
-</h2>
-<p>LLVM introduces conditional jumps in the ML-DSA <code>FieldElement::decompose()</code> logic. This can leak information about the signing key.</p>
-<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor">
-</a>
-</h2>
-<p>The variable-time jumps have been observed for ML-DSA on <code>x86_64-unknown-linux-gnu</code>.</p>
-<p>The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets. The practicality of exploiting the leakage depends on the compiler, target CPU used and how &quot;close&quot; to the process using the vulnerable functions the attacker is.</p>
-<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor">
-</a>
-</h2>
-<p>Upgrade to <code>v0.18.2</code>. <code>FieldElement::decompose()</code> has been re-written to take conditional-move/jump ops availability into account.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0705: Vulnerability in orion</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0705.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="crypto-failure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0705.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0705: Vulnerability in orion" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">Variable-time conditional-select for X25519 on some platforms</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/orion/RUSTSEC-2026-0705.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/orion/RUSTSEC-2026-0705.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0705">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0705
-</h1>
-<span class="subtitle">
-<p>Variable-time conditional-select for X25519 on some platforms</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-19">
-December 19, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/orion.html">orion</a>
-(<a href="https://crates.io/crates/orion">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/crypto-failure.html">crypto-failure</a>
-</li>
-</ul>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-vqwq-233m-mhm2">GHSA-vqwq-233m-mhm2</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/orion-rs/orion/commit/9aaadcc313dc24f0d3ca822f2ec3cc5e83285dcc">
-https://github.com/orion-rs/orion/commit/9aaadcc313dc24f0d3ca822f2ec3cc5e83285dcc
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.18.2</code>
-</li>
-</ul>
-</dd>
-<dt>Affected Architectures</dt>
-<dd>
-<ul>
-<li>
-<code>riscv64</code>
-</li>
-<li>
-<code>powerpc64</code>
-</li>
-<li>
-<code>s390x</code>
-</li>
-<li>
-<code>riscv32</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<h2 id="user-content-summary">Summary<a href="#user-content-summary" aria-label="Link to heading 'Summary'" data-heading-content="Summary" class="anchor">
-</a>
-</h2>
-<p>On platforms that do not support conditional-move/select, LLVM introduces variable-time code into <code>fiat-crypto</code>-provided <code>FieldElement::conditional_swap()</code> logic.</p>
-<h2 id="user-content-impact">Impact<a href="#user-content-impact" aria-label="Link to heading 'Impact'" data-heading-content="Impact" class="anchor">
-</a>
-</h2>
-<p>The leakage this LLVM optimization introduces could enable recovery of cryptographic secrets.</p>
-<p>The practicality of exploiting the leakage depends on the compiler, target CPU used and how &quot;close&quot; to the process using the vulnerable functions the attacker is.</p>
-<h2 id="user-content-resolution">Resolution<a href="#user-content-resolution" aria-label="Link to heading 'Resolution'" data-heading-content="Resolution" class="anchor">
-</a>
-</h2>
-<p>Upgrade to <code>v0.18.2</code>. <code>FieldElement::conditional_swap()</code> has been re-written to take conditional-move/jump ops availability into account.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0711: Unsoundness in cdshealpix</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0711.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="memory-exposure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0711.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0711: Unsoundness in cdshealpix" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/cdshealpix/RUSTSEC-2026-0711.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/cdshealpix/RUSTSEC-2026-0711.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0711">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0711
-</h1>
-<span class="subtitle">
-<p>
-<code>MomSliceImpl::get_copy_of_overlapped_cells</code> reads out of bounds for a query at or before the first entry</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-11-23">
-November 23, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/cdshealpix.html">cdshealpix</a>
-(<a href="https://crates.io/crates/cdshealpix">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-<span class="tag info">INFO</span>
-Unsound
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/memory-exposure.html">memory-exposure</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/out-of-bounds.html">#out-of-bounds</a>
-<a href="/keywords/integer-overflow.html">#integer-overflow</a>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/cds-astro/cds-healpix-rust/issues/37">
-https://github.com/cds-astro/cds-healpix-rust/issues/37
-</a>
-</li>
-<li>
-<a href="https://github.com/cds-astro/cds-healpix-rust/commit/1c4e1c7613ba1bfa50c69d0bc5d2dd58b045897e">
-https://github.com/cds-astro/cds-healpix-rust/commit/1c4e1c7613ba1bfa50c69d0bc5d2dd58b045897e
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.10.3</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;0.9.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<dl>
-<dt>Affected Functions</dt>
-<dd>Version</dd>
-<dt>
-<code>cdshealpix::nested::map::mom::impls::bslice::MomSliceImpl::get_copy_of_overlapped_cells</code>
-</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.9.0, &#60;0.10.3</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>In affected versions, <code>MomSliceImpl</code>, the MOM implementation that reads <code>(zuniq, value)</code> entries
-directly from a byte slice, implemented <code>Mom::get_copy_of_overlapped_cells</code> by extending the
-position found by a binary search to the left while <code>range.start - 1 &gt; 0</code>.</p>
-<p>When the binary search returned position 0, because the queried cell was the first entry or
-sorted before it, or because the MOM was empty, <code>range.start - 1</code> wrapped around in builds
-without overflow checks, such as the default release profile. The method then read the hash at
-index <code>usize::MAX</code> with a helper that built a slice with <code>slice::from_raw_parts</code> without checking
-the index, so it read the bytes of a nonexistent entry located just before the start of the byte
-slice. In builds with overflow checks the subtraction panicked instead.</p>
-<p>Within cdshealpix, <code>get_copy_of_overlapped_cells</code> was not called, so only code calling it on a
-<code>MomSliceImpl</code> was affected. This includes MOMs read from FITS files, since
-<code>FitsMMappedCIndex::get_mom</code> returns a <code>MomSliceImpl</code>.</p>
-<p>The flaw was corrected by checking <code>range.start &gt; 0</code> before subtracting.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0712: Vulnerability in maxminddb</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0712.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="denial-of-service" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0712.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0712: Vulnerability in maxminddb" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">Denial of service from excessive data expansion when decoding a crafted database</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/maxminddb/RUSTSEC-2026-0712.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/maxminddb/RUSTSEC-2026-0712.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0712">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0712
-</h1>
-<span class="subtitle">
-<p>Denial of service from excessive data expansion when decoding a crafted database</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-09-11">
-September 11, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/maxminddb.html">maxminddb</a>
-(<a href="https://crates.io/crates/maxminddb">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/denial-of-service.html">denial-of-service</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/mmdb.html">#mmdb</a>
-<a href="/keywords/resource-exhaustion.html">#resource-exhaustion</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-hj94-g986-h9r7">GHSA-hj94-g986-h9r7</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/oschwald/maxminddb-rust/pull/125">
-https://github.com/oschwald/maxminddb-rust/pull/125
-</a>
-</li>
-<li>
-<a href="https://github.com/oschwald/maxminddb-rust/releases/tag/v0.31.0">
-https://github.com/oschwald/maxminddb-rust/releases/tag/v0.31.0
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.31.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>A crafted MaxMind DB file can make <code>maxminddb</code> use excessive CPU and memory
-when it decodes a record or metadata. Pointers in the file can refer to the
-same data many times, and affected versions expand every reference. A file
-smaller than 1 KB can hang a lookup or exhaust memory.</p>
-<p>An attacker must be able to supply or replace a database that the application
-opens. Decoding into the built-in GeoIP2 types does not avoid the problem.</p>
-<p>Version 0.31.0 limits the number of values and the amount of string and byte
-data decoded in one operation. It returns <code>MaxMindDbError::ResourceLimit</code> when
-a database exceeds a limit.</p>
-<p>If you cannot upgrade, open only database files from trusted sources.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0706: Unsoundness in git2</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0706.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0706.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0706: Unsoundness in git2" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">Potential undefined behavior when calling DiffBinaryFile::data()</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/git2/RUSTSEC-2026-0706.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/git2/RUSTSEC-2026-0706.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0706">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0706
-</h1>
-<span class="subtitle">
-<p>Potential undefined behavior when calling DiffBinaryFile::data()</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-06-12">
-June 12, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/git2.html">git2</a>
-(<a href="https://crates.io/crates/git2">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-<span class="tag info">INFO</span>
-Unsound
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/git2.html">#git2</a>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/rust-lang/git2-rs/pull/1279">
-https://github.com/rust-lang/git2-rs/pull/1279
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.22.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>Git diffs with binary file changes do not always include the raw data of such changes, but sometimes just report <em>that</em> a change was made (e.g. with a line <code>Binary files /dev/null and b/binary.pdf differ</code> for a new file addition). When examining such a diff, <code>DiffBinaryFile::data()</code> caused git2 to pass a null pointer to the unsafe function <code>slice::from_raw_parts()</code>. Based on the safety section documentation of function, data must be non-null even for slices of length zero. Thus, the use of a null pointer leads to undefined behavior.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0707: Vulnerability in fips204</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0707.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="crypto-failure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0707.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0707: Vulnerability in fips204" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">Compiler-introduced branches on secret coefficients on some targets</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/fips204/RUSTSEC-2026-0707.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/fips204/RUSTSEC-2026-0707.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0707">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0707
-</h1>
-<span class="subtitle">
-<p>Compiler-introduced branches on secret coefficients on some targets</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-20">
-December 20, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/fips204.html">fips204</a>
-(<a href="https://crates.io/crates/fips204">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/crypto-failure.html">crypto-failure</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/ml-dsa.html">#ml-dsa</a>
-<a href="/keywords/constant-time.html">#constant-time</a>
-<a href="/keywords/timing.html">#timing</a>
-<a href="/keywords/side-channel.html">#side-channel</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-p9j3-gfcv-m6fg">GHSA-p9j3-gfcv-m6fg</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/integritychain/fips204/commit/6fef3ae2655bf20bd285be68ba2b516e07c99e08">
-https://github.com/integritychain/fips204/commit/6fef3ae2655bf20bd285be68ba2b516e07c99e08
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>3.7 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>Low</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.5.2</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>Before 0.5.2, on some targets the compiler turned sign masks on secret coefficients, and the
-absolute values taken in bit packing, into branches. Affected builds that were found: Cortex-M0,
-M0+ and M23, big-endian PowerPC, s390x, RISC-V, i586, and Cortex-M3 and M4 with rustc 1.85 or
-1.90 at opt-level <code>s</code> or <code>z</code>. Signing ran this code on all of them, and on some also private-key
-serialization, <code>get_public_key</code> and key generation, so their timing could depend on values
-derived from the private key.</p>
-<p>The timing was not measured and no attack is known. Release builds for x86_64, aarch64, i686,
-armv7 and little-endian 64-bit PowerPC showed none of these branches, and none for Cortex-M3,
-M4, M33 or wasm32 with rustc 1.100.</p>
-<p>Fixed in 0.5.2, which hides the masks from the optimizer with <code>core::hint::black_box</code>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0708: Vulnerability in starship</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0708.html</id>
-<updated>2026-12-29T12:00:00Z</updated>
-<category term="code-execution" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0708.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0708: Vulnerability in starship" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">Starship executes repository code during Erlang, Elixir, and Nimble version detection</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/starship/RUSTSEC-2026-0708.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/starship/RUSTSEC-2026-0708.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0708">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0708
-</h1>
-<span class="subtitle">
-<p>Starship executes repository code during Erlang, Elixir, and Nimble version detection</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-19">
-December 19, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-<time datetime="2026-12-29">
-(last modified: December 29, 2026)
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/starship.html">starship</a>
-(<a href="https://crates.io/crates/starship">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/code-execution.html">code-execution</a>
-</li>
-</ul>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-m9f3-8c77-j6v5">GHSA-m9f3-8c77-j6v5</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/starship/starship/commit/121b0d7259c3e4ba177d97e7da24a9b1abb2f388">
-https://github.com/starship/starship/commit/121b0d7259c3e4ba177d97e7da24a9b1abb2f388
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.8 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Local</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>Required</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>High</dd>
-<dt>Integrity Impact</dt>
-<dd>High</dd>
-<dt>Availability Impact</dt>
-<dd>High</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H">CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=1.28.1</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;0.37.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>While rendering the default prompt, Starship's <code>elixir</code>, <code>erlang</code>, and <code>package</code> modules ran external version probes from the repository's current directory. On Erlang/OTP 28 and older, <code>erl</code> and <code>elixir</code> load <code>maps.beam</code> from the current directory before the standard library, allowing a repository's <code>-on_load</code> function to execute code. When a <code>.nimble</code> file was present, the <code>package</code> module ran <code>nimble dump --json</code>, which evaluates NimScript <code>exec</code> statements.</p>
-<p>The <code>elixir</code> probe was introduced in 0.37.1, <code>erlang</code> in 0.41.0, and Nimble detection in 0.54.0; all three modules are enabled by default. Starship 1.28.1 runs Erlang and Elixir version probes in a fresh empty temporary directory and parses <code>.nimble</code> versions directly without invoking <code>nimble</code>.</p>
-<p>Reported by <a href="https://github.com/oz9un">oz9un</a>. Fix developed by <a href="https://github.com/davidkna">davidkna</a>.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC-BY-4.0.html">CC-BY-4.0</a>
-license.
-Source: <a href="https://github.com/starship/starship/commit/121b0d7259c3e4ba177d97e7da24a9b1abb2f388">https://github.com/starship/starship/commit/121b0d7259c3e4ba177d97e7da24a9b1abb2f388</a>
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0713: Vulnerability in trillium-client</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0713.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="crypto-failure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0713.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0713: Vulnerability in trillium-client" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">HTTP/3 alternatives are not authenticated against the origin hostname</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/trillium-client/RUSTSEC-2026-0713.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/trillium-client/RUSTSEC-2026-0713.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0713">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0713
-</h1>
-<span class="subtitle">
-<p>HTTP/3 alternatives are not authenticated against the origin hostname</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-21">
-December 21, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/trillium-client.html">trillium-client</a>
-(<a href="https://crates.io/crates/trillium-client">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/crypto-failure.html">crypto-failure</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/http3.html">#http3</a>
-<a href="/keywords/tls.html">#tls</a>
-<a href="/keywords/alt-svc.html">#alt-svc</a>
-<a href="/keywords/certificate-validation.html">#certificate-validation</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-wx7m-jcj4-mpg3">GHSA-wx7m-jcj4-mpg3</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/trillium-rs/trillium/commit/dd9eeb1487ef18add8a1e9e9b940906f18b53b63">
-https://github.com/trillium-rs/trillium/commit/dd9eeb1487ef18add8a1e9e9b940906f18b53b63
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>7.4 <span class="tag high">
-HIGH
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>High</dd>
-<dt>Integrity Impact</dt>
-<dd>High</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.8.5, &#60;0.9.0</code>
-</li>
-<li>
-<code>&#62;=0.9.25</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;0.7.0-rc.1</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>When an HTTP/3-enabled client followed an <code>Alt-Svc</code> header or DNS HTTPS record to a different host,
-it validated the server's TLS certificate against that host's name instead of the origin's. A server
-with a valid certificate for only its own name could therefore impersonate the origin, reading
-requests and forging responses.</p>
-<p>An attacker needs control over an <code>Alt-Svc</code> header on a response from the origin or, from 0.9.6 with
-the <code>hickory</code> feature and an encrypted DNS resolver configured, over the origin's DNS HTTPS record.</p>
-<p>Only clients built with <code>Client::new_with_quic</code> are affected. If you cannot upgrade, use
-<code>Client::new</code>, which disables HTTP/3.</p>
-<p>The certificate must now be valid for the origin. If it isn't, the client falls back to HTTP/2 or
-HTTP/1.1.</p>
-<h2 id="user-content-credit">Credit<a href="#user-content-credit" aria-label="Link to heading 'Credit'" data-heading-content="Credit" class="anchor">
-</a>
-</h2>
-<p>Discovered and reported by <a href="https://uc.surf">Ugur Celik (ucsurf)</a>
-</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0714: Vulnerability in rusty_paseto</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0714.html</id>
-<updated>2026-12-22T12:00:00Z</updated>
-<category term="privilege-escalation" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0714.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0714: Vulnerability in rusty_paseto" />
-<published>2026-12-22T12:00:00Z</published>
-<summary xml:lang="en">rusty_paseto could skip exact claim checks when a validator used the same key</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rusty_paseto/RUSTSEC-2026-0714.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rusty_paseto/RUSTSEC-2026-0714.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0714">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0714
-</h1>
-<span class="subtitle">
-<p>rusty_paseto could skip exact claim checks when a validator used the same key</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-20">
-December 20, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-22">
-December 22, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/rusty_paseto.html">rusty_paseto</a>
-(<a href="https://crates.io/crates/rusty_paseto">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/privilege-escalation.html">privilege-escalation</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/paseto.html">#paseto</a>
-<a href="/keywords/claims.html">#claims</a>
-<a href="/keywords/authorization.html">#authorization</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-5gv2-42f9-wxj6">GHSA-5gv2-42f9-wxj6</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/rrrodzilla/rusty_paseto/commit/e1c1f9cedf57c5688891756a7604dd62ac172efa">
-https://github.com/rrrodzilla/rusty_paseto/commit/e1c1f9cedf57c5688891756a7604dd62ac172efa
-</a>
-</li>
-</ul>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>&#62;=0.10.2</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>When an application registered both <code>check_claim</code> and a validator for the
-same key, the parser ran only the validator. This could let an authentic
-token pass an application's authorization checks with the wrong tenant or
-role. The default time validators still enforced the validity window, but
-could skip an additional exact match on <code>exp</code> or <code>nbf</code>.</p>
-<p>
-<code>GenericParser</code> could also skip validators added through
-<code>extend_validation_claims</code> without a corresponding claim registration.</p>
-<p>The fix enforces validators and exact checks independently. Applications
-that cannot upgrade immediately should verify required claims against the
-authenticated payload before granting access.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>
