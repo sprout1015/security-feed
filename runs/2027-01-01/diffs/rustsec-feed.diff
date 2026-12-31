@@ -1,0 +1,401 @@
+--- yesterday
++++ 2027-01-01
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-30T12:00:00Z</updated>
++<updated>2026-12-31T12:00:00Z</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,850 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html" />
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2026-0747: Vulnerability in fulgur</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0747.html</id>
++<updated>2026-12-31T12:00:00Z</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0747.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0747: Vulnerability in fulgur" />
++<published>2026-12-31T12:00:00Z</published>
++<summary xml:lang="en">Named strings could exhaust memory during rendering</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/fulgur/RUSTSEC-2026-0747.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/fulgur/RUSTSEC-2026-0747.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0747">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0747
++</h1>
++<span class="subtitle">
++<p>Named strings could exhaust memory during rendering</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-07-05">
++July 5, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-31">
++December 31, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/fulgur.html">fulgur</a>
++(<a href="https://crates.io/crates/fulgur">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-68539">CVE-2026-68539</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-vw2v-g4x7-xcqg">GHSA-vw2v-g4x7-xcqg</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/fulgur-rs/fulgur/pull/584">
++https://github.com/fulgur-rs/fulgur/pull/584
++</a>
++</li>
++<li>
++<a href="https://github.com/fulgur-rs/fulgur/pull/582">
++https://github.com/fulgur-rs/fulgur/pull/582
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>7.5 <span class="tag high">
++HIGH
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.29.0</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.4.4</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>When rendering untrusted HTML and CSS, fulgur could retain excessive amounts of
++named-string data, exhausting memory or CPU and interrupting rendering. Version 0.28.0
++bounded part of this storage. Upgrade to 0.29.0 or later for the complete fix.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC-BY-4.0.html">CC-BY-4.0</a>
++license.
++Source: <a href="https://github.com/fulgur-rs/fulgur/pull/584">https://github.com/fulgur-rs/fulgur/pull/584</a>
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0748: Vulnerability in falcon-rust</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0748.html</id>
++<updated>2026-12-31T12:00:00Z</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0748.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0748: Vulnerability in falcon-rust" />
++<published>2026-12-31T12:00:00Z</published>
++<summary xml:lang="en">The Gaussian sampler used insufficient precision</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/falcon-rust/RUSTSEC-2026-0748.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/falcon-rust/RUSTSEC-2026-0748.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0748">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0748
++</h1>
++<span class="subtitle">
++<p>The Gaussian sampler used insufficient precision</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-07-12">
++July 12, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-31">
++December 31, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/falcon-rust.html">falcon-rust</a>
++(<a href="https://crates.io/crates/falcon-rust">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://www.cve.org/CVERecord?id=CVE-2026-77382">CVE-2026-77382</a>
++</li>
++<li>
++<a href="https://github.com/advisories/GHSA-25rm-9wvm-m38v">GHSA-25rm-9wvm-m38v</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca">
++https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.9 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>High</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.2.0</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
++<code>&#60;0.1.3</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>A fixed-point arithmetic change in 0.1.3 reduced the numerical precision of the discrete
++Gaussian sampler below that required by Falcon. This weakens the assumptions underlying
++the signature scheme. Version 0.2.0 includes the sampler precision fix. The introducing
++commit was made after the 0.1.2 tag.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC-BY-4.0.html">CC-BY-4.0</a>
++license.
++Source: <a href="https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca">https://github.com/aszepieniec/falcon-rust/commit/930d766256f9d67ec9b6d437557286cf47f042ca</a>
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0743: Vulnerability in risc0-zkvm</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0743.html</id>
++<updated>2026-12-31T12:00:00Z</updated>
++<category term="crypto-failure" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0743.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0743: Vulnerability in risc0-zkvm" />
++<published>2026-12-31T12:00:00Z</published>
++<summary xml:lang="en">Forged receipts through three under-constrained circuits</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/risc0-zkvm/RUSTSEC-2026-0743.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/risc0-zkvm/RUSTSEC-2026-0743.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0743">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0743
++</h1>
++<span class="subtitle">
++<p>Forged receipts through three under-constrained circuits</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-15">
++December 15, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2026-12-31">
++December 31, 2026
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/risc0-zkvm.html">risc0-zkvm</a>
++(<a href="https://crates.io/crates/risc0-zkvm">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/crypto-failure.html">crypto-failure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/zkvm.html">#zkvm</a>
++<a href="/keywords/zero-knowledge.html">#zero-knowledge</a>
++<a href="/keywords/soundness.html">#soundness</a>
++<a href="/keywords/forged-proof.html">#forged-proof</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-2hwm-f3w3-mqh4">GHSA-2hwm-f3w3-mqh4</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/risc0/risc0/releases/tag/v3.2.0">
++https://github.com/risc0/risc0/releases/tag/v3.2.0
++</a>
++</li>
++</ul>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=3.2.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>A prover can produce receipts that verify for a false statement: an arbitrary
++image ID, journal and exit code. Composite, succinct and Groth16 receipts are
++all affected, and so is every verifier built for the affected circuits.</p>
++<p>Three independent defects, each sufficient on its own, are fixed together:</p>
++<ul>
++<li>the rv32im circuit did not tie a paging index to its paging mode, so a word
++of guest memory could be paged out twice and a digest in the memory tree
++replaced (versions 2.0.0 through 3.1.0);</li>
++<li>the recursion circuit did not constrain the result address of the <code>INV</code>,
++<code>IS_ZERO</code> and <code>READ_IOP_BODY</code> operations;</li>
++<li>the Groth16 wrapper circuit did not range-check the field elements read
++from the STARK proof.</li>
++</ul>
++<p>There is no workaround. Version 3.2.0 ships regenerated circuits and a new
++Groth16 trusted setup; receipts produced by earlier versions do not verify
++under it and must be regenerated.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0750: Vulnerability in snark-verifier</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0750.html</id>
++<updated>2026-12-31T12:00:00Z</updated>
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0750.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0750: Vulnerability in snark-verifier" />
++<published>2026-12-31T12:00:00Z</published>
++<summary xml:lang="en">The aggregation circuit mishandled identity proof points</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/snark-verifier/RUSTSEC-2026-0750.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/snark-verifier/RUSTSEC-2026-0750.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0750">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0750
++</h1>
++<span class="subtitle">
++<p>The aggregation circuit mishandled identity proof points</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-06-26">
+... (3609줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)

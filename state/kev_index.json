@@ -1,8 +1,71 @@
 {
-  "catalogVersion": "2026.12.29",
-  "dateReleased": "2026-12-29T17:48:43.0698Z",
-  "count": 1874,
+  "catalogVersion": "2026.12.31",
+  "dateReleased": "2026-12-31T16:00:17.7836Z",
+  "count": 1883,
   "cves": {
+    "CVE-2026-160777": {
+      "dateAdded": "2026-12-31",
+      "dueDate": "2027-01-03",
+      "vendor": "Halo Service Solutions",
+      "product": "HaloPSA",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-107105": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-149566": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "Broadcom",
+      "product": "VMware vCenter",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-13403": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-107101": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "Trellix",
+      "product": "Trellix HX Console",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-94182": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-160616": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13",
+      "vendor": "PaperCut",
+      "product": "PaperCut NG/MF",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-160618": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-13",
+      "vendor": "PaperCut",
+      "product": "NG/MF",
+      "ransomware": "Unknown"
+    },
+    "CVE-2026-160619": {
+      "dateAdded": "2026-12-30",
+      "dueDate": "2027-01-02",
+      "vendor": "PaperCut",
+      "product": "MF",
+      "ransomware": "Unknown"
+    },
     "CVE-2026-161211": {
       "dateAdded": "2026-12-29",
       "dueDate": "2027-01-01",
