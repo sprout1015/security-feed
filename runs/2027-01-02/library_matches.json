@@ -1,0 +1,165 @@
+{
+  "status": "ok",
+  "scanned_lockfiles": 4,
+  "total_findings": 5,
+  "services": [
+    {
+      "service": "alpha-match",
+      "lockfiles": [
+        "alpha-match/Backend/Api-Server/gradle.lockfile",
+        "alpha-match/Backend/Batch-Server/gradle.lockfile",
+        "alpha-match/Demo-Python/requirements.txt",
+        "alpha-match/Frontend/Front-Server/package-lock.json"
+      ],
+      "packages": 1025,
+      "findings": [
+        {
+          "package": "@isaacs/nonrecursive-glob-match",
+          "ecosystem": "npm",
+          "installed": "1.1.9",
+          "id": "GHSA-69rp-mmxg-f33g",
+          "aliases": [
+            "CVE-2026-162208"
+          ],
+          "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "severity": "5.9",
+          "fixed": [
+            "1.1.11"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g"
+        },
+        {
+          "package": "es-toolkit",
+          "ecosystem": "npm",
+          "installed": "1.43.0",
+          "id": "GHSA-mc5p-3gj7-h877",
+          "aliases": [
+            "CVE-2026-144776"
+          ],
+          "summary": "es-toolkit `compat` `template` compiles attacker-controlled options into executable source (three injection sites)",
+          "severity": "8.1",
+          "fixed": [
+            "1.53.1"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-mc5p-3gj7-h877"
+        },
+        {
+          "package": "js-yaml",
+          "ecosystem": "npm",
+          "installed": "4.3.2",
+          "id": "GHSA-2xrw-5p2q-h55j",
+          "aliases": [
+            "CVE-2026-162278"
+          ],
+          "summary": "js-yaml: Uncontrolled Resource Consumption",
+          "severity": "7.5",
+          "fixed": [
+            "3.15.3",
+            "4.3.3"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-2xrw-5p2q-h55j"
+        },
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.18",
+          "id": "GHSA-69rp-mmxg-f33g",
+          "aliases": [
+            "CVE-2026-162208"
+          ],
+          "summary": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+          "severity": "5.9",
+          "fixed": [
+            "11.0.23"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-69rp-mmxg-f33g"
+        },
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.18",
+          "id": "GHSA-p9q2-3w37-w9wr",
+          "aliases": [
+            "CVE-2026-162207"
+          ],
+          "summary": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+          "severity": "5.9",
+          "fixed": [
+            "11.0.25"
+          ],
+          "link": "https://osv.dev/vulnerability/GHSA-p9q2-3w37-w9wr"
+        }
+      ],
+      "count": 5,
+      "by_package": [
+        {
+          "package": "es-toolkit",
+          "ecosystem": "npm",
+          "installed": "1.43.0",
+          "advisories": [
+            "GHSA-mc5p-3gj7-h877"
+          ],
+          "cves": [
+            "CVE-2026-144776"
+          ],
+          "max_cvss": 8.1,
+          "fix_to": "1.53.1",
+          "count": 1
+        },
+        {
+          "package": "js-yaml",
+          "ecosystem": "npm",
+          "installed": "4.3.2",
+          "advisories": [
+            "GHSA-2xrw-5p2q-h55j"
+          ],
+          "cves": [
+            "CVE-2026-162278"
+          ],
+          "max_cvss": 7.5,
+          "fix_to": "4.3.3",
+          "count": 1
+        },
+        {
+          "package": "@isaacs/nonrecursive-glob-match",
+          "ecosystem": "npm",
+          "installed": "1.1.9",
+          "advisories": [
+            "GHSA-69rp-mmxg-f33g"
+          ],
+          "cves": [
+            "CVE-2026-162208"
+          ],
+          "max_cvss": 5.9,
+          "fix_to": "1.1.11",
+          "count": 1
+        },
+        {
+          "package": "minimatch",
+          "ecosystem": "npm",
+          "installed": "11.0.18",
+          "advisories": [
+            "GHSA-69rp-mmxg-f33g",
+            "GHSA-p9q2-3w37-w9wr"
+          ],
+          "cves": [
+            "CVE-2026-162207",
+            "CVE-2026-162208"
+          ],
+          "max_cvss": 5.9,
+          "fix_to": "11.0.25",
+          "count": 2
+        }
+      ],
+      "high_or_above_packages": 2,
+      "delta": {
+        "since": "2027-01-01",
+        "first_seen": false,
+        "new": [],
+        "new_advisories": {},
+        "resolved": [],
+        "unchanged": 4
+      }
+    }
+  ]
+}

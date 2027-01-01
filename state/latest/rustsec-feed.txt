@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>RustSec Advisories</title>
 <id>https://rustsec.org/feed.xml</id>
-<updated>2026-12-31T12:00:00Z</updated>
+<updated>2027-01-01T12:00:00Z</updated>
 <author>
 <name>RustSec</name>
 </author>
@@ -10,6 +10,1274 @@
 <link href="https://rustsec.org/feed.xml" rel="self" type="application/atom+xml" />
 <link href="https://rustsec.org/" rel="alternate" type="text/html" />
 <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
+<entry>
+<title>RUSTSEC-2027-0001: Vulnerability in paypal-rs</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2027-0001.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="format-injection" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2027-0001.html" rel="alternate" type="text/html" title="RUSTSEC-2027-0001: Vulnerability in paypal-rs" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Unescaped ids let untrusted input change the PayPal endpoint of a request</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/paypal-rs/RUSTSEC-2027-0001.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/paypal-rs/RUSTSEC-2027-0001.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2027-0001">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2027-0001
+</h1>
+<span class="subtitle">
+<p>Unescaped ids let untrusted input change the PayPal endpoint of a request</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/paypal-rs.html">paypal-rs</a>
+(<a href="https://crates.io/crates/paypal-rs">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/format-injection.html">format-injection</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/path-traversal.html">#path-traversal</a>
+<a href="/keywords/url.html">#url</a>
+<a href="/keywords/payment.html">#payment</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-gf42-7pv2-hvwf">GHSA-gf42-7pv2-hvwf</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/edg-l/paypal-rs/commit/70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4">
+https://github.com/edg-l/paypal-rs/commit/70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.9 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.5.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions put ids, such as the order id of <code>CaptureOrder</code>, into the url of a request without escaping them. An id
+that contains <code>../</code> or <code>?</code> sends the request to a different endpoint of the PayPal API, with the credentials of the
+application.</p>
+<p>Applications are affected if they pass an id to the crate that a user can change. This is common for the order id, which
+PayPal adds to the address that the buyer's browser returns to. In the worst case, a request that was meant to capture an
+order performs another action on the account, such as a refund.</p>
+<p>The flaw was corrected by escaping every id. Applications that cannot upgrade should check that ids from outside consist of
+letters and digits only.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0751: Vulnerability in zgvariant</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0751.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0751.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0751: Vulnerability in zgvariant" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Untrusted data can use up memory, overflow the stack or cause a panic</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zgvariant/RUSTSEC-2026-0751.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zgvariant/RUSTSEC-2026-0751.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0751">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0751
+</h1>
+<span class="subtitle">
+<p>Untrusted data can use up memory, overflow the stack or cause a panic</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/zgvariant.html">zgvariant</a>
+(<a href="https://crates.io/crates/zgvariant">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/gvariant.html">#gvariant</a>
+<a href="/keywords/serialization.html">#serialization</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/z-galaxy/zgvariant/pull/57">
+https://github.com/z-galaxy/zgvariant/pull/57
+</a>
+</li>
+<li>
+<a href="https://github.com/z-galaxy/zgvariant/pull/56">
+https://github.com/z-galaxy/zgvariant/pull/56
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=2.1.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>In <code>zgvariant</code> before 2.1.0, each container in a deserialized <code>Variant</code> (<code>Value</code> before 2.0.0) holds
+a copy of its own signature. So 10 kB of data with nested structures can take up 200 MB of memory.</p>
+<p>Some data also aborts the process or causes a panic:</p>
+<ul>
+<li>A signature with very many nested maybes overflows the stack. So does an escape in a string, such
+as <code>&quot;a\nb&quot;</code>, in a <code>Variant</code> that is deserialized from JSON.</li>
+<li>A structure without room for its framing offsets causes a panic. So does the conversion of a
+<code>Structure</code> to a type with more fields, such as a tuple.</li>
+</ul>
+<p>In 2.1.0, the containers share one signature, which can have 255 bytes at most. Malformed data and
+such conversions return an error.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0754: Vulnerability in asar</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0754.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="file-disclosure" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0754.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0754: Vulnerability in asar" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Links in crafted archives can lead outside the destination folder</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/asar/RUSTSEC-2026-0754.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/asar/RUSTSEC-2026-0754.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0754">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0754
+</h1>
+<span class="subtitle">
+<p>Links in crafted archives can lead outside the destination folder</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/asar.html">asar</a>
+(<a href="https://crates.io/crates/asar">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/file-disclosure.html">file-disclosure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/symlink.html">#symlink</a>
+<a href="/keywords/path-traversal.html">#path-traversal</a>
+<a href="/keywords/archive.html">#archive</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-xwm9-9h77-4frg">GHSA-xwm9-9h77-4frg</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb">
+https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>6.3 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>High</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N">CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.1</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.2.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>asar::AsarReader::new</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.2.0, &#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>asar::AsarReader::new_from_header</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.2.0, &#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions of this crate didn't properly check where links lead.</p>
+<ul>
+<li>In 0.3.0, the <code>asar</code> command-line tool could create links to files outside the destination folder. Extracting another archive into the same folder wrote through such a link and overwrote the file it points at.</li>
+<li>
+<code>AsarReader::new</code> followed links in the <code>.asar.unpacked</code> folder if the caller passed an <code>asar_path</code>. An attacker who supplies that folder together with the archive could make it load any file the user can read.</li>
+</ul>
+<p>The flaws were corrected in 0.3.1 by refusing to extract links that leave the archive, not writing through existing links, and checking that unpacked files are really inside the <code>.asar.unpacked</code> folder.</p>
+<p>
+<code>AsarReader::symlinks()</code> still returns unchecked targets. Programs that create links from them need to refuse absolute targets and targets with <code>..</code>.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0753: Vulnerability in asar</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0753.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="file-disclosure" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0753.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0753: Vulnerability in asar" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Crafted archives can write and read files outside the intended folder</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/asar/RUSTSEC-2026-0753.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/asar/RUSTSEC-2026-0753.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0753">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0753
+</h1>
+<span class="subtitle">
+<p>Crafted archives can write and read files outside the intended folder</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/asar.html">asar</a>
+(<a href="https://crates.io/crates/asar">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/file-disclosure.html">file-disclosure</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/path-traversal.html">#path-traversal</a>
+<a href="/keywords/directory-traversal.html">#directory-traversal</a>
+<a href="/keywords/archive.html">#archive</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-8x24-vv43-ggqm">GHSA-8x24-vv43-ggqm</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb">
+https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>7.1 <span class="tag high">
+HIGH
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>High</dd>
+<dt>Integrity Impact</dt>
+<dd>High</dd>
+<dt>Availability Impact</dt>
+<dd>None</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N">CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>asar::AsarReader::new</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>asar::AsarReader::new_from_header</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions of this crate didn't check the names of entries in an archive, so a crafted archive could use names like <code>..</code> or <code>../x</code> to leave its folder.</p>
+<ul>
+<li>Extracting such an archive with the <code>asar</code> command-line tool could create or overwrite any file the user can write. Programs that join the paths from <code>AsarReader::files()</code> onto a folder themselves have the same problem.</li>
+<li>Since 0.2.0, <code>AsarReader::new</code> could load any file the user can read and return its contents as part of the archive, if the caller passed an <code>asar_path</code>.</li>
+</ul>
+<p>The flaw was corrected in 0.3.1 by refusing every entry name that isn't a single plain file name.</p>
+<p>Reported by Balaji Sangana.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0755: Vulnerability in asar</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0755.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0755.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0755: Vulnerability in asar" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Crafted archives can crash the program or use up all memory</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/asar/RUSTSEC-2026-0755.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/asar/RUSTSEC-2026-0755.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0755">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0755
+</h1>
+<span class="subtitle">
+<p>Crafted archives can crash the program or use up all memory</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/asar.html">asar</a>
+(<a href="https://crates.io/crates/asar">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/panic.html">#panic</a>
+<a href="/keywords/memory-exhaustion.html">#memory-exhaustion</a>
+<a href="/keywords/archive.html">#archive</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-vc22-xwx5-fq55">GHSA-vc22-xwx5-fq55</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb">
+https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>Required</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>asar::AsarReader::new</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>asar::AsarReader::new_from_header</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+<dt>
+<code>asar::Header::read</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.3.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Reading a crafted archive with an affected version of this crate could:</p>
+<ul>
+<li>panic, because file sizes and offsets were added without overflow checks.</li>
+<li>abort the program, because a 16-byte file can claim a 4 GiB header, and that much memory was allocated up front.</li>
+<li>use up all memory. A 423 KB archive with one very long folder name used 4.3 GB.</li>
+</ul>
+<p>The flaws were corrected in 0.3.1 by checking sizes, only allocating memory for data that's really there, no longer copying the header for each level of folders, and limiting paths to 4096 bytes.</p>
+<p>Programs that read untrusted archives should still limit their size. With many files in deeply nested folders, 0.3.1 can use a few hundred times the size of the archive.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0752: Vulnerability in zbus</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0752.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0752.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0752: Vulnerability in zbus" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">A deadlock can stop a D-Bus service from answering calls</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zbus/RUSTSEC-2026-0752.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zbus/RUSTSEC-2026-0752.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0752">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0752
+</h1>
+<span class="subtitle">
+<p>A deadlock can stop a D-Bus service from answering calls</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/zbus.html">zbus</a>
+(<a href="https://crates.io/crates/zbus">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/dbus.html">#dbus</a>
+<a href="/keywords/ipc.html">#ipc</a>
+<a href="/keywords/deadlock.html">#deadlock</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/advisories/GHSA-jpqc-cvpm-8cx4">GHSA-jpqc-cvpm-8cx4</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/z-galaxy/zbus/pull/2301">
+https://github.com/z-galaxy/zbus/pull/2301
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>5.5 <span class="tag medium">
+MEDIUM
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Local</dd>
+<dt>Attack Complexity</dt>
+<dd>Low</dd>
+<dt>Privileges Required</dt>
+<dd>Low</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>High</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>^5.19.3</code>
+</li>
+<li>
+<code>&#62;=6.12.0</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;2.0.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Affected versions of <code>zbus</code> lock the tree of a service's objects while they wait for one of its
+interfaces, for example to read its properties. If a method of this interface registers or
+unregisters an object at that moment, it waits for the tree. Both then wait forever, and the service
+answers no more calls until it's restarted.</p>
+<p>Only services are affected, and only if they register, unregister or look up objects while they
+answer calls. On a system bus, any local user who may introspect such a service or get its
+properties can cause the deadlock, even if the service runs as root.</p>
+<p>Fixed versions don't lock the tree while they wait for an interface. There is no fix for <code>zbus</code> 4
+and earlier. The GitHub advisory has rules that a service can follow to avoid the deadlock.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0758: Unsoundness in rootcause</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0758.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="memory-corruption" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0758.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0758: Unsoundness in rootcause" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Data race in `Report::try_into_mutable`</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rootcause/RUSTSEC-2026-0758.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rootcause/RUSTSEC-2026-0758.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0758">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0758
+</h1>
+<span class="subtitle">
+<p>Data race in <code>Report::try_into_mutable</code>
+</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/rootcause.html">rootcause</a>
+(<a href="https://crates.io/crates/rootcause">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/memory-corruption.html">memory-corruption</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/data-race.html">#data-race</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/rootcause-rs/rootcause/issues/207">
+https://github.com/rootcause-rs/rootcause/issues/207
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.13.1</code>
+</li>
+<li>
+<code>&#60;0.13.0, &#62;=0.12.2</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>rootcause::Report::try_into_mutable</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;0.12.2</code>
+</li>
+<li>
+<code>&#62;=0.13.0, &#60;0.13.1</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>In affected versions, <code>Report::try_into_mutable</code> checks for unique ownership
+using a relaxed atomic load. This does not synchronize with other threads
+dropping their clones of the report, so accessing the returned report can race
+with earlier accesses from those threads.</p>
+<p>Versions 0.12.2 and 0.13.1 use an acquire load instead.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0757: Unsoundness in rootcause</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0757.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="memory-corruption" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0757.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0757: Unsoundness in rootcause" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Covariant report and attachment types allow type confusion</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/rootcause/RUSTSEC-2026-0757.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/rootcause/RUSTSEC-2026-0757.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0757">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0757
+</h1>
+<span class="subtitle">
+<p>Covariant report and attachment types allow type confusion</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-27">
+December 27, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/rootcause.html">rootcause</a>
+(<a href="https://crates.io/crates/rootcause">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+<span class="tag info">INFO</span>
+Unsound
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/memory-corruption.html">memory-corruption</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/variance.html">#variance</a>
+<a href="/keywords/type-confusion.html">#type-confusion</a>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://github.com/rootcause-rs/rootcause/issues/206">
+https://github.com/rootcause-rs/rootcause/issues/206
+</a>
+</li>
+</ul>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=0.13.1</code>
+</li>
+<li>
+<code>&#60;0.13.0, &#62;=0.12.2</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>In affected versions, <code>Report</code> and related types are covariant in their context
+or attachment type. Safe code can use this to write a value of one type and read
+it as another, if the two types only differ in higher-ranked lifetimes, such as
+<code>fn(&amp;'static str)</code> and <code>for&lt;'a&gt; fn(&amp;'a str)</code>. This can lead to a use-after-free
+in builds without debug assertions.</p>
+<p>Versions 0.12.2 and 0.13.1 make the types invariant.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
+<entry>
+<title>RUSTSEC-2026-0756: Vulnerability in ammonia</title>
+<id>https://rustsec.org/advisories/RUSTSEC-2026-0756.html</id>
+<updated>2027-01-01T12:00:00Z</updated>
+<category term="denial-of-service" />
+<link href="https://rustsec.org/advisories/RUSTSEC-2026-0756.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0756: Vulnerability in ammonia" />
+<published>2027-01-01T12:00:00Z</published>
+<summary xml:lang="en">Panic via deeply nested CSS in the `style` attribute</summary>
+<content xml:lang="en" type="html">
+<article>
+<span class="floating-menu">
+<a href="https://github.com/RustSec/advisory-db/commits/main/crates/ammonia/RUSTSEC-2026-0756.md">History</a> ⋅
+<a href="https://github.com/RustSec/advisory-db/edit/main/crates/ammonia/RUSTSEC-2026-0756.md">Edit</a> ⋅
+<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0756">JSON (OSV)</a>
+</span>
+<header>
+<h1>
+RUSTSEC-2026-0756
+</h1>
+<span class="subtitle">
+<p>Panic via deeply nested CSS in the <code>style</code> attribute</p>
+</span>
+</header>
+<dl>
+<dt id="reported">Reported</dt>
+<dd>
+<time datetime="2026-12-31">
+December 31, 2026
+</time>
+</dd>
+<dt id="issued">Issued</dt>
+<dd>
+<time datetime="2027-01-01">
+January 1, 2027
+</time>
+</dd>
+<dt id="package">Package</dt>
+<dd>
+<a href="/packages/ammonia.html">ammonia</a>
+(<a href="https://crates.io/crates/ammonia">crates.io</a>)
+</dd>
+<dt id="type">Type</dt>
+<dd>
+Vulnerability
+</dd>
+<dt id="categories">Categories</dt>
+<dd>
+<ul>
+<li>
+<a href="/categories/denial-of-service.html">denial-of-service</a>
+</li>
+</ul>
+</dd>
+<dt id="keywords">Keywords</dt>
+<dd>
+<a href="/keywords/dos.html">#dos</a>
+<a href="/keywords/panic.html">#panic</a>
+<a href="/keywords/css.html">#css</a>
+<a href="/keywords/style-attribute.html">#style-attribute</a>
+</dd>
+<dt id="aliases">Aliases</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-163707">CVE-2026-163707</a>
+</li>
+</ul>
+</dd>
+<dt id="details">References</dt>
+<dd>
+<ul>
+<li>
+<a href="https://www.cve.org/CVERecord?id=CVE-2026-163707">
+https://www.cve.org/CVERecord?id=CVE-2026-163707
+</a>
+</li>
+</ul>
+</dd>
+<dt id="cvss_score">CVSS Score</dt>
+<dd>3.7 <span class="tag low">
+LOW
+</span>
+</dd>
+<dt id="cvss_details">CVSS Details</dt>
+<dd>
+<dl>
+<dt>Attack Vector</dt>
+<dd>Network</dd>
+<dt>Attack Complexity</dt>
+<dd>High</dd>
+<dt>Privileges Required</dt>
+<dd>None</dd>
+<dt>User Interaction</dt>
+<dd>None</dd>
+<dt>Scope</dt>
+<dd>Unchanged</dd>
+<dt>Confidentiality Impact</dt>
+<dd>None</dd>
+<dt>Integrity Impact</dt>
+<dd>None</dd>
+<dt>Availability Impact</dt>
+<dd>Low</dd>
+</dl>
+</dd>
+<dt id="cvss">CVSS Vector</dt>
+<dd>
+<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L</a>
+</dd>
+<dt id="patched">Patched</dt>
+<dd>
+<ul>
+<li>
+<code>&#62;=4.2.9</code>
+</li>
+</ul>
+</dd>
+<dt id="unaffected">Unaffected</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;4.2.0</code>
+</li>
+</ul>
+</dd>
+</dl>
+<dl>
+<dt>Affected Functions</dt>
+<dd>Version</dd>
+<dt>
+<code>ammonia::style::filter_style_attribute</code>
+</dt>
+<dd>
+<ul>
+<li>
+<code>&#60;4.2.9</code>
+</li>
+</ul>
+</dd>
+</dl>
+<h3 id="description">Description</h3>
+<p>Versions of <code>ammonia</code> from 4.2.0 and before 4.2.9, when configured with
+<code>filter_style_properties</code> and sanitizing an allowed <code>style</code> attribute, could
+be made to panic on untrusted input.</p>
+<p>In 4.2.0, <code>ammonia</code> upgraded its <code>cssparser</code> dependency to 0.38.0. That
+version of <code>cssparser</code> introduced a new parse-error variant,
+<code>BasicParseErrorKind::TooManyNestedBlocks</code>, returned once CSS nesting
+exceeds <code>cssparser</code>'s internal nesting limit (75 levels). The match
+statement in <code>filter_style_attribute</code> (<code>src/style.rs</code>) did not have an arm
+for this new error kind and fell through to an <code>unreachable!()</code>, which
+panics the current thread whenever it is hit.</p>
+<p>An application that allows the <code>style</code> attribute with
+<code>filter_style_properties</code> enabled and sanitizes attacker-controlled HTML
+can be made to panic its sanitization thread/process by supplying a
+<code>style</code> attribute value containing more than ~75 nested CSS blocks (for
+example, deeply nested <code>:is(...)</code> / function-style nesting). This is a
+crash-only (availability) issue: there is no confidentiality or integrity
+impact, and the default <code>Builder</code> configuration (which does not enable
+<code>filter_style_properties</code>) is not affected.</p>
+<p>Depending on the embedding application's panic strategy and thread model,
+this may be recoverable (e.g. an isolated worker thread under the default
+<code>panic = &quot;unwind&quot;</code> profile) or may abort the whole process (under
+<code>panic = &quot;abort&quot;</code>).</p>
+<p>Fixed in ammonia 4.2.9.</p>
+<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
+license.
+</p>
+</article>
+</content>
+</entry>
 <entry>
 <title>RUSTSEC-2026-0747: Vulnerability in fulgur</title>
 <id>https://rustsec.org/advisories/RUSTSEC-2026-0747.html</id>
@@ -3567,326 +4835,6 @@ do. Versions before 5.19.1 also stop reading at a header with an unknown flag, w
 versions of dbus-daemon pass on too.</p>
 <p>The flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when
 <code>zbus::Connection::closed()</code> (available since zbus 5.18) returns, so that systemd restarts it.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0720: Vulnerability in etherparse</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0720.html</id>
-<updated>2026-12-24T12:00:00Z</updated>
-<category term="memory-exposure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0720.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0720: Vulnerability in etherparse" />
-<published>2026-12-24T12:00:00Z</published>
-<summary xml:lang="en">Uninitialized address buffers passed to readers in `ArpPacket::read`</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0720.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/etherparse/RUSTSEC-2026-0720.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0720">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0720
-</h1>
-<span class="subtitle">
-<p>Uninitialized address buffers passed to readers in <code>ArpPacket::read</code>
-</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-23">
-December 23, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-24">
-December 24, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/etherparse.html">etherparse</a>
-(<a href="https://crates.io/crates/etherparse">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/memory-exposure.html">memory-exposure</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/uninitialized-memory.html">#uninitialized-memory</a>
-<a href="/keywords/arp.html">#arp</a>
-<a href="/keywords/parser.html">#parser</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-65xc-7fgh-9hr8">GHSA-65xc-7fgh-9hr8</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/JulianSchmid/etherparse/pull/185">
-https://github.com/JulianSchmid/etherparse/pull/185
-</a>
-</li>
-<li>
-<a href="https://github.com/JulianSchmid/etherparse/issues/174">
-https://github.com/JulianSchmid/etherparse/issues/174
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>2.5 <span class="tag low">
-LOW
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Local</dd>
-<dt>Attack Complexity</dt>
-<dd>High</dd>
-<dt>Privileges Required</dt>
-<dd>Low</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>Low</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N">CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>^0.17.2</code>
-</li>
-<li>
-<code>^0.18.4</code>
-</li>
-<li>
-<code>^0.19.2</code>
-</li>
-<li>
-<code>^0.20.5</code>
-</li>
-<li>
-<code>&#62;=0.21.2</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;0.17.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>In affected versions of <code>etherparse</code>, <code>ArpPacket::read</code> allocates four
-uninitialized <code>MaybeUninit</code> address arrays and creates <code>&amp;mut [u8]</code> slices to
-pass to the caller-supplied <code>std::io::Read</code> implementation via <code>read_exact</code>.</p>
-<p>Constructing <code>&amp;mut [u8]</code> over uninitialized memory is undefined behavior, and a
-safe <code>Read</code> implementation that inspects the provided buffer before writing to
-it can observe uninitialized memory. If a reader returns <code>Ok</code> without filling
-the entire buffer, address getters such as <code>sender_hw_addr()</code> can also expose
-unwritten bytes.</p>
-<p>Only builds with the default <code>std</code> feature calling <code>ArpPacket::read</code> are
-affected; <code>ArpPacket::from_slice</code> is not affected. The issue is fixed by
-zero-initializing the address buffers before passing them to the reader.</p>
-<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
-license.
-</p>
-</article>
-</content>
-</entry>
-<entry>
-<title>RUSTSEC-2026-0721: Vulnerability in etherparse</title>
-<id>https://rustsec.org/advisories/RUSTSEC-2026-0721.html</id>
-<updated>2026-12-24T12:00:00Z</updated>
-<category term="memory-exposure" />
-<link href="https://rustsec.org/advisories/RUSTSEC-2026-0721.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0721: Vulnerability in etherparse" />
-<published>2026-12-24T12:00:00Z</published>
-<summary xml:lang="en">Uninitialized or stale bytes exposed during IP fragment reassembly</summary>
-<content xml:lang="en" type="html">
-<article>
-<span class="floating-menu">
-<a href="https://github.com/RustSec/advisory-db/commits/main/crates/etherparse/RUSTSEC-2026-0721.md">History</a> ⋅
-<a href="https://github.com/RustSec/advisory-db/edit/main/crates/etherparse/RUSTSEC-2026-0721.md">Edit</a> ⋅
-<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0721">JSON (OSV)</a>
-</span>
-<header>
-<h1>
-RUSTSEC-2026-0721
-</h1>
-<span class="subtitle">
-<p>Uninitialized or stale bytes exposed during IP fragment reassembly</p>
-</span>
-</header>
-<dl>
-<dt id="reported">Reported</dt>
-<dd>
-<time datetime="2026-12-23">
-December 23, 2026
-</time>
-</dd>
-<dt id="issued">Issued</dt>
-<dd>
-<time datetime="2026-12-24">
-December 24, 2026
-</time>
-</dd>
-<dt id="package">Package</dt>
-<dd>
-<a href="/packages/etherparse.html">etherparse</a>
-(<a href="https://crates.io/crates/etherparse">crates.io</a>)
-</dd>
-<dt id="type">Type</dt>
-<dd>
-Vulnerability
-</dd>
-<dt id="categories">Categories</dt>
-<dd>
-<ul>
-<li>
-<a href="/categories/memory-exposure.html">memory-exposure</a>
-</li>
-</ul>
-</dd>
-<dt id="keywords">Keywords</dt>
-<dd>
-<a href="/keywords/uninitialized-memory.html">#uninitialized-memory</a>
-<a href="/keywords/defrag.html">#defrag</a>
-<a href="/keywords/ip.html">#ip</a>
-</dd>
-<dt id="aliases">Aliases</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/advisories/GHSA-g9vq-p288-wxxv">GHSA-g9vq-p288-wxxv</a>
-</li>
-</ul>
-</dd>
-<dt id="details">References</dt>
-<dd>
-<ul>
-<li>
-<a href="https://github.com/JulianSchmid/etherparse/pull/184">
-https://github.com/JulianSchmid/etherparse/pull/184
-</a>
-</li>
-<li>
-<a href="https://github.com/JulianSchmid/etherparse/issues/154">
-https://github.com/JulianSchmid/etherparse/issues/154
-</a>
-</li>
-</ul>
-</dd>
-<dt id="cvss_score">CVSS Score</dt>
-<dd>5.3 <span class="tag medium">
-MEDIUM
-</span>
-</dd>
-<dt id="cvss_details">CVSS Details</dt>
-<dd>
-<dl>
-<dt>Attack Vector</dt>
-<dd>Network</dd>
-<dt>Attack Complexity</dt>
-<dd>Low</dd>
-<dt>Privileges Required</dt>
-<dd>None</dd>
-<dt>User Interaction</dt>
-<dd>None</dd>
-<dt>Scope</dt>
-<dd>Unchanged</dd>
-<dt>Confidentiality Impact</dt>
-<dd>Low</dd>
-<dt>Integrity Impact</dt>
-<dd>None</dd>
-<dt>Availability Impact</dt>
-<dd>None</dd>
-</dl>
-</dd>
-<dt id="cvss">CVSS Vector</dt>
-<dd>
-<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</a>
-</dd>
-<dt id="patched">Patched</dt>
-<dd>
-<ul>
-<li>
-<code>^0.16.2</code>
-</li>
-<li>
-<code>^0.17.2</code>
-</li>
-<li>
-<code>^0.18.4</code>
-</li>
-<li>
-<code>^0.19.2</code>
-</li>
-<li>
-<code>^0.20.5</code>
-</li>
-<li>
-<code>&#62;=0.21.2</code>
-</li>
-</ul>
-</dd>
-<dt id="unaffected">Unaffected</dt>
-<dd>
-<ul>
-<li>
-<code>&#60;0.16.0</code>
-</li>
-</ul>
-</dd>
-</dl>
-<h3 id="description">Description</h3>
-<p>In affected versions of <code>etherparse</code>, <code>IpDefragBuf::add</code> grows its internal
-buffer with <code>Vec::set_len</code> without initializing gaps left by out-of-order IP
-fragments. Safe Rust code can read those uninitialized bytes via <code>data()</code>,
-<code>take_bufs()</code>, <code>Debug</code>, or <code>Clone</code>, causing undefined behavior.</p>
-<p>When a buffer allocation is reused (for example via <code>IpDefragPool</code>), gaps
-between fragments can also retain and expose stale bytes from previously
-reassembled packets. Only builds with the default <code>std</code> feature that use IP
-fragment reassembly are affected.</p>
-<p>The issue is fixed by zero-initializing gaps when growing the reassembly buffer.</p>
 <p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
 license.
 </p>

@@ -1,0 +1,44 @@
+{
+  "date": "2027-01-02",
+  "finished_at": "2027-01-02T05:49:25+09:00",
+  "step_errors": {},
+  "sources": {
+    "total": 32,
+    "ok": 31,
+    "changed": 4,
+    "noise": 3,
+    "error": 1
+  },
+  "kev": {
+    "status": "ok",
+    "recent": 16
+  },
+  "cve": {
+    "status": "ok",
+    "new": 335,
+    "hits": 0
+  },
+  "libraries": {
+    "status": "ok",
+    "findings": 5
+  },
+  "projects": {
+    "alpha-match": "ok",
+    "endfield-attendance-android": "disabled",
+    "ragdeck": "disabled"
+  },
+  "today": {
+    "quiet": false,
+    "changed_sources": 4,
+    "new_kev": [],
+    "cve_hits": 0,
+    "library_new": 0,
+    "library_resolved": 0,
+    "escalate": false,
+    "model": "sonnet",
+    "escalate_reasons": [],
+    "not_escalated": [
+      "spring-security: 새 식별자 없음(순서·재등장만)"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "count": 1,
+  "cves": {
+    "CVE-2026-163707": {
+      "state": "PUBLISHED",
+      "title": null,
+      "cvss": {
+        "score": 3.7,
+        "version": "cvssV3_1",
+        "severity": "LOW"
+      },
+      "affected_versions": [
+        "ammonia project/ammonia: 4.2.0 ~ <4.2.9"
+      ],
+      "description": "The ammonia crate 4.2.0 before 4.2.9 for Rust allows a panic via deeply nested Cascading Style Sheets (CSS) style rules, because a CSS parser was adopted without considering lack of handling of a new possible error condition (TooManyNestedBlocks)."
+    }
+  }
+}

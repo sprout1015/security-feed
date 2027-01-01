@@ -1,0 +1,401 @@
+--- yesterday
++++ 2027-01-02
+@@ -3,5 +3,5 @@
+ <title>RustSec Advisories</title>
+ <id>https://rustsec.org/feed.xml</id>
+-<updated>2026-12-31T12:00:00Z</updated>
++<updated>2027-01-01T12:00:00Z</updated>
+ <author>
+ <name>RustSec</name>
+@@ -11,4 +11,1272 @@
+ <link href="https://rustsec.org/" rel="alternate" type="text/html" />
+ <subtitle xml:lang="en">Security advisories filed against Rust crates</subtitle>
++<entry>
++<title>RUSTSEC-2027-0001: Vulnerability in paypal-rs</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2027-0001.html</id>
++<updated>2027-01-01T12:00:00Z</updated>
++<category term="format-injection" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2027-0001.html" rel="alternate" type="text/html" title="RUSTSEC-2027-0001: Vulnerability in paypal-rs" />
++<published>2027-01-01T12:00:00Z</published>
++<summary xml:lang="en">Unescaped ids let untrusted input change the PayPal endpoint of a request</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/paypal-rs/RUSTSEC-2027-0001.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/paypal-rs/RUSTSEC-2027-0001.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2027-0001">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2027-0001
++</h1>
++<span class="subtitle">
++<p>Unescaped ids let untrusted input change the PayPal endpoint of a request</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2027-01-01">
++January 1, 2027
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2027-01-01">
++January 1, 2027
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/paypal-rs.html">paypal-rs</a>
++(<a href="https://crates.io/crates/paypal-rs">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/format-injection.html">format-injection</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/path-traversal.html">#path-traversal</a>
++<a href="/keywords/url.html">#url</a>
++<a href="/keywords/payment.html">#payment</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-gf42-7pv2-hvwf">GHSA-gf42-7pv2-hvwf</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/edg-l/paypal-rs/commit/70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4">
++https://github.com/edg-l/paypal-rs/commit/70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.9 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Network</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N">CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.5.1</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>Affected versions put ids, such as the order id of <code>CaptureOrder</code>, into the url of a request without escaping them. An id
++that contains <code>../</code> or <code>?</code> sends the request to a different endpoint of the PayPal API, with the credentials of the
++application.</p>
++<p>Applications are affected if they pass an id to the crate that a user can change. This is common for the order id, which
++PayPal adds to the address that the buyer's browser returns to. In the worst case, a request that was meant to capture an
++order performs another action on the account, such as a refund.</p>
++<p>The flaw was corrected by escaping every id. Applications that cannot upgrade should check that ids from outside consist of
++letters and digits only.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0751: Vulnerability in zgvariant</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0751.html</id>
++<updated>2027-01-01T12:00:00Z</updated>
++<category term="denial-of-service" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0751.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0751: Vulnerability in zgvariant" />
++<published>2027-01-01T12:00:00Z</published>
++<summary xml:lang="en">Untrusted data can use up memory, overflow the stack or cause a panic</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/zgvariant/RUSTSEC-2026-0751.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/zgvariant/RUSTSEC-2026-0751.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0751">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0751
++</h1>
++<span class="subtitle">
++<p>Untrusted data can use up memory, overflow the stack or cause a panic</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-31">
++December 31, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2027-01-01">
++January 1, 2027
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/zgvariant.html">zgvariant</a>
++(<a href="https://crates.io/crates/zgvariant">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/denial-of-service.html">denial-of-service</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/gvariant.html">#gvariant</a>
++<a href="/keywords/serialization.html">#serialization</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-v9rf-3vmw-55xv">GHSA-v9rf-3vmw-55xv</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/z-galaxy/zgvariant/pull/57">
++https://github.com/z-galaxy/zgvariant/pull/57
++</a>
++</li>
++<li>
++<a href="https://github.com/z-galaxy/zgvariant/pull/56">
++https://github.com/z-galaxy/zgvariant/pull/56
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>5.5 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>Low</dd>
++<dt>Privileges Required</dt>
++<dd>Low</dd>
++<dt>User Interaction</dt>
++<dd>None</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>None</dd>
++<dt>Integrity Impact</dt>
++<dd>None</dd>
++<dt>Availability Impact</dt>
++<dd>High</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H">CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=2.1.0</code>
++</li>
++</ul>
++</dd>
++</dl>
++<h3 id="description">Description</h3>
++<p>In <code>zgvariant</code> before 2.1.0, each container in a deserialized <code>Variant</code> (<code>Value</code> before 2.0.0) holds
++a copy of its own signature. So 10 kB of data with nested structures can take up 200 MB of memory.</p>
++<p>Some data also aborts the process or causes a panic:</p>
++<ul>
++<li>A signature with very many nested maybes overflows the stack. So does an escape in a string, such
++as <code>&quot;a\nb&quot;</code>, in a <code>Variant</code> that is deserialized from JSON.</li>
++<li>A structure without room for its framing offsets causes a panic. So does the conversion of a
++<code>Structure</code> to a type with more fields, such as a tuple.</li>
++</ul>
++<p>In 2.1.0, the containers share one signature, which can have 255 bytes at most. Malformed data and
++such conversions return an error.</p>
++<p id="license" class="license">Advisory available under <a href="https://spdx.org/licenses/CC0-1.0.html">CC0-1.0</a>
++license.
++</p>
++</article>
++</content>
++</entry>
++<entry>
++<title>RUSTSEC-2026-0754: Vulnerability in asar</title>
++<id>https://rustsec.org/advisories/RUSTSEC-2026-0754.html</id>
++<updated>2027-01-01T12:00:00Z</updated>
++<category term="file-disclosure" />
++<link href="https://rustsec.org/advisories/RUSTSEC-2026-0754.html" rel="alternate" type="text/html" title="RUSTSEC-2026-0754: Vulnerability in asar" />
++<published>2027-01-01T12:00:00Z</published>
++<summary xml:lang="en">Links in crafted archives can lead outside the destination folder</summary>
++<content xml:lang="en" type="html">
++<article>
++<span class="floating-menu">
++<a href="https://github.com/RustSec/advisory-db/commits/main/crates/asar/RUSTSEC-2026-0754.md">History</a> ⋅
++<a href="https://github.com/RustSec/advisory-db/edit/main/crates/asar/RUSTSEC-2026-0754.md">Edit</a> ⋅
++<a href="https://api.osv.dev/v1/vulns/RUSTSEC-2026-0754">JSON (OSV)</a>
++</span>
++<header>
++<h1>
++RUSTSEC-2026-0754
++</h1>
++<span class="subtitle">
++<p>Links in crafted archives can lead outside the destination folder</p>
++</span>
++</header>
++<dl>
++<dt id="reported">Reported</dt>
++<dd>
++<time datetime="2026-12-31">
++December 31, 2026
++</time>
++</dd>
++<dt id="issued">Issued</dt>
++<dd>
++<time datetime="2027-01-01">
++January 1, 2027
++</time>
++</dd>
++<dt id="package">Package</dt>
++<dd>
++<a href="/packages/asar.html">asar</a>
++(<a href="https://crates.io/crates/asar">crates.io</a>)
++</dd>
++<dt id="type">Type</dt>
++<dd>
++Vulnerability
++</dd>
++<dt id="categories">Categories</dt>
++<dd>
++<ul>
++<li>
++<a href="/categories/file-disclosure.html">file-disclosure</a>
++</li>
++</ul>
++</dd>
++<dt id="keywords">Keywords</dt>
++<dd>
++<a href="/keywords/symlink.html">#symlink</a>
++<a href="/keywords/path-traversal.html">#path-traversal</a>
++<a href="/keywords/archive.html">#archive</a>
++</dd>
++<dt id="aliases">Aliases</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/advisories/GHSA-xwm9-9h77-4frg">GHSA-xwm9-9h77-4frg</a>
++</li>
++</ul>
++</dd>
++<dt id="details">References</dt>
++<dd>
++<ul>
++<li>
++<a href="https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb">
++https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb
++</a>
++</li>
++</ul>
++</dd>
++<dt id="cvss_score">CVSS Score</dt>
++<dd>6.3 <span class="tag medium">
++MEDIUM
++</span>
++</dd>
++<dt id="cvss_details">CVSS Details</dt>
++<dd>
++<dl>
++<dt>Attack Vector</dt>
++<dd>Local</dd>
++<dt>Attack Complexity</dt>
++<dd>High</dd>
++<dt>Privileges Required</dt>
++<dd>None</dd>
++<dt>User Interaction</dt>
++<dd>Required</dd>
++<dt>Scope</dt>
++<dd>Unchanged</dd>
++<dt>Confidentiality Impact</dt>
++<dd>High</dd>
++<dt>Integrity Impact</dt>
++<dd>High</dd>
++<dt>Availability Impact</dt>
++<dd>None</dd>
++</dl>
++</dd>
++<dt id="cvss">CVSS Vector</dt>
++<dd>
++<a href="https://www.first.org/cvss/calculator/3.1#CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N">CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</a>
++</dd>
++<dt id="patched">Patched</dt>
++<dd>
++<ul>
++<li>
++<code>&#62;=0.3.1</code>
++</li>
++</ul>
++</dd>
++<dt id="unaffected">Unaffected</dt>
++<dd>
++<ul>
++<li>
+... (1206줄 생략. 전체 텍스트: state/latest/rustsec-feed.txt)
